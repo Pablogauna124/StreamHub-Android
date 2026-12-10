@@ -1,0 +1,37 @@
+# Gradle y compilaciones
+.gradle/
+**/build/
+local.properties
+gradle-8.5/
+gradle-8.5-bin.zip
+
+# Configuración local y firma
+config-local/
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+
+# Archivos auxiliares y respaldos
+*.bak*
+*.backup*
+*.antes_*
+*.tmp
+*.log
+
+# Binarios generados
+*.apk
+*.aab
+*.class
+*.dex
+
+# Árbol de compilación FFmpeg
+ffmpeg-build/
+
+# Configuración del editor
+.idea/
+*.iml
+
+# Binario antiguo no utilizado como asset
+app/src/main/assets/streamhub-ffmpeg

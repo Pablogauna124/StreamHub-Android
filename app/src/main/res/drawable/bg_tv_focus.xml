@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Estado: Seleccionado con las flechas del control de TV -->
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#3300E676" />
+            <stroke android:width="2dp" android:color="#00E676" />
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+    <!-- Estado: Tocado con el dedo (para mantener compatibilidad con celular) -->
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#1A00E676" />
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+    <!-- Estado: Normal sin seleccionar -->
+    <item android:drawable="@android:color/transparent" />
+</selector>
