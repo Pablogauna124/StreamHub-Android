@@ -11,6 +11,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.view.View;
+import android.view.MotionEvent;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.ImageView;
@@ -59,6 +60,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends AppCompatActivity {
+    private AppUpdater appUpdater;
+
 
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final List<ChannelEntry> allChannels = new ArrayList<>();
@@ -77,6 +80,9 @@ public class MainActivity extends AppCompatActivity {
     private ListView channelList;
     private ArrayAdapter<String> channelAdapter;
     private PlayerView playerView;
+    private float swipeStartX;
+    private float swipeStartY;
+
     private WebView youtubeWebView;
     private LinearLayout rootLayout;
     private LinearLayout contentLayout;
@@ -88,6 +94,8 @@ public class MainActivity extends AppCompatActivity {
     private boolean introVisible = false;
     private TextView titleView;
     private Button fullscreenButton;
+    private Button scaleButton;
+    private Button qualityButton;
     private LinearLayout fullscreenChannelPanel;
     private ListView fullscreenChannelList;
     private ArrayAdapter<String> fullscreenChannelAdapter;
@@ -95,6 +103,8 @@ public class MainActivity extends AppCompatActivity {
     private String fullscreenSelectedCategory;
     private final List<ChannelEntry> fullscreenVisibleChannels = new ArrayList<>();
     private boolean isFullscreen = false;
+    private boolean hasMultipleQualities = false;
+    private int selectedQualityMode = 0;
     private boolean isTvDevice = true;
     private ExoPlayer player;
     private FfmpegLiveProxy pakaPakaProxy;
@@ -215,6 +225,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
         super.onCreate(savedInstanceState);
+        appUpdater = new AppUpdater(this);
         isTvDevice = getPackageManager().hasSystemFeature(
             PackageManager.FEATURE_LEANBACK
         );
@@ -265,6 +276,35 @@ public class MainActivity extends AppCompatActivity {
             ViewGroup.LayoutParams.MATCH_PARENT
         ));
 
+        if (!isTvDevice) {
+            playerView.setOnTouchListener((view, event) -> {
+                switch (event.getAction()) {
+                    case MotionEvent.ACTION_DOWN:
+                        swipeStartX = event.getX();
+                        swipeStartY = event.getY();
+                        break;
+
+                    case MotionEvent.ACTION_UP:
+                        float dx = event.getX() - swipeStartX;
+                        float dy = event.getY() - swipeStartY;
+                        float threshold = dp(90);
+
+                        // Evitar interferir con los controles inferiores.
+                        boolean overControls =
+                            swipeStartY > view.getHeight() - dp(75);
+
+                        if (!overControls &&
+                            Math.abs(dx) > threshold &&
+                            Math.abs(dx) > Math.abs(dy) * 1.3f) {
+                            changeChannel(dx < 0 ? 1 : -1);
+                        }
+                        break;
+                }
+                // No consumir eventos: los controles de Media3 siguen funcionando.
+                return false;
+            });
+        }
+
         fullscreenButton = new Button(this);
         fullscreenButton.setText("Pantalla completa");
         fullscreenButton.setTextColor(Color.BLACK);
@@ -282,6 +322,140 @@ public class MainActivity extends AppCompatActivity {
         buttonParams.setMargins(0, dp(8), dp(8), 0);
         playerContainer.addView(fullscreenButton, buttonParams);
         fullscreenButton.setOnClickListener(v -> setFullscreen(!isFullscreen));
+
+        scaleButton = new Button(this);
+        scaleButton.setText("Escala: Ajustar");
+        scaleButton.setTextColor(Color.WHITE);
+        scaleButton.setTextSize(11);
+        scaleButton.setAllCaps(false);
+        scaleButton.setBackgroundTintList(
+            android.content.res.ColorStateList.valueOf(Color.rgb(35, 45, 55))
+        );
+        scaleButton.setFocusable(true);
+
+        FrameLayout.LayoutParams scaleParams = new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            Gravity.LEFT | Gravity.TOP
+        );
+        scaleParams.setMargins(dp(8), dp(8), 0, 0);
+        playerContainer.addView(scaleButton, scaleParams);
+
+        scaleButton.setOnClickListener(v -> {
+            android.widget.PopupMenu menu =
+                new android.widget.PopupMenu(MainActivity.this, scaleButton);
+
+            menu.getMenu().add(0, 0, 0, "Original");
+            menu.getMenu().add(0, 1, 1, "Ajustar");
+            menu.getMenu().add(0, 2, 2, "Rellenar");
+            menu.getMenu().add(0, 3, 3, "Zoom");
+
+            menu.setOnMenuItemClickListener(item -> {
+                int mode;
+                String label;
+
+                switch (item.getItemId()) {
+                    case 0:
+                        mode = androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIXED_WIDTH;
+                        label = "Escala: Original";
+                        break;
+                    case 1:
+                        mode = androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT;
+                        label = "Escala: Ajustar";
+                        break;
+                    case 2:
+                        mode = androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FILL;
+                        label = "Escala: Rellenar";
+                        break;
+                    case 3:
+                        mode = androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_ZOOM;
+                        label = "Escala: Zoom";
+                        break;
+                    default:
+                        return false;
+                }
+
+                playerView.setResizeMode(mode);
+                scaleButton.setText(label);
+                return true;
+            });
+
+            menu.show();
+        });
+
+
+        qualityButton = new Button(this);
+        qualityButton.setText("Calidad fija");
+        qualityButton.setTextColor(Color.WHITE);
+        qualityButton.setTextSize(11);
+        qualityButton.setAllCaps(false);
+        qualityButton.setEnabled(false);
+        qualityButton.setBackgroundTintList(
+            android.content.res.ColorStateList.valueOf(Color.rgb(35, 45, 55))
+        );
+
+        FrameLayout.LayoutParams qualityParams = new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            Gravity.LEFT | Gravity.TOP
+        );
+        qualityParams.setMargins(dp(8), dp(54), 0, 0);
+        playerContainer.addView(qualityButton, qualityParams);
+
+        scaleButton.setVisibility(View.GONE);
+        qualityButton.setVisibility(View.GONE);
+
+        playerView.setControllerVisibilityListener(
+            (PlayerView.ControllerVisibilityListener) visibility -> {
+                int controlsVisibility =
+                    visibility == View.VISIBLE ? View.VISIBLE : View.GONE;
+
+                scaleButton.setVisibility(controlsVisibility);
+                qualityButton.setVisibility(controlsVisibility);
+            }
+        );
+
+        qualityButton.setOnClickListener(v -> {
+            if (player == null || !hasMultipleQualities) return;
+
+            android.widget.PopupMenu menu =
+                new android.widget.PopupMenu(MainActivity.this, qualityButton);
+
+            menu.getMenu().add(0, 0, 0, "Auto");
+            menu.getMenu().add(0, 1, 1, "HD (720p o superior)");
+            menu.getMenu().add(0, 2, 2, "SD (hasta 576p)");
+
+            menu.setOnMenuItemClickListener(item -> {
+                int mode = item.getItemId();
+
+                androidx.media3.common.TrackSelectionParameters.Builder
+                    builder = player.getTrackSelectionParameters().buildUpon();
+
+                if (mode == 0) {
+                    builder.setMinVideoSize(0, 0);
+                    builder.setMaxVideoSize(
+                        Integer.MAX_VALUE, Integer.MAX_VALUE
+                    );
+                } else if (mode == 1) {
+                    builder.setMinVideoSize(1, 720);
+                    builder.setMaxVideoSize(
+                        Integer.MAX_VALUE, Integer.MAX_VALUE
+                    );
+                } else {
+                    builder.setMinVideoSize(0, 0);
+                    builder.setMaxVideoSize(
+                        Integer.MAX_VALUE, 576
+                    );
+                }
+
+                selectedQualityMode = mode;
+                player.setTrackSelectionParameters(builder.build());
+                updateQualityButton();
+                return true;
+            });
+
+            menu.show();
+        });
 
         fullscreenChannelPanel = new LinearLayout(this);
         fullscreenChannelPanel.setOrientation(LinearLayout.VERTICAL);
@@ -918,6 +1092,8 @@ public class MainActivity extends AppCompatActivity {
         );
 
         if (channelList != null) channelList.requestFocus();
+    
+        if (appUpdater != null) appUpdater.checkForUpdates();
     }
 
     private boolean isValidPresentationVideo(File file) {
@@ -1218,6 +1394,27 @@ public class MainActivity extends AppCompatActivity {
         return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
     }
 
+
+    private void updateQualityButton() {
+        if (qualityButton == null) return;
+
+        if (!hasMultipleQualities) {
+            qualityButton.setText("Calidad fija");
+            qualityButton.setEnabled(false);
+            return;
+        }
+
+        qualityButton.setEnabled(true);
+
+        if (selectedQualityMode == 1) {
+            qualityButton.setText("Calidad: HD");
+        } else if (selectedQualityMode == 2) {
+            qualityButton.setText("Calidad: SD");
+        } else {
+            qualityButton.setText("Calidad: Auto");
+        }
+    }
+
     private void createPlayer() {
         DefaultHttpDataSource.Factory httpFactory =
             new DefaultHttpDataSource.Factory()
@@ -1243,6 +1440,41 @@ public class MainActivity extends AppCompatActivity {
         playerView.setPlayer(player);
 
         player.addListener(new Player.Listener() {
+
+            @Override
+            public void onTracksChanged(
+                androidx.media3.common.Tracks tracks
+            ) {
+                java.util.Set<Integer> videoHeights =
+                    new java.util.HashSet<>();
+
+                for (int i = 0; i < tracks.getGroups().size(); i++) {
+                    androidx.media3.common.Tracks.Group group =
+                        tracks.getGroups().get(i);
+
+                    if (group.getType() ==
+                        androidx.media3.common.C.TRACK_TYPE_VIDEO) {
+
+                        for (int j = 0; j < group.length; j++) {
+                            int height = group.getTrackFormat(j).height;
+                            if (height > 0) videoHeights.add(height);
+                        }
+                    }
+                }
+
+                hasMultipleQualities = videoHeights.size() >= 2;
+
+                if (qualityButton != null) {
+                    qualityButton.setEnabled(hasMultipleQualities);
+                    updateQualityButton();
+                }
+
+                android.util.Log.d(
+                    "StreamHub",
+                    "Resoluciones de video detectadas: " + videoHeights
+                );
+            }
+
             @Override
             public void onPlayerError(PlaybackException error) {
                 Throwable cause = error;
@@ -1921,8 +2153,17 @@ public class MainActivity extends AppCompatActivity {
         channelAdapter.notifyDataSetChanged();
     }
 
+        @Override
+    protected void onResume() {
+        super.onResume();
+        if (appUpdater != null) appUpdater.onResume();
+    }
+
     @Override
-    protected void onDestroy() {
+    protected void onDestroy()
+{
+        if (appUpdater != null) appUpdater.destroy();
+
         if (introVideo != null) {
             introVideo.stopPlayback();
             introVideo = null;
