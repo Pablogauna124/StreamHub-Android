@@ -3094,71 +3094,34 @@ public class VodActivity extends Activity {
         }
 
        android.util.Log.e("StreamHubProvider", "URL página Nuupload: " + nuploadUrl);
-        String nuploadHtml = sfGetText(nuploadUrl, episodeUrl, userAgent);
-
-        StringBuilder nuuploadDiagnostic = new StringBuilder();
-        nuuploadDiagnostic.append("HTML principal: ").append(nuploadHtml.length());
-        nuuploadDiagnostic.append(" caracteres | scripts=").append(countMatches(nuploadHtml, "(?i)<script\\b"));
-        nuuploadDiagnostic.append(" | iframes=").append(countMatches(nuploadHtml, "(?i)<iframe\\b"));
-        nuuploadDiagnostic.append(" | title=").append(extractDiagnosticTitle(nuploadHtml));
-        nuuploadDiagnostic.append(" | player=").append(containsDiagnostic(nuploadHtml, "player"));
-        nuuploadDiagnostic.append(" | video=").append(containsDiagnostic(nuploadHtml, "video"));
-        nuuploadDiagnostic.append(" | m3u8=").append(containsDiagnostic(nuploadHtml, "m3u8"));
-        nuuploadDiagnostic.append(" | source=").append(containsDiagnostic(nuploadHtml, "source"));
-        nuuploadDiagnostic.append(" | atob=").append(containsDiagnostic(nuploadHtml, "atob"));
-
-
-        java.util.regex.Matcher decoder = java.util.regex.Pattern.compile(
+        java.util.regex.Pattern dp = java.util.regex.Pattern.compile(
            "([A-Za-z_$][A-Za-z0-9_$]*)\\s*\\.forEach\\s*\\(\\s*function\\s+\\w+\\s*\\(\\s*value\\s*\\)\\s*\\{\\s*([A-Za-z_$][A-Za-z0-9_$]*)\\s*\\+=\\s*String\\.fromCharCode\\s*\\(\\s*parseInt\\s*\\(\\s*atob\\s*\\(\\s*value\\s*\\)\\s*\\.replace\\s*\\(\\s*/\\\\D/g\\s*,\\s*['\"]['\"]\\s*\\)\\s*\\)\\s*-\\s*(\\d+)\\s*\\)"
-       ).matcher(nuploadHtml);
-
-              boolean decoderFound = decoder.find();
-
-       if (!decoderFound) {
-           java.util.regex.Matcher iframeMatches =
-               java.util.regex.Pattern.compile(
-                   "<iframe\\b[^>]*\\bsrc=[\"'](https?://[^\"']+)[\"']",
-                   java.util.regex.Pattern.CASE_INSENSITIVE
-               ).matcher(nuploadHtml);
-
-           while (iframeMatches.find()) {
-               String iframeSrc = iframeMatches.group(1);
-
-               try {
-                   String iframeHtml = sfGetText(
-                       iframeSrc, nuploadUrl, userAgent
-                   );
-
-                   java.util.regex.Matcher iframeDecoder =
-                       decoder.pattern().matcher(iframeHtml);
-
-                   if (iframeDecoder.find()) {
-                       nuploadHtml = iframeHtml;
-                       nuploadUrl = iframeSrc;
-                       decoder = iframeDecoder;
-                       decoderFound = true;
-
-                       android.util.Log.e(
-                           "StreamHubProvider",
-                           "Nuupload: decodificador encontrado en iframe: "
-                               + iframeSrc
-                       );
-                       break;
-                   }
-               } catch (Exception iframeError) {
-                   android.util.Log.w(
-                       "StreamHubProvider",
-                       "Iframe descartado: " + iframeSrc
-                           + " - " + iframeError.getMessage()
-                   );
-               }
-           }
-
-           
-if (!decoderFound) {
-    throw new Exception("Nuupload sin decodificador. " + nuuploadDiagnostic);
-}
-       }
+       );
+        String nuploadHtml = "";
+        StringBuilder nuploadDiagnostic = new StringBuilder();
+        java.util.regex.Matcher decoder = null;
+        boolean decoderFound = false;
+        for (int att = 1; att <= 4 && !decoderFound; att++) {
+            if (att > 1) { try { Thread.sleep(350); } catch (Exception ignored) {} }
+            nuploadHtml = sfGetText(nuploadUrl, episodeUrl, userAgent);
+            nuploadDiagnostic = new StringBuilder("Intento " + att + "/4 | HTML: " + nuploadHtml.length());
+            decoder = dp.matcher(nuploadHtml);
+            decoderFound = decoder.find();
+            if (!decoderFound) {
+                java.util.regex.Matcher im = java.util.regex.Pattern.compile("<iframe\\b[^>]*\\bsrc=[\\x22']([^\\x22']+)[\\x22']", 2).matcher(nuploadHtml);
+                while (im.find()) {
+                    String raw = im.group(1).trim();
+                    if (raw.isEmpty() || raw.startsWith("javascript:") || raw.startsWith("about:")) continue;
+                    String src = new URL(new URL(nuploadUrl), raw).toString();
+                    try {
+                        String ih = sfGetText(src, nuploadUrl, userAgent);
+                        java.util.regex.Matcher id = dp.matcher(ih);
+                        if (id.find()) { nuploadHtml = ih; nuploadUrl = src; decoder = id; decoderFound = true; break; }
+                    } catch (Exception ignored) {}
+                }
+            }
+        }
+        if (!decoderFound) throw new Exception("Nuupload sin decodificador. " + nuploadDiagnostic);
 String arrayName = decoder.group(1);
        long offset = Long.parseLong(decoder.group(3));
 
