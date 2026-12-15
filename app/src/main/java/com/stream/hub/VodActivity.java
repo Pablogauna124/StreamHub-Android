@@ -3109,104 +3109,61 @@ public class VodActivity extends Activity {
             );
         }
 
-       android.util.Log.e("StreamHubProvider", "URL página Nuupload: " + nuploadUrl);
-        java.util.regex.Pattern dp = java.util.regex.Pattern.compile(
-           "([A-Za-z_$][A-Za-z0-9_$]*)\\s*\\.forEach\\s*\\(\\s*function\\s+\\w+\\s*\\(\\s*value\\s*\\)\\s*\\{\\s*([A-Za-z_$][A-Za-z0-9_$]*)\\s*\\+=\\s*String\\.fromCharCode\\s*\\(\\s*parseInt\\s*\\(\\s*atob\\s*\\(\\s*value\\s*\\)\\s*\\.replace\\s*\\(\\s*/\\\\D/g\\s*,\\s*['\"]['\"]\\s*\\)\\s*\\)\\s*-\\s*(\\d+)\\s*\\)"
-       );
+        android.util.Log.e("StreamHubProvider", "URL página Nuupload: " + nuploadUrl);
         String nuploadHtml = "";
-        StringBuilder nuploadDiagnostic = new StringBuilder();
-        java.util.regex.Matcher decoder = null;
-        boolean decoderFound = false;
-        for (int att = 1; att <= 4 && !decoderFound; att++) {
-            if (att > 1) { try { Thread.sleep(350); } catch (Exception ignored) {} }
+        String session = null;
+        java.util.List<Long> nums = null;
+        long offset = 0L;
+        StringBuilder diag = new StringBuilder();
+
+        for (int att = 1; att <= 8; att++) {
+            if (att > 1) { try { Thread.sleep(400); } catch (Exception ignored) {} }
             nuploadHtml = sfGetText(nuploadUrl, episodeUrl, userAgent);
-            nuploadDiagnostic = new StringBuilder("Intento " + att + "/4 | HTML: " + nuploadHtml.length());
-            decoder = dp.matcher(nuploadHtml);
-            decoderFound = decoder.find();
-            if (!decoderFound) {
-                java.util.regex.Matcher im = java.util.regex.Pattern.compile("<iframe\\b[^>]*\\bsrc=[\\x22']([^\\x22']+)[\\x22']", 2).matcher(nuploadHtml);
-                while (im.find()) {
-                    String raw = im.group(1).trim();
-                    if (raw.isEmpty() || raw.startsWith("javascript:") || raw.startsWith("about:")) continue;
-                    String src = new URL(new URL(nuploadUrl), raw).toString();
+            diag = new StringBuilder("Intento " + att + "/8 | HTML: " + nuploadHtml.length());
+            session = sfGroup(nuploadHtml, "var\\s+sesz\\s*=\\s*[\"']([^\"']+)[\"']", 1);
+            if (session == null) continue;
+
+            java.util.regex.Matcher arrM = java.util.regex.Pattern.compile(
+                "var\\s+[A-Za-z0-9_$]+\\s*=\\s*\\[(.*?)\\]", java.util.regex.Pattern.DOTALL
+            ).matcher(nuploadHtml);
+            while (arrM.find()) {
+                java.util.regex.Matcher itemM = java.util.regex.Pattern.compile("[\"']([^\"']+)[\"']").matcher(arrM.group(1));
+                java.util.List<Long> cand = new java.util.ArrayList<>();
+                boolean ok = true;
+                while (itemM.find()) {
                     try {
-                        String ih = sfGetText(src, nuploadUrl, userAgent);
-                        java.util.regex.Matcher id = dp.matcher(ih);
-                        if (id.find()) { nuploadHtml = ih; nuploadUrl = src; decoder = id; decoderFound = true; break; }
-                    } catch (Exception ignored) {}
+                        byte[] dec = android.util.Base64.decode(itemM.group(1), android.util.Base64.DEFAULT);
+                        String dig = new String(dec, StandardCharsets.UTF_8).replaceAll("\\D", "");
+                        if (dig.isEmpty()) { ok = false; break; }
+                        cand.add(Long.parseLong(dig));
+                    } catch (Exception e) { ok = false; break; }
+                }
+                if (ok && cand.size() > 10
+                        && (cand.get(1) - cand.get(0)) == 12L
+                        && (cand.get(2) - cand.get(0)) == 12L
+                        && (cand.get(3) - cand.get(0)) == 8L) {
+                    nums = cand;
+                    offset = cand.get(0) - 104L;
+                    break;
                 }
             }
+            if (nums != null) break;
         }
-        if (!decoderFound) throw new Exception("Nuupload sin decodificador. " + nuploadDiagnostic);
-String arrayName = decoder.group(1);
-       long offset = Long.parseLong(decoder.group(3));
 
-       String valuesText = sfGroup(
-           nuploadHtml,
-           "var\\s+" + java.util.regex.Pattern.quote(arrayName)
-               + "\\s*=\\s*\\[(.*?)\\]",
-           1
-       );
+        if (nums == null || session == null) {
+            throw new Exception("Nuupload sin decodificador. " + diag);
+        }
 
-       String session = sfGroup(
-           nuploadHtml,
-           "var\\s+sesz\\s*=\\s*[\"']([^\"']+)[\"']",
-           1
-       );
-
-       android.util.Log.e(
-           "StreamHubProvider",
-           "Nuupload: matriz=" + arrayName
-               + ", constante=" + offset
-               + ", matrizEncontrada=" + (valuesText != null)
-               + ", sesionEncontrada=" + (session != null)
-       );
-
-       if (valuesText == null) {
-           throw new Exception("Nuupload: no se encontró la matriz de reproducción.");
-       }
-
-       if (session == null) {
-           throw new Exception("Nuupload: no se encontró la sesión sesz.");
-       }
-
-       java.util.regex.Matcher values = java.util.regex.Pattern.compile(
-           "[\"']([^\"']+)[\"']"
-       ).matcher(valuesText);
-
-       StringBuilder decodedUrl = new StringBuilder();
-
-       while (values.find()) {
-           byte[] decoded = android.util.Base64.decode(
-               values.group(1),
-               android.util.Base64.DEFAULT
-           );
-
-           String digits = new String(
-               decoded,
-               StandardCharsets.UTF_8
-           ).replaceAll("\\D", "");
-
-           if (digits.isEmpty()) {
-               throw new Exception("Nuupload: dato de reproducción inválido.");
-           }
-
-           long value = Long.parseLong(digits);
-           long character = value - offset;
-
-           if (character < 0 || character > 65535) {
-               throw new Exception("Nuupload: URL reconstruida inválida.");
-           }
-
-           decodedUrl.append((char) character);
-       }
-
-       String baseVideoUrl = decodedUrl.toString();
-
+        StringBuilder decodedUrl = new StringBuilder();
+        for (long v : nums) {
+            long ch = v - offset;
+            if (ch < 0 || ch > 65535) throw new Exception("Nuupload: URL reconstruida inválida.");
+            decodedUrl.append((char) ch);
+        }
+        String baseVideoUrl = decodedUrl.toString();
         if (!baseVideoUrl.startsWith("http")) {
             throw new Exception("Nuupload: no se pudo reconstruir la URL HLS.");
         }
-
         String finalVideoUrl = baseVideoUrl + "?s=" + session;
 
         android.util.Log.e(
@@ -3275,6 +3232,10 @@ String arrayName = decoder.group(1);
         connection.setReadTimeout(30000);
         connection.setInstanceFollowRedirects(true);
         connection.setRequestProperty("User-Agent", userAgent);
+        connection.setUseCaches(false);
+        connection.setRequestProperty("Cache-Control", "no-cache");
+        connection.setRequestProperty("Pragma", "no-cache");
+        connection.setRequestProperty("Accept-Language", "es-AR,es;q=0.9,en;q=0.8");
         connection.setRequestProperty("Referer", referer);
         connection.setRequestProperty(
             "Accept",
