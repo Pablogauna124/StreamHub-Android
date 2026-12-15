@@ -76,6 +76,9 @@ public class MainActivity extends AppCompatActivity {
     private Runnable epgTicker;
     private long lastChannelClickTime = 0;
     private String lastChannelClickName = null;
+    private LinearLayout channelFilterBar;
+    private android.widget.EditText channelSearchInput;
+    private String channelSearchQuery = "";
     private Spinner categorySpinner;
     private ListView channelList;
     private ArrayAdapter<String> channelAdapter;
@@ -93,6 +96,7 @@ public class MainActivity extends AppCompatActivity {
     private VideoView introVideo;
     private boolean introVisible = false;
     private TextView titleView;
+    private TextView liveBadgeView;
     private Button fullscreenButton;
     private Button scaleButton;
     private Button qualityButton;
@@ -139,12 +143,12 @@ public class MainActivity extends AppCompatActivity {
                 row.setOrientation(LinearLayout.HORIZONTAL);
                 row.setGravity(Gravity.CENTER_VERTICAL);
                 row.setPadding(
-                    isTvDevice ? dp(16) : dp(10),
-                    isTvDevice ? dp(8) : dp(5),
-                    isTvDevice ? dp(16) : dp(10),
-                    isTvDevice ? dp(8) : dp(5)
+                    isTvDevice ? dp(14) : dp(10),
+                    isTvDevice ? dp(6) : dp(4),
+                    isTvDevice ? dp(14) : dp(10),
+                    isTvDevice ? dp(6) : dp(4)
                 );
-                row.setMinimumHeight(isTvDevice ? dp(76) : dp(64));
+                row.setMinimumHeight(isTvDevice ? dp(58) : dp(48));
                 row.setFocusable(false);
                 row.setFocusableInTouchMode(false);
                 row.setClickable(false);
@@ -246,35 +250,141 @@ public class MainActivity extends AppCompatActivity {
         titleView.setTextSize(isTvDevice ? 30 : 24);
         titleView.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         titleView.setLetterSpacing(0.04f);
-        titleView.setTextColor(Color.rgb(0, 230, 118));
+        titleView.setTextColor(Color.rgb(0, 229, 255));
         titleView.setGravity(Gravity.CENTER_VERTICAL);
         titleView.setPadding(
-            isTvDevice ? dp(20) : dp(12), 0,
-            isTvDevice ? dp(16) : dp(12), 0
+            isTvDevice ? dp(18) : dp(12), 0,
+            isTvDevice ? dp(14) : dp(12), 0
         );
 
         android.graphics.drawable.GradientDrawable titleBackground =
             new android.graphics.drawable.GradientDrawable();
         titleBackground.setColor(Color.rgb(19, 26, 33));
-        titleBackground.setCornerRadius(dp(12));
-        titleBackground.setStroke(dp(1), Color.rgb(42, 58, 66));
+        titleBackground.setCornerRadius(dp(10));
+        titleBackground.setStroke(dp(1), Color.rgb(38, 54, 66));
         titleView.setBackground(titleBackground);
         titleView.setElevation(dp(3));
 
         LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
-            isTvDevice ? dp(64) : dp(48)
+            isTvDevice ? dp(52) : dp(42)
         );
-        titleParams.bottomMargin = isTvDevice ? dp(12) : dp(8);
+        titleParams.bottomMargin = isTvDevice ? dp(8) : dp(6);
         rootLayout.addView(titleView, titleParams);
+
+        Button vodTestButton = new Button(this);
+        vodTestButton.setText("Pelis y Series");
+        vodTestButton.setAllCaps(false);
+        vodTestButton.setTextColor(Color.rgb(10, 16, 20));
+        vodTestButton.setTypeface(null, android.graphics.Typeface.BOLD);
+        vodTestButton.setTextSize(isTvDevice ? 14 : 13);
+        vodTestButton.setFocusable(true);
+        vodTestButton.setBackgroundTintList(null);
+        final Runnable applyVodBtnVisual = () -> {
+            boolean focused = vodTestButton.hasFocus();
+            android.graphics.drawable.GradientDrawable vodBtnBg =
+                new android.graphics.drawable.GradientDrawable();
+            vodBtnBg.setCornerRadius(dp(12));
+            if (focused) {
+                vodBtnBg.setColor(Color.rgb(18, 44, 56));
+                vodBtnBg.setStroke(dp(2), Color.rgb(0, 229, 255));
+                vodTestButton.setTextColor(Color.WHITE);
+            } else {
+                vodBtnBg.setColor(Color.rgb(0, 188, 212));
+                vodBtnBg.setStroke(dp(1), Color.rgb(128, 238, 255));
+                vodTestButton.setTextColor(Color.rgb(10, 16, 20));
+            }
+            vodTestButton.setBackground(vodBtnBg);
+            vodTestButton.setElevation(focused ? dp(8) : dp(3));
+        };
+        applyVodBtnVisual.run();
+        LinearLayout.LayoutParams vodButtonParams =
+            new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                isTvDevice ? dp(42) : dp(38)
+            );
+        vodButtonParams.bottomMargin = isTvDevice ? dp(8) : dp(6);
+        rootLayout.addView(vodTestButton, vodButtonParams);
+        vodTestButton.setOnFocusChangeListener((v, hasFocus) -> {
+            applyVodBtnVisual.run();
+            v.animate()
+                .scaleX(hasFocus ? 1.04f : 1.0f)
+                .scaleY(hasFocus ? 1.04f : 1.0f)
+                .setDuration(140)
+                .start();
+        });
+        final boolean[] vodLaunching = new boolean[]{false};
+        vodTestButton.setOnClickListener(v -> {
+            if (vodLaunching[0]) return;
+            vodLaunching[0] = true;
+            v.animate()
+                .scaleX(0.93f)
+                .scaleY(0.93f)
+                .alpha(0.85f)
+                .setDuration(85)
+                .withEndAction(() ->
+                    v.animate()
+                        .scaleX(1.03f)
+                        .scaleY(1.03f)
+                        .alpha(1.0f)
+                        .setDuration(95)
+                        .withEndAction(() -> {
+                            v.setScaleX(1.0f);
+                            v.setScaleY(1.0f);
+                            vodLaunching[0] = false;
+                            startActivity(new android.content.Intent(
+                                MainActivity.this, VodActivity.class
+                            ));
+                        })
+                        .start()
+                )
+                .start();
+        });
+
 
         playerContainer = new FrameLayout(this);
         playerContainer.setBackgroundColor(Color.BLACK);
         playerView = new PlayerView(this);
+        playerView.setShowRewindButton(false);
+        playerView.setShowFastForwardButton(false);
+        playerView.setShowPreviousButton(false);
+        playerView.setShowNextButton(false);
+        playerView.setShowShuffleButton(false);
+        playerView.setShowSubtitleButton(false);
+        playerView.setControllerShowTimeoutMs(2500);
+        for (int ctrlId : new int[]{
+            androidx.media3.ui.R.id.exo_progress,
+            androidx.media3.ui.R.id.exo_position,
+            androidx.media3.ui.R.id.exo_duration
+        }) {
+            View v = playerView.findViewById(ctrlId);
+            if (v != null) v.setVisibility(View.GONE);
+        }
         playerContainer.addView(playerView, new FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.MATCH_PARENT
         ));
+
+        liveBadgeView = new TextView(this);
+        liveBadgeView.setText("● EN VIVO");
+        liveBadgeView.setTextColor(Color.WHITE);
+        liveBadgeView.setTextSize(10);
+        liveBadgeView.setTypeface(null, android.graphics.Typeface.BOLD);
+        liveBadgeView.setPadding(dp(8), dp(3), dp(8), dp(3));
+        android.graphics.drawable.GradientDrawable liveBadgeBg =
+            new android.graphics.drawable.GradientDrawable();
+        liveBadgeBg.setColor(Color.argb(190, 180, 28, 36));
+        liveBadgeBg.setCornerRadius(dp(6));
+        liveBadgeBg.setStroke(dp(1), Color.argb(160, 255, 110, 115));
+        liveBadgeView.setBackground(liveBadgeBg);
+        liveBadgeView.setVisibility(View.GONE);
+        FrameLayout.LayoutParams liveBadgeParams = new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            Gravity.RIGHT | Gravity.TOP
+        );
+        liveBadgeParams.setMargins(0, dp(8), dp(8), 0);
+        playerContainer.addView(liveBadgeView, liveBadgeParams);
 
         if (!isTvDevice) {
             playerView.setOnTouchListener((view, event) -> {
@@ -307,19 +417,21 @@ public class MainActivity extends AppCompatActivity {
 
         fullscreenButton = new Button(this);
         fullscreenButton.setText("Pantalla completa");
-        fullscreenButton.setTextColor(Color.BLACK);
-        fullscreenButton.setTextSize(12);
+        fullscreenButton.setTextColor(Color.rgb(10, 16, 20));
+        fullscreenButton.setTypeface(null, android.graphics.Typeface.BOLD);
+        fullscreenButton.setTextSize(11);
         fullscreenButton.setAllCaps(false);
         fullscreenButton.setBackgroundTintList(
-            android.content.res.ColorStateList.valueOf(Color.rgb(0, 230, 118))
+            android.content.res.ColorStateList.valueOf(Color.rgb(0, 188, 212))
         );
         fullscreenButton.setFocusable(true);
+        fullscreenButton.setVisibility(View.GONE);
         FrameLayout.LayoutParams buttonParams = new FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT,
             ViewGroup.LayoutParams.WRAP_CONTENT,
-            Gravity.RIGHT | Gravity.TOP
+            Gravity.RIGHT | Gravity.BOTTOM
         );
-        buttonParams.setMargins(0, dp(8), dp(8), 0);
+        buttonParams.setMargins(0, 0, dp(8), dp(8));
         playerContainer.addView(fullscreenButton, buttonParams);
         fullscreenButton.setOnClickListener(v -> setFullscreen(!isFullscreen));
 
@@ -407,11 +519,18 @@ public class MainActivity extends AppCompatActivity {
 
         playerView.setControllerVisibilityListener(
             (PlayerView.ControllerVisibilityListener) visibility -> {
-                int controlsVisibility =
-                    visibility == View.VISIBLE ? View.VISIBLE : View.GONE;
+                boolean shown = visibility == View.VISIBLE && currentChannel != null;
+                int controlsVisibility = shown ? View.VISIBLE : View.GONE;
 
                 scaleButton.setVisibility(controlsVisibility);
                 qualityButton.setVisibility(controlsVisibility);
+
+                if (fullscreenButton != null && currentChannel != null && !isFullscreen) {
+                    FrameLayout.LayoutParams lp =
+                        (FrameLayout.LayoutParams) fullscreenButton.getLayoutParams();
+                    lp.bottomMargin = shown ? dp(46) : dp(8);
+                    fullscreenButton.setLayoutParams(lp);
+                }
             }
         );
 
@@ -465,7 +584,7 @@ public class MainActivity extends AppCompatActivity {
 
         TextView channelPanelTitle = new TextView(this);
         channelPanelTitle.setText("CANALES");
-        channelPanelTitle.setTextColor(Color.rgb(0, 230, 118));
+        channelPanelTitle.setTextColor(Color.rgb(0, 229, 255));
         channelPanelTitle.setTextSize(18);
         channelPanelTitle.setGravity(Gravity.CENTER_VERTICAL);
         channelPanelTitle.setPadding(dp(16), dp(8), dp(12), dp(8));
@@ -551,20 +670,20 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout channelHeader = new LinearLayout(this);
         channelHeader.setOrientation(LinearLayout.HORIZONTAL);
         channelHeader.setGravity(Gravity.CENTER_VERTICAL);
-        channelHeader.setPadding(0, 0, 0, dp(8));
+        channelHeader.setPadding(0, 0, 0, dp(4));
 
         channelHeaderLogo = new ImageView(this);
         channelHeaderLogo.setScaleType(ImageView.ScaleType.FIT_CENTER);
         channelHeader.addView(channelHeaderLogo,
             new LinearLayout.LayoutParams(
-                isTvDevice ? dp(48) : dp(40),
-                isTvDevice ? dp(48) : dp(40)
+                isTvDevice ? dp(40) : dp(32),
+                isTvDevice ? dp(40) : dp(32)
             ));
 
         channelHeaderTitle = new TextView(this);
-        channelHeaderTitle.setText("Seleccioná un canal");
+        channelHeaderTitle.setText("Elegí un canal de la lista");
         channelHeaderTitle.setTextColor(Color.WHITE);
-        channelHeaderTitle.setTextSize(isTvDevice ? 19 : 16);
+        channelHeaderTitle.setTextSize(isTvDevice ? 17 : 15);
         channelHeaderTitle.setTypeface(
             android.graphics.Typeface.DEFAULT_BOLD);
         channelHeaderTitle.setGravity(Gravity.CENTER_VERTICAL);
@@ -572,19 +691,19 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout.LayoutParams channelTitleParams =
             new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-        channelTitleParams.leftMargin = dp(14);
+        channelTitleParams.leftMargin = dp(10);
         channelHeader.addView(channelHeaderTitle, channelTitleParams);
 
         epgPanel.addView(channelHeader,
             new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                isTvDevice ? dp(56) : dp(48)));
+                isTvDevice ? dp(44) : dp(36)));
 
         epgInfo = new TextView(this);
-        epgInfo.setText("GUÍA TV · Preparando programación...");
-        epgInfo.setTextColor(Color.WHITE);
-        epgInfo.setTextSize(13);
-        epgInfo.setMaxLines(3);
+        epgInfo.setText("Guía de programación disponible al sintonizar");
+        epgInfo.setTextColor(Color.rgb(185, 198, 210));
+        epgInfo.setTextSize(12);
+        epgInfo.setMaxLines(2);
         epgPanel.addView(epgInfo, new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT
@@ -596,7 +715,7 @@ public class MainActivity extends AppCompatActivity {
         epgProgress.setMax(100);
         epgProgress.setProgressTintList(
             android.content.res.ColorStateList.valueOf(
-                Color.rgb(0, 230, 118)
+                Color.rgb(0, 229, 255)
             )
         );
         epgProgress.setProgressBackgroundTintList(
@@ -621,7 +740,96 @@ public class MainActivity extends AppCompatActivity {
         rootLayout.addView(status);
 
         categorySpinner = new Spinner(this);
-        rootLayout.addView(categorySpinner);
+
+        channelFilterBar = new LinearLayout(this);
+        channelFilterBar.setOrientation(LinearLayout.HORIZONTAL);
+        channelFilterBar.setGravity(Gravity.CENTER_VERTICAL);
+
+        channelSearchInput = new android.widget.EditText(this);
+        channelSearchInput.setHint("Buscar canal...");
+        channelSearchInput.setHintTextColor(Color.rgb(140, 155, 170));
+        channelSearchInput.setTextColor(Color.WHITE);
+        channelSearchInput.setTextSize(isTvDevice ? 14 : 13);
+        channelSearchInput.setSingleLine(true);
+        channelSearchInput.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        channelSearchInput.setPadding(dp(10), 0, dp(10), 0);
+        channelSearchInput.setFocusable(true);
+        channelSearchInput.setFocusableInTouchMode(true);
+
+        final Runnable applySearchBoxStyle = () -> {
+            android.graphics.drawable.GradientDrawable searchBg =
+                new android.graphics.drawable.GradientDrawable();
+            searchBg.setColor(Color.rgb(22, 29, 38));
+            searchBg.setCornerRadius(dp(10));
+            boolean focused = channelSearchInput.hasFocus();
+            searchBg.setStroke(
+                focused ? dp(2) : dp(1),
+                focused ? Color.rgb(0, 229, 255) : Color.rgb(46, 62, 76)
+            );
+            channelSearchInput.setBackground(searchBg);
+        };
+        applySearchBoxStyle.run();
+        channelSearchInput.setOnFocusChangeListener((v, hasFocus) -> applySearchBoxStyle.run());
+
+        channelSearchInput.setOnClickListener(v -> {
+            channelSearchInput.requestFocus();
+            channelSearchInput.setSelection(channelSearchInput.getText().length());
+            channelSearchInput.postDelayed(() -> {
+                android.view.inputmethod.InputMethodManager imm =
+                    (android.view.inputmethod.InputMethodManager)
+                        getSystemService(INPUT_METHOD_SERVICE);
+                if (imm != null) {
+                    imm.showSoftInput(
+                        channelSearchInput,
+                        android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT
+                    );
+                }
+            }, 120);
+        });
+
+        channelSearchInput.setOnKeyListener((v, keyCode, event) -> {
+            if (keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER
+                    && event.getAction() == android.view.KeyEvent.ACTION_UP) {
+                channelSearchInput.requestFocus();
+                channelSearchInput.setSelection(channelSearchInput.getText().length());
+                android.view.inputmethod.InputMethodManager imm =
+                    (android.view.inputmethod.InputMethodManager)
+                        getSystemService(INPUT_METHOD_SERVICE);
+                if (imm != null) {
+                    imm.showSoftInput(
+                        channelSearchInput,
+                        android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT
+                    );
+                }
+                return true;
+            }
+            return false;
+        });
+
+        channelSearchInput.addTextChangedListener(new android.text.TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(android.text.Editable s) {
+                channelSearchQuery = s == null ? "" : s.toString().trim();
+                filterChannels();
+            }
+        });
+
+        LinearLayout.LayoutParams spinnerInBarParams =
+            new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+        spinnerInBarParams.rightMargin = dp(6);
+        channelFilterBar.addView(categorySpinner, spinnerInBarParams);
+
+        LinearLayout.LayoutParams searchInBarParams =
+            new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1.15f);
+        channelFilterBar.addView(channelSearchInput, searchInBarParams);
+
+        rootLayout.addView(channelFilterBar);
 
         channelList = new ListView(this);
         channelList.setBackgroundColor(Color.rgb(17, 21, 27));
@@ -633,9 +841,9 @@ public class MainActivity extends AppCompatActivity {
 
         android.graphics.drawable.GradientDrawable selectedRow =
             new android.graphics.drawable.GradientDrawable();
-        selectedRow.setColor(Color.rgb(25, 55, 45));
+        selectedRow.setColor(Color.rgb(22, 46, 58));
         selectedRow.setCornerRadius(dp(10));
-        selectedRow.setStroke(dp(2), Color.rgb(0, 230, 118));
+        selectedRow.setStroke(dp(2), Color.rgb(0, 229, 255));
 
         channelSelector.addState(
             new int[]{android.R.attr.state_pressed}, selectedRow);
@@ -657,14 +865,14 @@ public class MainActivity extends AppCompatActivity {
         rootLayout.removeView(playerContainer);
         rootLayout.removeView(epgPanel);
         rootLayout.removeView(status);
-        rootLayout.removeView(categorySpinner);
+        rootLayout.removeView(channelFilterBar);
         rootLayout.removeView(channelList);
 
         if (isTvDevice) {
         rootLayout.removeView(playerContainer);
         rootLayout.removeView(epgPanel);
         rootLayout.removeView(status);
-        rootLayout.removeView(categorySpinner);
+        rootLayout.removeView(channelFilterBar);
         rootLayout.removeView(channelList);
 
         contentLayout = new LinearLayout(this);
@@ -698,11 +906,12 @@ public class MainActivity extends AppCompatActivity {
             )
         );
 
-        rightColumn.addView(categorySpinner,
+        LinearLayout.LayoutParams tvFilterParams =
             new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(58)
-            )
-        );
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(48)
+            );
+        tvFilterParams.bottomMargin = dp(6);
+        rightColumn.addView(channelFilterBar, tvFilterParams);
 
         rightColumn.addView(channelList,
             new LinearLayout.LayoutParams(
@@ -748,10 +957,12 @@ public class MainActivity extends AppCompatActivity {
                     ViewGroup.LayoutParams.WRAP_CONTENT
                 ));
 
-            rootLayout.addView(categorySpinner,
+            LinearLayout.LayoutParams mobileFilterParams =
                 new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, dp(50)
-                ));
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(44)
+                );
+            mobileFilterParams.bottomMargin = dp(6);
+            rootLayout.addView(channelFilterBar, mobileFilterParams);
 
             rootLayout.addView(channelList,
                 new LinearLayout.LayoutParams(
@@ -839,6 +1050,9 @@ public class MainActivity extends AppCompatActivity {
         titleView.setVisibility(fullscreen ? View.GONE : View.VISIBLE);
         status.setVisibility(fullscreen ? View.GONE : View.VISIBLE);
         epgPanel.setVisibility(fullscreen ? View.GONE : View.VISIBLE);
+        if (channelFilterBar != null) {
+            channelFilterBar.setVisibility(fullscreen ? View.GONE : View.VISIBLE);
+        }
         categorySpinner.setVisibility(fullscreen ? View.GONE : View.VISIBLE);
         channelList.setVisibility(fullscreen ? View.GONE : View.VISIBLE);
 
@@ -874,7 +1088,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         fullscreenButton.setVisibility(
-            fullscreen ? View.GONE : View.VISIBLE
+            (!fullscreen && currentChannel != null) ? View.VISIBLE : View.GONE
         );
         fullscreenButton.setText("Pantalla completa");
 
@@ -1823,13 +2037,25 @@ public class MainActivity extends AppCompatActivity {
         if (channelHeaderLogo == null || channelHeaderTitle == null) return;
 
         if (currentChannel == null) {
-            channelHeaderTitle.setText("Seleccioná un canal");
+            channelHeaderTitle.setText("Elegí un canal de la lista");
+            if (fullscreenButton != null) {
+                fullscreenButton.setVisibility(View.GONE);
+            }
+            if (liveBadgeView != null) {
+                liveBadgeView.setVisibility(View.GONE);
+            }
             Picasso.get().cancelRequest(channelHeaderLogo);
             channelHeaderLogo.setImageDrawable(null);
             channelHeaderTitle.setTag(null);
             return;
         }
 
+        if (fullscreenButton != null && !isFullscreen) {
+            fullscreenButton.setVisibility(View.VISIBLE);
+        }
+        if (liveBadgeView != null) {
+            liveBadgeView.setVisibility(View.VISIBLE);
+        }
         channelHeaderTitle.setText(currentChannel.name);
 
         String name = currentChannel.name;
@@ -1854,7 +2080,7 @@ public class MainActivity extends AppCompatActivity {
         if (epgInfo == null || epgProgress == null) return;
 
         if (currentChannel == null) {
-            epgInfo.setText("GUÍA TV · Seleccioná un canal");
+            epgInfo.setText("Guía de programación disponible al sintonizar");
             epgProgress.setProgress(0);
             return;
         }
@@ -2136,16 +2362,30 @@ public class MainActivity extends AppCompatActivity {
         updatingCategories = false;
     }
 
+    private String normalizeChannelSearch(String text) {
+        if (text == null) return "";
+        String normalized = java.text.Normalizer.normalize(
+            text.trim().toLowerCase(java.util.Locale.ROOT),
+            java.text.Normalizer.Form.NFD
+        );
+        return normalized.replaceAll("\\p{M}", "");
+    }
+
     private void filterChannels() {
         String selected = categorySpinner.getSelectedItem() == null
             ? "Todas"
             : categorySpinner.getSelectedItem().toString();
+        String needle = normalizeChannelSearch(channelSearchQuery);
 
         visibleNames.clear();
 
         for (ChannelEntry channel : allChannels) {
-            if (selected.equals("Todas") ||
-                selected.equals(channel.category)) {
+            boolean matchesCategory = selected.equals("Todas")
+                || selected.equals(channel.category);
+            if (!matchesCategory) continue;
+
+            if (needle.isEmpty()
+                    || normalizeChannelSearch(channel.name).contains(needle)) {
                 visibleNames.add(channel.name);
             }
         }
