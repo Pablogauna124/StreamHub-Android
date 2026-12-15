@@ -98,6 +98,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView titleView;
     private TextView liveBadgeView;
     private Button fullscreenButton;
+    private Button vodTestButton;
     private Button scaleButton;
     private Button qualityButton;
     private LinearLayout fullscreenChannelPanel;
@@ -272,7 +273,7 @@ public class MainActivity extends AppCompatActivity {
         titleParams.bottomMargin = isTvDevice ? dp(8) : dp(6);
         rootLayout.addView(titleView, titleParams);
 
-        Button vodTestButton = new Button(this);
+        vodTestButton = new Button(this);
         vodTestButton.setText("Pelis y Series");
         vodTestButton.setAllCaps(false);
         vodTestButton.setTextColor(Color.rgb(10, 16, 20));
@@ -384,7 +385,7 @@ public class MainActivity extends AppCompatActivity {
             Gravity.RIGHT | Gravity.TOP
         );
         liveBadgeParams.setMargins(0, dp(8), dp(8), 0);
-        playerContainer.addView(liveBadgeView, liveBadgeParams);
+        // liveBadgeView desactivado
 
         if (!isTvDevice) {
             playerView.setOnTouchListener((view, event) -> {
@@ -1048,6 +1049,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         titleView.setVisibility(fullscreen ? View.GONE : View.VISIBLE);
+        if (vodTestButton != null) vodTestButton.setVisibility(fullscreen ? View.GONE : View.VISIBLE);
         status.setVisibility(fullscreen ? View.GONE : View.VISIBLE);
         epgPanel.setVisibility(fullscreen ? View.GONE : View.VISIBLE);
         if (channelFilterBar != null) {
@@ -2054,7 +2056,7 @@ public class MainActivity extends AppCompatActivity {
             fullscreenButton.setVisibility(View.VISIBLE);
         }
         if (liveBadgeView != null) {
-            liveBadgeView.setVisibility(View.VISIBLE);
+            liveBadgeView.setVisibility(View.GONE);
         }
         channelHeaderTitle.setText(currentChannel.name);
 
