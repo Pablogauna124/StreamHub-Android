@@ -573,6 +573,13 @@ public class VodActivity extends Activity {
                 applyVodCardFocusVisual(card, holder.poster, isSelected);
 
                 holder.title.setText(getItem(position));
+                android.widget.ProgressBar cb = card.findViewWithTag("cpb"); TextView cw = card.findViewWithTag("cwb");
+                if (cb == null) { cb = new android.widget.ProgressBar(VodActivity.this, null, android.R.attr.progressBarStyleHorizontal); cb.setTag("cpb"); cb.setProgressDrawable(buildCyanBar()); cb.setMax(100); card.addView(cb, 1, new LinearLayout.LayoutParams(-1, dp(4))); }
+                if (cw == null) { cw = new TextView(VodActivity.this); cw.setTag("cwb"); cw.setTextSize(10); cw.setTypeface(null, 1); cw.setTextColor(Color.rgb(0, 229, 255)); cw.setGravity(Gravity.CENTER); card.addView(cw); }
+                JSONObject mi = metas.optJSONObject(position);
+                JSONObject mr = mi == null ? null : getProgRec(("series".equals(mi.optString("type", kind)) ? "series:" : "movie:") + mi.optString("_provider", "easyplay") + ":" + mi.optString("id", ""));
+                int mp = getProgPct(mr);
+                if (mp > 0) { cb.setVisibility(View.VISIBLE); cb.setProgress(mp); cw.setVisibility(View.VISIBLE); cw.setText((mr.optBoolean("watched", false) || mp >= 95) ? "✓ Visto" : "Visto " + mp + "%"); } else { cb.setVisibility(View.GONE); cw.setVisibility(View.GONE); }
 
                 JSONObject item = metas.optJSONObject(position);
                 String posterUrl = item != null
@@ -673,10 +680,21 @@ public class VodActivity extends Activity {
     }
 
 
-    private boolean isSearchModeActive() {
-        if (search == null) return false;
-        boolean hasText = search.getText().toString().trim().length() > 0;
-        return hasText || search.hasFocus();
+    private boolean isSearchModeActive() { return search != null && search.getText().toString().trim().length() > 0; }
+    private JSONObject getProgRec(String k) {
+        try { String r = k == null ? null : getSharedPreferences("vod_progress", MODE_PRIVATE).getString(k, null); return r == null ? null : new JSONObject(r); } catch (Exception e) { return null; }
+    }
+    private int getProgPct(JSONObject r) {
+        if (r == null) return -1;
+        if (r.optBoolean("watched", false)) return 100;
+        long p0 = r.optLong("position", 0L), d0 = r.optLong("duration", 0L);
+        return (d0 <= 0 || p0 <= 0) ? -1 : (int) Math.min(100L, p0 * 100L / d0);
+    }
+    private android.graphics.drawable.Drawable buildCyanBar() {
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable(); bg.setColor(Color.rgb(34, 45, 56)); bg.setCornerRadius(dp(3));
+        android.graphics.drawable.GradientDrawable fg = new android.graphics.drawable.GradientDrawable(); fg.setColor(Color.rgb(0, 229, 255)); fg.setCornerRadius(dp(3));
+        android.graphics.drawable.LayerDrawable ld = new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{bg, new android.graphics.drawable.ClipDrawable(fg, Gravity.START, 1)});
+        ld.setId(0, android.R.id.background); ld.setId(1, android.R.id.progress); return ld;
     }
 
     private void updateSearchSpaceVisibility() {
@@ -781,7 +799,7 @@ public class VodActivity extends Activity {
                 long position = data.optLong("position", 0);
                 long duration = data.optLong("duration", 0);
 
-                if (duration <= 0 || position <= 0 || position >= duration) continue;
+                if (data.optBoolean("watched", false) || duration <= 0 || position <= 0 || position >= duration - 15000L) continue;
 
                 int percent = (int) Math.min(100, position * 100L / duration);
 
@@ -859,8 +877,7 @@ public class VodActivity extends Activity {
                     new android.widget.ProgressBar(
                         this, null, android.R.attr.progressBarStyleHorizontal
                     );
-                progress.setMax(100);
-                progress.setProgress(percent);
+                progress.setProgressDrawable(buildCyanBar()); progress.setMax(100); progress.setProgress(percent);
                 details.addView(progress,
                     new LinearLayout.LayoutParams(-1, dp(5)));
 
@@ -1925,16 +1942,13 @@ public class VodActivity extends Activity {
             seasonsTitle.setPadding(0, 0, dp(12), 0);
             seasonHeader.addView(seasonsTitle);
 
-            seasonSpinner = new Spinner(this);
-            android.graphics.drawable.GradientDrawable spinnerBg =
-                new android.graphics.drawable.GradientDrawable();
-            spinnerBg.setColor(Color.rgb(24, 32, 42));
-            spinnerBg.setCornerRadius(dp(8));
-            spinnerBg.setStroke(dp(1), Color.rgb(55, 72, 86));
-            seasonSpinner.setBackground(spinnerBg);
-            seasonSpinner.setPadding(dp(8), 0, dp(8), 0);
-            seasonHeader.addView(seasonSpinner,
-                new LinearLayout.LayoutParams(isTv ? dp(240) : 0, dp(40), isTv ? 0 : 1));
+            seasonSpinner = new Spinner(this, Spinner.MODE_DIALOG); seasonSpinner.setFocusable(true);
+            android.graphics.drawable.GradientDrawable pbg = new android.graphics.drawable.GradientDrawable(); pbg.setColor(Color.rgb(16, 22, 30)); pbg.setCornerRadius(dp(12)); pbg.setStroke(dp(2), Color.rgb(0, 229, 255)); seasonSpinner.setPopupBackgroundDrawable(pbg);
+            final Runnable stSp = () -> { boolean f = seasonSpinner != null && seasonSpinner.hasFocus(); android.graphics.drawable.GradientDrawable sb = new android.graphics.drawable.GradientDrawable(); sb.setColor(f ? Color.rgb(20, 48, 60) : Color.rgb(24, 34, 44)); sb.setCornerRadius(dp(10)); sb.setStroke(dp(f ? 2 : 1), f ? Color.rgb(0, 229, 255) : Color.rgb(0, 172, 193)); if (seasonSpinner != null) { seasonSpinner.setBackground(sb); seasonSpinner.setElevation(f ? dp(8) : dp(2)); } };
+            stSp.run(); seasonSpinner.setPadding(dp(12), 0, dp(12), 0);
+            seasonSpinner.setOnFocusChangeListener((v, f) -> { stSp.run(); v.animate().scaleX(f ? 1.04f : 1f).scaleY(f ? 1.04f : 1f).setDuration(120).start(); });
+            seasonSpinner.setOnTouchListener((v, ev) -> { if (ev.getAction() == 0) v.animate().scaleX(0.95f).scaleY(0.95f).setDuration(75).start(); else if (ev.getAction() == 1 || ev.getAction() == 3) { float s = v.hasFocus() ? 1.04f : 1f; v.animate().scaleX(s).scaleY(s).setDuration(90).start(); } return false; });
+            seasonHeader.addView(seasonSpinner, new LinearLayout.LayoutParams(isTv ? dp(250) : 0, dp(42), isTv ? 0 : 1));
 
             page.addView(seasonHeader, seasonHeaderParams);
 
@@ -2477,6 +2491,8 @@ public class VodActivity extends Activity {
                     intent.putExtra("mime_type", mimeType);
                     intent.putExtra("title", displayTitle);
                     intent.putExtra("poster", currentPosterUrl);
+                    intent.putExtra("content_id", seriesId);
+                    intent.putExtra("content_provider", "seriesflix");
                     attachEpisodeQueueToIntent(
                         intent,
                         "seriesflix",
@@ -3344,6 +3360,8 @@ String arrayName = decoder.group(1);
         episodesStatus = null;
         seasonSpinner = null;
         setContentView(root);
+        refreshContinueWatchingSection();
+        if (adapter != null) adapter.notifyDataSetChanged();
     }
 
     private void loadSeriesFlixEpisodes(
@@ -3433,7 +3451,7 @@ String arrayName = decoder.group(1);
                         episode.put("title", episodeTitleHtml == null
                             ? "Episodio " + episodeNumber.group()
                             : sfCleanText(episodeTitleHtml));
-                        episode.put("_sf_episode_url", new URL(
+                        String tr = sfGroup(row, "<img\\b[^>]*\\b(?:data-src|data-lazy-src|src)=[\"']([^\"']+)[\"']", 1); episode.put("thumbnail", (tr != null && !tr.trim().isEmpty() && !tr.startsWith("data:")) ? new URL(new URL(seasonUrl), tr.trim()).toString() : ""); episode.put("_sf_episode_url", new URL(
                             new URL(seasonUrl), episodeHref
                         ).toString());
                         seasonEpisodes.put(episode);
@@ -3468,15 +3486,10 @@ String arrayName = decoder.group(1);
                         if (values != null) count += values.length();
                     }
 
-                    ArrayAdapter<String> seasonAdapter =
-                        new ArrayAdapter<>(
-                            VodActivity.this,
-                            android.R.layout.simple_spinner_item,
-                            labels
-                        );
-                    seasonAdapter.setDropDownViewResource(
-                        android.R.layout.simple_spinner_dropdown_item
-                    );
+                    ArrayAdapter<String> seasonAdapter = new ArrayAdapter<String>(VodActivity.this, android.R.layout.simple_spinner_item, labels) {
+                        @Override public View getView(int pos, View conv, android.view.ViewGroup par) { TextView tv = (TextView) super.getView(pos, conv, par); tv.setTextColor(Color.rgb(0, 229, 255)); tv.setTypeface(null, 1); tv.setTextSize(14); return tv; }
+                        @Override public View getDropDownView(int pos, View conv, android.view.ViewGroup par) { TextView tv = (TextView) super.getDropDownView(pos, conv, par); boolean sel = seasonSpinner != null && seasonSpinner.getSelectedItemPosition() == pos; tv.setBackgroundColor(sel ? Color.rgb(20, 48, 60) : Color.rgb(16, 22, 30)); tv.setTextColor(sel ? Color.rgb(0, 229, 255) : Color.WHITE); tv.setTypeface(null, sel ? 1 : 0); tv.setPadding(dp(16), dp(13), dp(16), dp(13)); return tv; }
+                    };
 
                     seasonSpinner.setAdapter(seasonAdapter);
                     seasonSpinner.setOnItemSelectedListener(
@@ -3670,6 +3683,12 @@ String arrayName = decoder.group(1);
             cardParams.bottomMargin = dp(7);
             episodesContainer.addView(card, cardParams);
 
+            ImageView epTh = new ImageView(this); epTh.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            android.graphics.drawable.GradientDrawable thBg = new android.graphics.drawable.GradientDrawable(); thBg.setColor(Color.rgb(28, 37, 46)); thBg.setCornerRadius(dp(7)); epTh.setBackground(thBg); epTh.setClipToOutline(true);
+            LinearLayout.LayoutParams thP = new LinearLayout.LayoutParams(dp(106), dp(62)); thP.rightMargin = dp(11); card.addView(epTh, thP);
+            String epImg = episode.optString("thumbnail", episode.optString("still", episode.optString("image", episode.optString("poster", "")))).trim();
+            if (epImg.isEmpty() || !epImg.startsWith("http")) epImg = currentPosterUrl;
+            if (epImg != null && epImg.startsWith("http")) Picasso.get().load(epImg).fit().centerCrop().into(epTh); else epTh.setImageResource(android.R.drawable.ic_menu_gallery);
             LinearLayout textCol = new LinearLayout(this);
             textCol.setOrientation(LinearLayout.VERTICAL);
 
@@ -3722,8 +3741,14 @@ String arrayName = decoder.group(1);
             textColParams.rightMargin = dp(10);
             card.addView(textCol, textColParams);
 
+            JSONObject epR = getProgRec("episode:" + currentProvider + ":" + currentTitleId + ":" + selectedSeasonNumber + ":" + selectedEpisodeNumber);
+            int epP = getProgPct(epR);
+            if (epP > 0) {
+                TextView epL = new TextView(this); epL.setText((epR.optBoolean("watched", false) || epP >= 95) ? "✓ Visto" : "Visto " + epP + "%"); epL.setTextColor(Color.rgb(0, 229, 255)); epL.setTextSize(11); epL.setTypeface(null, 1); epL.setPadding(0, dp(4), 0, dp(2)); textCol.addView(epL);
+                android.widget.ProgressBar epB = new android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal); epB.setProgressDrawable(buildCyanBar()); epB.setMax(100); epB.setProgress(epP); textCol.addView(epB, new LinearLayout.LayoutParams(-1, dp(4)));
+            }
             TextView playBadge = new TextView(this);
-            playBadge.setText("▶ Reproducir");
+            playBadge.setText(epP > 0 && !(epR.optBoolean("watched", false) || epP >= 95) ? "▶ Continuar" : "▶ Reproducir");
             playBadge.setTextSize(12);
             playBadge.setTypeface(null, android.graphics.Typeface.BOLD);
             playBadge.setTextColor(Color.rgb(10, 16, 20));
