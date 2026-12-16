@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fondos oscuros del reproductor -->
+    <color name="exo_black_opacity_60">#98000000</color>
+    <color name="exo_black_opacity_70">#B3000000</color>
+
+    <!-- Barra inferior con tinte verde oscuro -->
+    <color name="exo_bottom_bar_background">#D9087A3B</color>
+
+    <!-- Textos secundarios e iconos -->
+    <color name="exo_white">#FFFFFFFF</color>
+    <color name="exo_white_opacity_70">#B3FFFFFF</color>
+</resources>

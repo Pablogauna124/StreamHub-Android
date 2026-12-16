@@ -27,6 +27,11 @@
             </intent-filter>
         </activity>
     
+        <activity
+            android:name=".VodActivity"
+            android:exported="false" 
+            android:windowSoftInputMode="adjustNothing"/>
+            
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -36,5 +41,13 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+        <activity
+            android:name=".VodPlayerActivity"
+            android:exported="false" />
+    
+        <activity
+            android:name=".CineCalidadWebActivity"
+            android:exported="false"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize" />
 </application>
 </manifest>

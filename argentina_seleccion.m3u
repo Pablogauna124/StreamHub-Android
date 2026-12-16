@@ -1,0 +1,41 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="605dtv.ar" tvg-name="AR | FOX SPORTS 1 HD" tvg-logo="http://new.oaktvpro.club:2095/images/11a73bece1d00e94d41827465226bb9f.png" group-title="ARGENTINA",AR | FOX SPORTS 1 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5727.m3u
+#EXTINF:-1 tvg-id="606dtv.ar" tvg-name="AR | FOX SPORTS 2 HD" tvg-logo="http://new.oaktvpro.club:2095/images/a8a2a67a9d323de3a28bd40f03009ebf.png" group-title="ARGENTINA",AR | FOX SPORTS 2 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5729.m3u
+#EXTINF:-1 tvg-id="607dtv.ar" tvg-name="AR | FOX SPORTS 3 HD" tvg-logo="http://new.oaktvpro.club:2095/images/b4749e05dfc75170de117201cde9e374.png" group-title="ARGENTINA",AR | FOX SPORTS 3 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5731.m3u
+#EXTINF:-1 tvg-id="123dtv.ar" tvg-name="AR | TELEFE HD" tvg-logo="http://new.oaktvpro.club:2095/images/05f8899cbc9a9510ebb015e10de57617.png" group-title="ARGENTINA",AR | TELEFE HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5733.m3u
+#EXTINF:-1 tvg-id="629dtv.cl" tvg-name="AR | TYC SPORTS HD" tvg-logo="http://new.oaktvpro.club:2095/images/aea10b442b97eeefcaf68e03a30dda1f.png" group-title="ARGENTINA",AR | TYC SPORTS HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5736.m3u
+#EXTINF:-1 tvg-id="622dtv.ar" tvg-name="AR  | ESPN 2 HD" tvg-logo="http://new.oaktvpro.club:2095/images/339a07f27bf4deb373b38730ee65bdf9.png" group-title="ARGENTINA",AR  | ESPN 2 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5741.m3u
+#EXTINF:-1 tvg-id="656dtv.ar" tvg-name="AR | DEPOR TV HD" tvg-logo="noimage.png" group-title="ARGENTINA",AR | DEPOR TV HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5743.m3u
+#EXTINF:-1 tvg-id="152dtv.cl" tvg-name="AR | CANAL 13 HD (sat)" tvg-logo="http://new.oaktvpro.club:2095/images/7e0b06d28bc985825fc29a414703ed68.png" group-title="ARGENTINA",AR | CANAL 13 HD (sat)
+http://new.strp.pro:8080/live/964186982/3soxiglu/5746.m3u
+#EXTINF:-1 tvg-id="" tvg-name="AR | EL NUEVE HD (sat)" tvg-logo="http://new.oaktvpro.club:2095/images/bcbe7526bf90e9dea1439efb355d156a.png" group-title="ARGENTINA",AR | EL NUEVE HD (sat)
+http://new.strp.pro:8080/live/964186982/3soxiglu/5749.m3u
+#EXTINF:-1 tvg-id="717dtv.ar" tvg-name="AR | C5N HD" tvg-logo="http://new.oaktvpro.club:2095/images/f7ce0d4e21dab8ff61183d3ea87b4355.jpg" group-title="ARGENTINA",AR | C5N HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5752.m3u
+#EXTINF:-1 tvg-id="238dtv.ar" tvg-name="AR | VOLVER" tvg-logo="http://new.oaktvpro.club:2095/images/dca78cdffefe8dd6889fa54cb9d982a4.png" group-title="ARGENTINA",AR | VOLVER
+http://new.strp.pro:8080/live/964186982/3soxiglu/5753.m3u
+#EXTINF:-1 tvg-id="726dtv.ar" tvg-name="AR | Telemax HD" tvg-logo="http://new.oaktvpro.club:2095/images/10a353b3f6bd2b499ba6a041c8a2bdd4.png" group-title="ARGENTINA",AR | Telemax HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5758.m3u
+#EXTINF:-1 tvg-id="719dtv.ar" tvg-name="AR | A24 HD" tvg-logo="http://new.oaktvpro.club:2095/images/0ce348545b1f4e94312d36d814e88ebe.jpg" group-title="ARGENTINA",AR | A24 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5760.m3u
+#EXTINF:-1 tvg-id="" tvg-name="AR-| ARGENTINISIMA HD" tvg-logo="noimage.png" group-title="ARGENTINA",AR-| ARGENTINISIMA HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5765.m3u
+#EXTINF:-1 tvg-id="el-garage.ar" tvg-name="AR-| EL GARAGE TV HD" tvg-logo="noimage.png" group-title="ARGENTINA",AR-| EL GARAGE TV HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5767.m3u
+#EXTINF:-1 tvg-id="716dtv.ar" tvg-name="AR | NOTICIAS TN HD" tvg-logo="noimage.png" group-title="ARGENTINA",AR | NOTICIAS TN HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5769.m3u
+#EXTINF:-1 tvg-id="236dtv.ar" tvg-name="AR | CIUDAD MAGAZINE" tvg-logo="noimage.png" group-title="ARGENTINA",AR | CIUDAD MAGAZINE
+http://new.strp.pro:8080/live/964186982/3soxiglu/5773.m3u
+#EXTINF:-1 tvg-id="" tvg-name="EsPñ pREMIUM" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/ESPN_Premium_logo.svg/960px-ESPN_Premium_logo.svg.png" group-title="ARGENTINA",EsPñ pREMIUM
+http://new.strp.pro:8080/live/964186982/3soxiglu/392572.m3u
+#EXTINF:-1 tvg-id="123dtv.ar" tvg-name="AR | TELEFE HD (sat)" tvg-logo="" group-title="ARGENTINA",AR | TELEFE HD (sat)
+http://new.strp.pro:8080/live/964186982/3soxiglu/422609.m3u
+#EXTINF:-1 tvg-id="629dtv.cl" tvg-name="AR | TYC SPORTS FHD ((sat)" tvg-logo="http://new.oaktvpro.club:2095/images/aea10b442b97eeefcaf68e03a30dda1f.png" group-title="ARGENTINA",AR | TYC SPORTS FHD ((sat)
+http://new.strp.pro:8080/live/964186982/3soxiglu/302090.m3u

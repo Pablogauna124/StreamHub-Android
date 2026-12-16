@@ -1,0 +1,407 @@
+#EXTM3U
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/a24.png",A24
+http://201.79.43.227:8085/canal/1163
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/ar_america.png",America
+http://201.79.43.227:8085/canal/1068
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/c5n.png",C5N
+http://201.79.43.227:8085/canal/1162
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/elnueveargentina.png",El Nueve
+http://201.79.43.227:8085/canal/353
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/el13argentina.png",El Trece
+http://201.79.43.227:8085/canal/362
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/telefe.png",Telefe
+http://201.79.43.227:8085/canal/874
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/trece_colombia.png",Trece
+http://201.79.43.227:8085/canal/943
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cine247.png",Cine Infantil Sagas HD
+http://201.79.43.227:8085/canal/172
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/discoverykids.png",Discovery Kids
+http://201.79.43.227:8085/canal/264
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/disneychannel.png",Disney Channel
+http://201.79.43.227:8085/canal/280
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/disneyjr.png",Disney Junior
+http://201.79.43.227:8085/canal/284
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/disneyxd.png",Disney XD
+http://201.79.43.227:8085/canal/289
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/nick2.png",Nick 2 HD
+http://201.79.43.227:8085/canal/726
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/nick.png",Nick HD
+http://201.79.43.227:8085/canal/728
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/nickjr.png",Nick JR
+http://201.79.43.227:8085/canal/729
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/nicktoons.png",Nick Toons
+http://201.79.43.227:8085/canal/735
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/nickelodeon.png",Nickelodeon
+http://201.79.43.227:8085/canal/736
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/pakapaka.png",PakaPaka
+http://201.79.43.227:8085/canal/748
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/tooncast.png",Tooncast
+http://201.79.43.227:8085/canal/941
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/amc.png",AMC
+http://201.79.43.227:8085/canal/29
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/axn.png",AXN
+http://201.79.43.227:8085/canal/54
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cinecanal.png",Cinecanal
+http://201.79.43.227:8085/canal/185
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cinemax.png",Cinemax HD
+http://201.79.43.227:8085/canal/196
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/fx.png",FX
+http://201.79.43.227:8085/canal/474
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/hbo.png",HBO
+http://201.79.43.227:8085/canal/512
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/hbo2.png",HBO 2
+http://201.79.43.227:8085/canal/518
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/hbofamily.png",HBO Family
+http://201.79.43.227:8085/canal/525
+#EXTINF:-1 tvg-logo="https://i.tvcluboficial.com/hbomundi.png",HBO Mundi
+http://201.79.43.227:8085/canal/1101
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/hboplus.png",HBO Plus
+http://201.79.43.227:8085/canal/531
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/hboplus.png",HBO Plus Oeste HD
+http://201.79.43.227:8085/canal/536
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/hbopop.png",HBO Pop
+http://201.79.43.227:8085/canal/538
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/hboxtreme.png",HBO Xtreme
+http://201.79.43.227:8085/canal/543
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/paramount.png",Paramount HD
+http://201.79.43.227:8085/canal/753
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/sony.png",Sony
+http://201.79.43.227:8085/canal/815
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/space.png",Space
+http://201.79.43.227:8085/canal/823
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/star.png",Star Channel
+http://201.79.43.227:8085/canal/832
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/star_fun.png",Star Fun
+http://201.79.43.227:8085/canal/836
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/star_hits.png",Star Hits HD
+http://201.79.43.227:8085/canal/837
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/studiouniversal.png",Studio Universal
+http://201.79.43.227:8085/canal/845
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/syfy.png",SyFy
+http://201.79.43.227:8085/canal/853
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/tcm.png",TCM
+http://201.79.43.227:8085/canal/862
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/tnt.png",TNT
+http://201.79.43.227:8085/canal/921
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/tnt.png",TNT Novelas
+http://201.79.43.227:8085/canal/1176
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/tntseries.png",TNT Series
+http://201.79.43.227:8085/canal/929
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/tntsports.png",TNT Sports | Argentina
+http://201.79.43.227:8085/canal/934
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/universal.png",Universal Channel
+http://201.79.43.227:8085/canal/984
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/universal_cinema.png",Universal Cinema HD
+http://201.79.43.227:8085/canal/988
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/universal_comedy.png",Universal Comedy HD
+http://201.79.43.227:8085/canal/992
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/universal_crime.png",Universal Crime HD
+http://201.79.43.227:8085/canal/996
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/universal.png",Universal HD
+http://201.79.43.227:8085/canal/998
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/universal_premier.png",Universal Premiere HD
+http://201.79.43.227:8085/canal/1003
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/universal_reality.png",Universal Reality HD
+http://201.79.43.227:8085/canal/1006
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/warnerchannel.png",Warner Channel
+http://201.79.43.227:8085/canal/1032
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/animalplanet.png",Animal Planet
+http://201.79.43.227:8085/canal/41
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/discoverychannel.png",Discovery Channel
+http://201.79.43.227:8085/canal/247
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/discoverycivilization.png",Discovery Civilization
+http://201.79.43.227:8085/canal/252
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/discoveryhh.png",Discovery H&H
+http://201.79.43.227:8085/canal/254
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/discoverysci.png",Discovery SCI
+http://201.79.43.227:8085/canal/267
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/discoverytheater.png",Discovery Theater HD
+http://201.79.43.227:8085/canal/271
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/discoveryturbo.png",Discovery Turbo
+http://201.79.43.227:8085/canal/274
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/discoveryworld.png",Discovery World
+http://201.79.43.227:8085/canal/276
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/elgourmet.png",El Gourmet
+http://201.79.43.227:8085/canal/349
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/history.png",History Channel
+http://201.79.43.227:8085/canal/558
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/investigationdiscovery.png",Investigation Discovery
+http://201.79.43.227:8085/canal/579
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/tlc.png",TLC
+http://201.79.43.227:8085/canal/911
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/directvsports.png",DSports
+http://201.79.43.227:8085/canal/312
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/directvplus.png",DSports +
+http://201.79.43.227:8085/canal/314
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/directvsports2.png",DSports 2
+http://201.79.43.227:8085/canal/315
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/directvsports.png",DSports HD op. 2
+http://201.79.43.227:8085/canal/1144
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espn.png",ESPN 1 | Argentina
+http://201.79.43.227:8085/canal/1111
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espn.png",ESPN 1 | Sur
+http://201.79.43.227:8085/canal/368
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espn2.png",ESPN 2 HD
+http://201.79.43.227:8085/canal/375
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espn2.png",ESPN 2 | Sur
+http://201.79.43.227:8085/canal/372
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espn3.png",ESPN 3 HD
+http://201.79.43.227:8085/canal/386
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espn3.png",ESPN 3 | Sur
+http://201.79.43.227:8085/canal/1127
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espn4.png",ESPN 4 | Sur
+http://201.79.43.227:8085/canal/1069
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espn.png",ESPN 5 HD
+http://201.79.43.227:8085/canal/1104
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espn.png",ESPN 6 HD
+http://201.79.43.227:8085/canal/1105
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espn.png",ESPN 7 HD
+http://201.79.43.227:8085/canal/1106
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espn.png",ESPN Deportes
+http://201.79.43.227:8085/canal/1165
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espn.png",ESPN HD
+http://201.79.43.227:8085/canal/400
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espnplus.png",ESPN Plus
+http://201.79.43.227:8085/canal/404
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espnpremium.png",ESPN Premium HD
+http://201.79.43.227:8085/canal/408
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/foxdeportes.png",Fox Deportes
+http://201.79.43.227:8085/canal/1114
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/foxsportssur.png",Fox Sports 1 | Sur
+http://201.79.43.227:8085/canal/435
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/foxsports2.png",Fox Sports 2 | HD
+http://201.79.43.227:8085/canal/439
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/foxsports2sur.png",Fox Sports 2 | Sur
+http://201.79.43.227:8085/canal/436
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/foxsports3.png",Fox Sports 3 | HD
+http://201.79.43.227:8085/canal/446
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/foxsports3sur.png",Fox Sports 3 | Sur
+http://201.79.43.227:8085/canal/468
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/foxsports.png",Fox Sports HD
+http://201.79.43.227:8085/canal/454
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/foxsportspremium.png",Fox Sports Premium 
+http://201.79.43.227:8085/canal/461
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/movistar_deportes2.png",Movistar Deportes 2 HD
+http://201.79.43.227:8085/canal/664
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/movistar_deportes.png",Movistar Deportes HD
+http://201.79.43.227:8085/canal/665
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/tvcdeportes.png",TVC Deportes
+http://201.79.43.227:8085/canal/965
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/tycsports.png",TyC Sports HD
+http://201.79.43.227:8085/canal/1143
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/tycsports.png",Tyc Sports
+http://201.79.43.227:8085/canal/974
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/quieromusica.png",Quiero Musica
+http://201.79.43.227:8085/canal/779
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/tumusicahd.png",Tu Musica HD
+http://201.79.43.227:8085/canal/951
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/alf.png",Alf 24/7
+http://201.79.43.227:8085/canal/28
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/animaniacs.png",Animaniacs 24/7
+http://201.79.43.227:8085/canal/43
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/247.png",Bayblade 24/7
+http://201.79.43.227:8085/canal/85
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/bobesponja.png",Bob Esponja 24/7
+http://201.79.43.227:8085/canal/96
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/breakingbad.png",Breaking Bad 24/7
+http://201.79.43.227:8085/canal/98
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/caballeroszodiaco.png",Caballeros del Zodiaco 24/7
+http://201.79.43.227:8085/canal/100
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/247.png",Calabozos y Dragones 24/7
+http://201.79.43.227:8085/canal/103
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cantinflas.png",Cantinflas 24/7
+http://201.79.43.227:8085/canal/123
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/casocerrado.png",Caso Cerrado 24/7
+http://201.79.43.227:8085/canal/138
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/chapulincolorado.png",Chapulin Colorado 24/7
+http://201.79.43.227:8085/canal/152
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cine247.png",Cine 2024
+http://201.79.43.227:8085/canal/1099
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cine247.png",Cine 2025
+http://201.79.43.227:8085/canal/1159
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cine247.png",Cine 2026
+http://201.79.43.227:8085/canal/1180
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cine247.png",Cine Accion 
+http://201.79.43.227:8085/canal/157
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cine247.png",Cine Accion Sagas
+http://201.79.43.227:8085/canal/159
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cine247.png",Cine Comedia
+http://201.79.43.227:8085/canal/161
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cine247.png",Cine Comedia 1 HD
+http://201.79.43.227:8085/canal/162
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cine247.png",Cine Comedia 2
+http://201.79.43.227:8085/canal/163
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cine247.png",Cine Ficcion/Fantasia
+http://201.79.43.227:8085/canal/165
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cine247.png",Cine Ficcion/Fantasia 2
+http://201.79.43.227:8085/canal/166
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cinelatino.png",Cine Latino
+http://201.79.43.227:8085/canal/173
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cine247.png",Cine Marvel
+http://201.79.43.227:8085/canal/176
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cine247.png",Cine Romance
+http://201.79.43.227:8085/canal/178
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cine247.png",Cine Terror
+http://201.79.43.227:8085/canal/180
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cine247.png",Cine Terror Sagas HD
+http://201.79.43.227:8085/canal/182
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cine247.png",Cine Zombis
+http://201.79.43.227:8085/canal/183
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/cinemadinamita.png",Cinema Dinamita
+http://201.79.43.227:8085/canal/1153
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/coraje.png",Coraje el Perro Cobarde 24/7
+http://201.79.43.227:8085/canal/223
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/dinosaurios.png",Dinosaurios 24/7
+http://201.79.43.227:8085/canal/244
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/doraemon.png",Doraemon 24/7
+http://201.79.43.227:8085/canal/297
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/247.png",Doug 24/7
+http://201.79.43.227:8085/canal/298
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/drhouse.png",Dr. House 24/7
+http://201.79.43.227:8085/canal/299
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/dragonball.png",Dragon Ball 24/7
+http://201.79.43.227:8085/canal/301
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/dragonballgt.png",Dragon Ball GT 24/7
+http://201.79.43.227:8085/canal/303
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/dragonballsuper.png",Dragon Ball Super 24/7
+http://201.79.43.227:8085/canal/305
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/dragonballz.png",Dragon Ball Z 24/7
+http://201.79.43.227:8085/canal/307
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/247.png",Duelo Xiaolin 24/7
+http://201.79.43.227:8085/canal/330
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/247.png",Ed, Edd y Eddy 24/7
+http://201.79.43.227:8085/canal/339
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/elchavodel8.png",El Chavo del 8 24/7
+http://201.79.43.227:8085/canal/344
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/elcondepatula.png",El Conde Patula 24/7
+http://201.79.43.227:8085/canal/345
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/elcoyote.png",El Coyote y el Correcaminos 24/7
+http://201.79.43.227:8085/canal/346
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/elgalloclaudio.png",El Gallo Claudio 24/7
+http://201.79.43.227:8085/canal/347
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/elpajaroloco.png",El Pajaro Loco 24/7
+http://201.79.43.227:8085/canal/355
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/247.png",El Pato Darkwing 24/7
+http://201.79.43.227:8085/canal/356
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/elprincipedelrap.png",El Principe del Rap 24/7
+http://201.79.43.227:8085/canal/357
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/247.png",Elementary 24/7
+http://201.79.43.227:8085/canal/363
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/fearthewalkingdead.png",Fear The Walking Dead 24/7
+http://201.79.43.227:8085/canal/415
+#EXTINF:-1 tvg-logo="",Futurama 24/7
+http://201.79.43.227:8085/canal/473
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/gameofthrones.png",Game of Thrones 24/7
+http://201.79.43.227:8085/canal/484
+#EXTINF:-1 tvg-logo="",Garfield 24/7
+http://201.79.43.227:8085/canal/486
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/greysanatomy.png",Greys Anatomy 24/7
+http://201.79.43.227:8085/canal/505
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/247.png",Hercules 24/7
+http://201.79.43.227:8085/canal/550
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/heyarnold.png",Hey Arnold 24/7
+http://201.79.43.227:8085/canal/551
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/ironman.png",Ironman 24/7
+http://201.79.43.227:8085/canal/582
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/johnnybravo.png",Johnny Bravo 24/7
+http://201.79.43.227:8085/canal/584
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/247.png",La Casa de los Dibujos 24/7
+http://201.79.43.227:8085/canal/590
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/lafamiliamonster.png",La Familia Monster 24/7
+http://201.79.43.227:8085/canal/591
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/lahorapico.png",La Hora Pico 24/7
+http://201.79.43.227:8085/canal/593
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/lapanterarosa.png",La Pantera Rosa 24/7
+http://201.79.43.227:8085/canal/597
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/lavacayelpollito.png",La Vaca y ElPollito 24/7
+http://201.79.43.227:8085/canal/606
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/247.png",Las Aventuras de Tom Sawyer 24/7
+http://201.79.43.227:8085/canal/607
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/247.png",Las Chicas Super Poderosas 24/7
+http://201.79.43.227:8085/canal/608
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/letemesalaoscuridad.png",Le Temes a la Oscuridad 24/7
+http://201.79.43.227:8085/canal/611
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/looneytunes.png",Looney Tunes 24/7
+http://201.79.43.227:8085/canal/618
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/los3chiflados.png",Los 3 Chiflados 24/7
+http://201.79.43.227:8085/canal/619
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/losaniosmaravillosos.png",Los Años Maravillosos 24/7
+http://201.79.43.227:8085/canal/621
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/247.png",Los Chicos del Barrio 24/7
+http://201.79.43.227:8085/canal/622
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/247.png",Los Expedientes Secretos X 24/7
+http://201.79.43.227:8085/canal/623
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/lospicapiedra.png",Los Picapiedra 24/7
+http://201.79.43.227:8085/canal/625
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/lospinguinosdemadagascar.png",Los Pinguinos de Madagascar 24/7
+http://201.79.43.227:8085/canal/626
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/lospitufos.png",Los Pitufos 24/7
+http://201.79.43.227:8085/canal/627
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/lossimpsons.png",Los Simpson 24/7
+http://201.79.43.227:8085/canal/635
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/losvengadoresunidos.png",Los Vengadores Unidos 24/7
+http://201.79.43.227:8085/canal/638
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/malcolm.png",Malcolm 24/7
+http://201.79.43.227:8085/canal/640
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/maxsteel.png",Max Steel 24/7
+http://201.79.43.227:8085/canal/647
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/mazingerz.png",Mazinger Z 24/7
+http://201.79.43.227:8085/canal/649
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/movistar_comedia.png",Movistar Cine Ñ
+http://201.79.43.227:8085/canal/662
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/mrbean.png",Mr. Bean 24/7
+http://201.79.43.227:8085/canal/670
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/naruto.png",Naruto 24/7
+http://201.79.43.227:8085/canal/702
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/neongenesis.png",Neon Genesis Evangelion 24/7
+http://201.79.43.227:8085/canal/716
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/247.png",Nosotros los Guapos 24/7
+http://201.79.43.227:8085/canal/739
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/onepunchman.png",One Punch Man 24/7
+http://201.79.43.227:8085/canal/744
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/padredefamilia.png",Padre de Familia 24/7
+http://201.79.43.227:8085/canal/747
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/patoaventuras.png",Patoaventuras 24/7
+http://201.79.43.227:8085/canal/758
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/patrullacanina.png",Patrulla Canina 24/7
+http://201.79.43.227:8085/canal/759
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/peppapig.png",Peppa Pig 24/7
+http://201.79.43.227:8085/canal/760
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/pinkyycerebro.png",Pinky y Cerebro 24/7
+http://201.79.43.227:8085/canal/771
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/pokemon.png",Pokemon 24/7
+http://201.79.43.227:8085/canal/773
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/ranma.png",Ranma 1/2 24/7
+http://201.79.43.227:8085/canal/782
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/247.png",Rugrats 24/7
+http://201.79.43.227:8085/canal/797
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/247.png",Rugrats Crecidos 24/7
+http://201.79.43.227:8085/canal/798
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/sakura.png",Sakura Card Captor 24/7
+http://201.79.43.227:8085/canal/800
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/scoobydoo.png",Scooby Doo 24/7
+http://201.79.43.227:8085/canal/804
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/smallville.png",Smallville 24/7
+http://201.79.43.227:8085/canal/812
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/spiderman.png",Spiderman 24/7
+http://201.79.43.227:8085/canal/827
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/starz_cinema.png",Starz Cinema
+http://201.79.43.227:8085/canal/839
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/supercampeones.png",Super Campeones 24/7
+http://201.79.43.227:8085/canal/850
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/supernatural.png",Supernatural 24/7
+http://201.79.43.227:8085/canal/851
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/thebigbangtheory.png",The Big Bang Theory 24/7
+http://201.79.43.227:8085/canal/899
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/tomyjerry.png",Tom y Jerry 24/7
+http://201.79.43.227:8085/canal/940
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/trollhunters.png",TrollHunters 24/7
+http://201.79.43.227:8085/canal/945
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/twoandhalfmen.png",Two And a Half Men 24/7
+http://201.79.43.227:8085/canal/973
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/247.png",Yogui 24/7
+http://201.79.43.227:8085/canal/1051
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/yugioh.png",Yu-Gi-Oh! 24/7
+http://201.79.43.227:8085/canal/1052
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/ae.png",A&E
+http://201.79.43.227:8085/canal/5

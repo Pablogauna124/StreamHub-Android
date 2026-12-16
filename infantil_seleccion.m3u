@@ -1,0 +1,17 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="304dtv.cl" tvg-name="CARTOON NETWORK HD" tvg-logo="http://new.oaktvpro.club:2095/images/f15eb23dd2b38cc112d083131f6104ae.png" group-title=" INFANTIL",CARTOON NETWORK HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/17575.m3u
+#EXTINF:-1 tvg-id="334dtv.cl" tvg-name="CARTOONITO HD" tvg-logo="http://new.oaktvpro.club:2095/images/a5559c91265601b6d3f6096151a6fbb3.png" group-title=" INFANTIL",CARTOONITO HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5473.m3u
+#EXTINF:-1 tvg-id="330dtv.co" tvg-name="DISCOVERY KIDS HD" tvg-logo="http://new.oaktvpro.club:2095/images/6c8463be5d69521692c3f7f0de6123dc.png" group-title=" INFANTIL",DISCOVERY KIDS HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/17576.m3u
+#EXTINF:-1 tvg-id="315dtv.cl" tvg-name="DISNEY JR HD" tvg-logo="http://new.oaktvpro.club:2095/images/843ab947cb4d3ccfc498dae43a9df626.png" group-title=" INFANTIL",DISNEY JR HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/17578.m3u
+#EXTINF:-1 tvg-id="" tvg-name="DREAMWORKS HD" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWGUVf2PFu1WJ4g2eTi89kjSsLWROaWXeJfA&s" group-title=" INFANTIL",DREAMWORKS HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/409559.m3u
+#EXTINF:-1 tvg-id="308dtv.cl" tvg-name="NICK HD (ba)" tvg-logo="http://new.oaktvpro.club:2095/images/d603ee2e1236c5e2c520e4badf4e6a61.png" group-title=" INFANTIL",NICK HD (ba)
+http://new.strp.pro:8080/live/964186982/3soxiglu/5476.m3u
+#EXTINF:-1 tvg-id="309dtv.cl" tvg-name="NICK JR HD" tvg-logo="http://new.oaktvpro.club:2095/images/d9de3420ee5ed37c7430fa23e32f2468.png" group-title=" INFANTIL",NICK JR HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5477.m3u
+#EXTINF:-1 tvg-id="308dtv.cl" tvg-name="NICKELODEON HD" tvg-logo="http://new.oaktvpro.club:2095/images/39c7df4ac1f024c0585a2b00a80e3001.png" group-title=" INFANTIL",NICKELODEON HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/17579.m3u

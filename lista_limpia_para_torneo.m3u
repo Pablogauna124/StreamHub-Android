@@ -1,0 +1,637 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="" tvg-name="[Canal+ PL	] CINEMAX 2 HD" tvg-logo="" group-title="POLONIA", [Canal+ Pl ] Cinemax 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/257887
+#EXTINF:-1 tvg-id="" tvg-name="[Canal+ PL	] HBO" tvg-logo="" group-title="POLONIA", [Canal+ Pl ] Hbo
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/257923
+#EXTINF:-1 tvg-id="" tvg-name="[Canal+ PL	] HBO 2" tvg-logo="" group-title="POLONIA", [Canal+ Pl ] Hbo 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/257924
+#EXTINF:-1 tvg-id="" tvg-name="[Canal+ PL	] HBO 3" tvg-logo="" group-title="POLONIA", [Canal+ Pl ] Hbo 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/257925
+#EXTINF:-1 tvg-id="" tvg-name="[Canal+ PL	] PARAMOUNT CHANNEL HD" tvg-logo="" group-title="POLONIA", [Canal+ Pl ] Paramount Channel
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/257950
+#EXTINF:-1 tvg-id="" tvg-name="[Canal+ PL	] TNT" tvg-logo="" group-title="POLONIA", [Canal+ Pl ] Tnt
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/257980
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/a24.png", A24
+http://201.79.43.227:8085/canal/1163
+#EXTINF:-1 tvg-id="" tvg-name="AMC SD" tvg-logo="https://logodownload.org/wp-content/uploads/2020/01/amc-logo-1.png" group-title="→ CINE Y SERIES ESPAÑA  ←", Amc
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/236420
+#EXTINF:-1 tvg-id="" tvg-name="AMC BREAK HD" tvg-logo="https://i.postimg.cc/mZHWk0V7/images.png" group-title="→ CINE Y SERIES ESPAÑA  ←", Amc Break
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/236423
+#EXTINF:-1 tvg-id="" tvg-name="AMC CRIME SD" tvg-logo="https://i.postimg.cc/XvtyWrnR/AMC-Crime-Print.png" group-title="→ CINE Y SERIES ESPAÑA  ←", Amc Crime
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/236425
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/ar_america.png", America
+http://201.79.43.227:8085/canal/1068
+#EXTINF:-1 tvg-id="" tvg-name="Argentina - America FHD" tvg-logo="http://daleplay.biz:8080/images/4fdff5332de9c642a9b50c6aa75935d6.png" group-title="→ ARGENTINA ←", America
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/15814
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/animalplanet.png", Animal Planet
+http://201.79.43.227:8085/canal/41
+#EXTINF:-1 tvg-id="" tvg-name="AR : Maroc| Arryadia TNT" tvg-logo="" group-title="Marruecos", Ar : Maroc Arryadia Tnt
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/268516
+#EXTINF:-1 tvg-id="" tvg-name="ARG | 5TV (CORRIENTES) (480P)" tvg-logo="http://svtv.xyz:8000/images/eb496f80856c37029f763fb4ef472b4e.png" group-title="→ ARGENTINA ←", Arg
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/61557
+#EXTINF:-1 tvg-id="" tvg-name="Argentina - Argentinisima SD" tvg-logo="http://daleplay.biz:8080/images/91d483e7381c1418034d3e1db8b74f9d.png" group-title="→ ARGENTINA ←", Argentinisima
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/15816
+#EXTINF:-1 tvg-id="" tvg-name="AS: HBO FAMILY" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/HBO_Family.svg/800px-HBO_Family.svg.png" group-title="ASIA", As: Hbo Family
+http://103.124.251.164:28015/play/a020/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="AXN HD" tvg-logo="https://i.postimg.cc/ZR26s9ys/AXN-logo-2015-svg.png" group-title="→ CINE Y SERIES ESPAÑA  ←", Axn
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/236400
+#EXTINF:-1 tvg-id="" tvg-name="AXN MOVIE HD" tvg-logo="https://i.postimg.cc/g0GXgVt2/AXN-Movies-logo.png" group-title="→ CINE Y SERIES ESPAÑA  ←", Axn Movie
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/236398
+#EXTINF:-1 tvg-id="" tvg-name="AXN MOVIES FHD" tvg-logo="https://i.postimg.cc/g0GXgVt2/AXN-Movies-logo.png" group-title="→ CINE Y SERIES ESPAÑA  ←", Axn Movies
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/236399
+#EXTINF:-1 tvg-id="" tvg-name="Beyond White Space (2018)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/9IU1Z334s1ssVVU1L2QnMQv77w5.jpg" group-title="→ VOD CIENCIA FICCIÓN ←", Beyond White Space 2018
+http://23.153.217.158:8080/movie/976039225tv/663Dd63g9b4/4804.mp4
+#EXTINF:-1 tvg-id="210dtv.cl" tvg-name="C/S• AMC (HD) »1«" tvg-logo="https://i.ibb.co/m8Txm1X/AMCHD.jpg" group-title="→ CINE & SERIES ←", C/S• Amc 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/104
+#EXTINF:-1 tvg-id="amc.mx" tvg-name="C/S• AMC (HD) »2«" tvg-logo="https://i.ibb.co/m8Txm1X/AMCHD.jpg" group-title="→ CINE & SERIES ←", C/S• Amc 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/105
+#EXTINF:-1 tvg-id="amc.mx" tvg-name="C/S• AMC (HD) »3«" tvg-logo="https://i.ibb.co/m8Txm1X/AMCHD.jpg" group-title="→ CINE & SERIES ←", C/S• Amc 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/106
+#EXTINF:-1 tvg-id="209dtv.cl" tvg-name="C/S• AXN (HD) »1«" tvg-logo="https://i.ibb.co/NZ66vJS/AXNHD.jpg" group-title="→ CINE & SERIES ←", C/S• Axn 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/107
+#EXTINF:-1 tvg-id="209dtv.cl" tvg-name="C/S• AXN (HD) »2«" tvg-logo="https://i.ibb.co/NZ66vJS/AXNHD.jpg" group-title="→ CINE & SERIES ←", C/S• Axn 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/108
+#EXTINF:-1 tvg-id="209dtv.cl" tvg-name="C/S• AXN (HD) »3«" tvg-logo="https://i.ibb.co/NZ66vJS/AXNHD.jpg" group-title="→ CINE & SERIES ←", C/S• Axn 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/109
+#EXTINF:-1 tvg-id="" tvg-name="C/S• CINEMAX (HD) »1«" tvg-logo="https://i.ibb.co/xjsQJ2P/CINEMAX.jpg" group-title="→ CINE & SERIES ←", C/S• Cinemax 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/118
+#EXTINF:-1 tvg-id="1509dtv.cl" tvg-name="C/S• CINEMAX (HD) »2«" tvg-logo="https://i.ibb.co/xjsQJ2P/CINEMAX.jpg" group-title="→ CINE & SERIES ←", C/S• Cinemax 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/119
+#EXTINF:-1 tvg-id="1509dtv.cl" tvg-name="C/S• CINEMAX (HD) »3«" tvg-logo="https://i.ibb.co/bz942XZ/CINEMAXHD.jpg" group-title="→ CINE & SERIES ←", C/S• Cinemax 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/179
+#EXTINF:-1 tvg-id="1509dtv.cl" tvg-name="C/S• CINEMAX (HD) »4«" tvg-logo="https://i.ibb.co/xjsQJ2P/CINEMAX.jpg" group-title="→ CINE & SERIES ←", C/S• Cinemax 4
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/180
+#EXTINF:-1 tvg-id="1509dtv.cl" tvg-name="C/S• CINEMAX ACTION (HD) »1«" tvg-logo="https://i.ibb.co/5nd7bZP/CINEMAXACTION.jpg" group-title="→ CINE & SERIES ←", C/S• Cinemax Action 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/177
+#EXTINF:-1 tvg-id="" tvg-name="C/S• CINEMAX EAST (HD)" tvg-logo="https://i.ibb.co/bz942XZ/CINEMAXHD.jpg" group-title="→ CINE & SERIES ←", C/S• Cinemax East
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/178
+#EXTINF:-1 tvg-id="217dtv.cl" tvg-name="C/S• FX (HD) »1«" tvg-logo="https://i.ibb.co/hs5pPQB/FXHD.jpg" group-title="→ CINE & SERIES ←", C/S• Fx 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/124
+#EXTINF:-1 tvg-id="217dtv.cl" tvg-name="C/S• FX (HD) »2«" tvg-logo="https://i.ibb.co/hs5pPQB/FXHD.jpg" group-title="→ CINE & SERIES ←", C/S• Fx 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/125
+#EXTINF:-1 tvg-id="217dtv.cl" tvg-name="C/S• FX (HD) »3«" tvg-logo="https://i.ibb.co/hs5pPQB/FXHD.jpg" group-title="→ CINE & SERIES ←", C/S• Fx 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/126
+#EXTINF:-1 tvg-id="1503dtv.cl" tvg-name="C/S• GOLDEN (HD) »1«" tvg-logo="https://i.ibb.co/TP1rVyx/GOLDEN.jpg" group-title="→ CINE & SERIES ←", C/S• Golden 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/127
+#EXTINF:-1 tvg-id="517dtv.cl" tvg-name="C/S• GOLDEN (HD) »2«" tvg-logo="https://i.ibb.co/TP1rVyx/GOLDEN.jpg" group-title="→ CINE & SERIES ←", C/S• Golden 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/128
+#EXTINF:-1 tvg-id="1503dtv.cl" tvg-name="C/S• GOLDEN (HD) »3«" tvg-logo="https://i.ibb.co/TP1rVyx/GOLDEN.jpg" group-title="→ CINE & SERIES ←", C/S• Golden 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/129
+#EXTINF:-1 tvg-id="hbo-oeste.mx" tvg-name="C/S• HBO (HD) »2«" tvg-logo="https://i.ibb.co/h1QwfKd/HBO.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/139
+#EXTINF:-1 tvg-id="hbo-2.mx" tvg-name="C/S• HBO 2 (HD) »1«" tvg-logo="https://i.ibb.co/0XZg6R7/HBO2.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo 2 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/131
+#EXTINF:-1 tvg-id="525dtv.cl" tvg-name="C/S• HBO 2 (HD) »2«" tvg-logo="https://i.ibb.co/0XZg6R7/HBO2.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo 2 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/132
+#EXTINF:-1 tvg-id="hbo-2.mx" tvg-name="C/S• HBO 2 (HD) »3«" tvg-logo="https://i.ibb.co/0XZg6R7/HBO2.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo 2 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/133
+#EXTINF:-1 tvg-id="hbo-2.mx" tvg-name="C/S• HBO 2 (HD) »4«" tvg-logo="https://i.ibb.co/0XZg6R7/HBO2.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo 2 4
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/134
+#EXTINF:-1 tvg-id="hbo-oeste.mx" tvg-name="C/S• HBO (HD) »3«" tvg-logo="https://i.ibb.co/h1QwfKd/HBO.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/140
+#EXTINF:-1 tvg-id="hbo-oeste.mx" tvg-name="C/S• HBO (HD) »4«" tvg-logo="https://i.ibb.co/h1QwfKd/HBO.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo 4
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/141
+#EXTINF:-1 tvg-id="hbo-family.mx" tvg-name="C/S• HBO FAMILY (HD) »1«" tvg-logo="https://i.ibb.co/88mbrNn/HBOFAMILY.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Family 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/135
+#EXTINF:-1 tvg-id="hbo-family.mx" tvg-name="C/S• HBO FAMILY (HD) »2«" tvg-logo="https://i.ibb.co/88mbrNn/HBOFAMILY.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Family 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/136
+#EXTINF:-1 tvg-id="hbo-family.mx" tvg-name="C/S• HBO FAMILY (HD) »3«" tvg-logo="https://i.ibb.co/88mbrNn/HBOFAMILY.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Family 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/137
+#EXTINF:-1 tvg-id="hbo-family.mx" tvg-name="C/S• HBO FAMILY (HD) »4«" tvg-logo="https://i.ibb.co/88mbrNn/HBOFAMILY.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Family 4
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/138
+#EXTINF:-1 tvg-id="540dtv.cl" tvg-name="C/S• HBO MUNDI (HD)" tvg-logo="https://i.ibb.co/Hg50ZZ4/HBOMUNDI.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Mundi
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/142
+#EXTINF:-1 tvg-id="526dtv.cl" tvg-name="C/S• HBO PLUS (HD) »2«" tvg-logo="https://i.ibb.co/42KnfJN/HBOPLUS.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Plus 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/144
+#EXTINF:-1 tvg-id="I360.34725.schedulesdirect.org" tvg-name="C/S• HBO PLUS (HD) »3«" tvg-logo="https://i.ibb.co/42KnfJN/HBOPLUS.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Plus 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/145
+#EXTINF:-1 tvg-id="I360.34725.schedulesdirect.org" tvg-name="C/S• HBO PLUS (HD) »4«" tvg-logo="https://i.ibb.co/42KnfJN/HBOPLUS.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Plus 4
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/146
+#EXTINF:-1 tvg-id="I362.68301.schedulesdirect.org" tvg-name="C/S• HBO POP (HD) »1«" tvg-logo="https://i.ibb.co/VQLsWDt/HBOPOP.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Pop 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/147
+#EXTINF:-1 tvg-id="I362.68301.schedulesdirect.org" tvg-name="C/S• HBO POP (HD) »2«" tvg-logo="https://i.ibb.co/VQLsWDt/HBOPOP.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Pop 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/148
+#EXTINF:-1 tvg-id="I362.68301.schedulesdirect.org" tvg-name="C/S• HBO POP (HD) »3«" tvg-logo="https://i.ibb.co/VQLsWDt/HBOPOP.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Pop 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/149
+#EXTINF:-1 tvg-id="I365.80120.schedulesdirect.org" tvg-name="C/S• HBO SIGNATURE (HD) »1«" tvg-logo="https://i.ibb.co/pKfmCx8/HBOSIGNATURE.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Signature 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/150
+#EXTINF:-1 tvg-id="I365.80120.schedulesdirect.org" tvg-name="C/S• HBO SIGNATURE (HD) »2«" tvg-logo="https://i.ibb.co/pKfmCx8/HBOSIGNATURE.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Signature 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/151
+#EXTINF:-1 tvg-id="I365.80120.schedulesdirect.org" tvg-name="C/S• HBO SIGNATURE (HD) »3«" tvg-logo="https://i.ibb.co/pKfmCx8/HBOSIGNATURE.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Signature 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/152
+#EXTINF:-1 tvg-id="I365.80120.schedulesdirect.org" tvg-name="C/S• HBO SIGNATURE (HD) »4«" tvg-logo="https://i.ibb.co/pKfmCx8/HBOSIGNATURE.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Signature 4
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/153
+#EXTINF:-1 tvg-id="hbo-oeste.mx" tvg-name="C/S• HBO SUBTITULADO (HD) »1«" tvg-logo="https://i.ibb.co/h1QwfKd/HBO.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Subtitulado 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/154
+#EXTINF:-1 tvg-id="hbo-oeste.mx" tvg-name="C/S• HBO SUBTITULADO (HD) »2«" tvg-logo="https://i.ibb.co/h1QwfKd/HBO.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Subtitulado 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/155
+#EXTINF:-1 tvg-id="542dtv.cl" tvg-name="C/S• HBO XTREME (HD) »1«" tvg-logo="https://i.ibb.co/K2y2KxG/HBOXTREME.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Xtreme 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/156
+#EXTINF:-1 tvg-id="542dtv.cl" tvg-name="C/S• HBO XTREME (HD) »2«" tvg-logo="https://i.ibb.co/K2y2KxG/HBOXTREME.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Xtreme 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/157
+#EXTINF:-1 tvg-id="I366.34887.schedulesdirect.org" tvg-name="C/S• HBO XTREME (HD) »3«" tvg-logo="https://i.ibb.co/K2y2KxG/HBOXTREME.jpg" group-title="→ CINE & SERIES ←", C/S• Hbo Xtreme 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/158
+#EXTINF:-1 tvg-id="" tvg-name="C/S• PARAMOUNT CHANNEL (HD) »1«" tvg-logo="https://i.ibb.co/CwFwNXY/PARAMOUNT.jpg" group-title="→ CINE & SERIES ←", C/S• Paramount Channel 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/191
+#EXTINF:-1 tvg-id="" tvg-name="C/S• PARAMOUNT CHANNEL (HD) »2«" tvg-logo="https://i.ibb.co/CwFwNXY/PARAMOUNT.jpg" group-title="→ CINE & SERIES ←", C/S• Paramount Channel 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/192
+#EXTINF:-1 tvg-id="" tvg-name="C/S• PARAMOUNT CHANNEL (HD) »3«" tvg-logo="https://i.ibb.co/CwFwNXY/PARAMOUNT.jpg" group-title="→ CINE & SERIES ←", C/S• Paramount Channel 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/193
+#EXTINF:-1 tvg-id="" tvg-name="C/S• PARAMOUNT NETWORK (HD) »1«" tvg-logo="https://i.ibb.co/CwFwNXY/PARAMOUNT.jpg" group-title="→ CINE & SERIES ←", C/S• Paramount Network 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/194
+#EXTINF:-1 tvg-id="" tvg-name="C/S• PARAMOUNT NETWORK (HD) »2«" tvg-logo="https://i.ibb.co/CwFwNXY/PARAMOUNT.jpg" group-title="→ CINE & SERIES ←", C/S• Paramount Network 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/195
+#EXTINF:-1 tvg-id="" tvg-name="C/S• SONY (HD) »1«" tvg-logo="https://i.ibb.co/r7GXJms/SONYCHANNEL.jpg" group-title="→ CINE & SERIES ←", C/S• Sony 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/199
+#EXTINF:-1 tvg-id="" tvg-name="C/S• SONY (HD) »2«" tvg-logo="https://i.ibb.co/r7GXJms/SONYCHANNEL.jpg" group-title="→ CINE & SERIES ←", C/S• Sony 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/200
+#EXTINF:-1 tvg-id="" tvg-name="C/S• SONY (HD) »3«" tvg-logo="https://i.ibb.co/r7GXJms/SONYCHANNEL.jpg" group-title="→ CINE & SERIES ←", C/S• Sony 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/201
+#EXTINF:-1 tvg-id="" tvg-name="C/S• SPACE (HD) »1«" tvg-logo="https://i.ibb.co/VmrGxxp/SPACE.jpg" group-title="→ CINE & SERIES ←", C/S• Space 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/202
+#EXTINF:-1 tvg-id="" tvg-name="C/S• SPACE (HD) »2«" tvg-logo="https://i.ibb.co/VmrGxxp/SPACE.jpg" group-title="→ CINE & SERIES ←", C/S• Space 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/203
+#EXTINF:-1 tvg-id="" tvg-name="C/S• SPACE (HD) »3«" tvg-logo="https://i.ibb.co/VmrGxxp/SPACE.jpg" group-title="→ CINE & SERIES ←", C/S• Space 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/204
+#EXTINF:-1 tvg-id="" tvg-name="C/S• SPACE (HD) »4«" tvg-logo="https://i.ibb.co/VmrGxxp/SPACE.jpg" group-title="→ CINE & SERIES ←", C/S• Space 4
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/205
+#EXTINF:-1 tvg-id="" tvg-name="C/S• STUDIO UNIVERSAL (HD) »1«" tvg-logo="https://i.ibb.co/s1QDFQ9/STUDIOUNIVERSAL.jpg" group-title="→ CINE & SERIES ←", C/S• Studio Universal 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/218
+#EXTINF:-1 tvg-id="" tvg-name="C/S• STUDIO UNIVERSAL (HD) »2«" tvg-logo="https://i.ibb.co/s1QDFQ9/STUDIOUNIVERSAL.jpg" group-title="→ CINE & SERIES ←", C/S• Studio Universal 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/219
+#EXTINF:-1 tvg-id="" tvg-name="C/S• STUDIO UNIVERSAL (HD) »3«" tvg-logo="https://i.ibb.co/s1QDFQ9/STUDIOUNIVERSAL.jpg" group-title="→ CINE & SERIES ←", C/S• Studio Universal 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/220
+#EXTINF:-1 tvg-id="" tvg-name="C/S• STUDIO UNIVERSAL (HD) »4«" tvg-logo="https://i.ibb.co/s1QDFQ9/STUDIOUNIVERSAL.jpg" group-title="→ CINE & SERIES ←", C/S• Studio Universal 4
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/221
+#EXTINF:-1 tvg-id="" tvg-name="C/S• SYFY (HD) »1«" tvg-logo="" group-title="→ CINE & SERIES ←", C/S• Syfy 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/222
+#EXTINF:-1 tvg-id="" tvg-name="C/S• SYFY (HD) »2«" tvg-logo="" group-title="→ CINE & SERIES ←", C/S• Syfy 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/223
+#EXTINF:-1 tvg-id="" tvg-name="C/S• SYFY (HD) »3«" tvg-logo="" group-title="→ CINE & SERIES ←", C/S• Syfy 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/224
+#EXTINF:-1 tvg-id="" tvg-name="C/S• SYFY (HD) »4«" tvg-logo="" group-title="→ CINE & SERIES ←", C/S• Syfy 4
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/225
+#EXTINF:-1 tvg-id="502dtv.cl" tvg-name="C/S• TNT (HD) »1«" tvg-logo="https://i.ibb.co/0q21c8Q/TNT.jpg" group-title="→ CINE & SERIES ←", C/S• Tnt 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/166
+#EXTINF:-1 tvg-id="502dtv.cl" tvg-name="C/S• TNT (HD) »2«" tvg-logo="https://i.ibb.co/0q21c8Q/TNT.jpg" group-title="→ CINE & SERIES ←", C/S• Tnt 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/167
+#EXTINF:-1 tvg-id="502dtv.cl" tvg-name="C/S• TNT (HD) »3«" tvg-logo="https://i.ibb.co/0q21c8Q/TNT.jpg" group-title="→ CINE & SERIES ←", C/S• Tnt 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/168
+#EXTINF:-1 tvg-id="502dtv.cl" tvg-name="C/S• TNT (HD) »4«" tvg-logo="https://i.ibb.co/0q21c8Q/TNT.jpg" group-title="→ CINE & SERIES ←", C/S• Tnt 4
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/169
+#EXTINF:-1 tvg-id="" tvg-name="C/S• TNT NOVELAS (HD) »1«" tvg-logo="https://i.ibb.co/kHp2Q54/Logo-TNT-Novelas.png" group-title="→ CINE & SERIES ←", C/S• Tnt Novelas 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/226
+#EXTINF:-1 tvg-id="" tvg-name="C/S• TNT NOVELAS (HD) »2«" tvg-logo="https://i.ibb.co/kHp2Q54/Logo-TNT-Novelas.png" group-title="→ CINE & SERIES ←", C/S• Tnt Novelas 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/227
+#EXTINF:-1 tvg-id="" tvg-name="C/S• TNT NOVELAS (HD) »3«" tvg-logo="https://i.ibb.co/kHp2Q54/Logo-TNT-Novelas.png" group-title="→ CINE & SERIES ←", C/S• Tnt Novelas 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/228
+#EXTINF:-1 tvg-id="213dtv.cl" tvg-name="C/S• TNT SERIES (HD) »1«" tvg-logo="https://i.ibb.co/KqtK9ZQ/TNTSERIES.jpg" group-title="→ CINE & SERIES ←", C/S• Tnt Series 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/170
+#EXTINF:-1 tvg-id="213dtv.cl" tvg-name="C/S• TNT SERIES (HD) »2«" tvg-logo="https://i.ibb.co/KqtK9ZQ/TNTSERIES.jpg" group-title="→ CINE & SERIES ←", C/S• Tnt Series 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/171
+#EXTINF:-1 tvg-id="213dtv.cl" tvg-name="C/S• TNT SERIES (HD) »3«" tvg-logo="https://i.ibb.co/KqtK9ZQ/TNTSERIES.jpg" group-title="→ CINE & SERIES ←", C/S• Tnt Series 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/172
+#EXTINF:-1 tvg-id="" tvg-name="C/S• UNIVERSAL CHANNEL (HD) »1«" tvg-logo="https://i.ibb.co/kqgm3p7/UNIVERSALCHANNEL.jpg" group-title="→ CINE & SERIES ←", C/S• Universal Channel 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/232
+#EXTINF:-1 tvg-id="" tvg-name="C/S• UNIVERSAL CHANNEL (HD) »2«" tvg-logo="https://i.ibb.co/kqgm3p7/UNIVERSALCHANNEL.jpg" group-title="→ CINE & SERIES ←", C/S• Universal Channel 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/233
+#EXTINF:-1 tvg-id="" tvg-name="C/S• UNIVERSAL CHANNEL (HD) »3«" tvg-logo="https://i.ibb.co/kqgm3p7/UNIVERSALCHANNEL.jpg" group-title="→ CINE & SERIES ←", C/S• Universal Channel 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/234
+#EXTINF:-1 tvg-id="" tvg-name="C/S• WARNER CHANNEL (HD) »1«" tvg-logo="https://i.ibb.co/vJrZD2P/WARNERTV.jpg" group-title="→ CINE & SERIES ←", C/S• Warner Channel 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/235
+#EXTINF:-1 tvg-id="" tvg-name="C/S• WARNER CHANNEL (HD) »2«" tvg-logo="https://i.ibb.co/vJrZD2P/WARNERTV.jpg" group-title="→ CINE & SERIES ←", C/S• Warner Channel 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/236
+#EXTINF:-1 tvg-id="" tvg-name="C/S• WARNER CHANNEL (HD) »3«" tvg-logo="https://i.ibb.co/vJrZD2P/WARNERTV.jpg" group-title="→ CINE & SERIES ←", C/S• Warner Channel 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/237
+#EXTINF:-1 tvg-id="" tvg-name="C/S• WARNER CHANNEL (HD) »4«" tvg-logo="https://i.ibb.co/vJrZD2P/WARNERTV.jpg" group-title="→ CINE & SERIES ←", C/S• Warner Channel 4
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/238
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/c5n.png", C5N
+http://201.79.43.227:8085/canal/1162
+#EXTINF:-1 tvg-id="" tvg-name="Argentina - C5N SD" tvg-logo="http://daleplay.biz:8080/images/bfa0e2b6f1134e36360a1261eee7eb9c.png" group-title="→ ARGENTINA ←", C5N
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/15817
+#EXTINF:-1 tvg-id="" tvg-name="CA: HBO 1 HD" tvg-logo="http://live.geoiptv.org/channels_icon/65889921721.png" group-title="→ CANADÁ ←", Ca: Hbo 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/254707
+#EXTINF:-1 tvg-id="" tvg-name="CA: Spike ( Paramount ) HD" tvg-logo="http://live.geoiptv.org/channels_icon/19890115501.png" group-title="→ CANADÁ ←", Ca: Spike Paramount
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/254696
+#EXTINF:-1 tvg-id="" tvg-name="Argentina - Canal 26 HD" tvg-logo="http://daleplay.biz:8080/images/98fbdf39bd78e3d90dc6d335e3956bc9.png" group-title="→ ARGENTINA ←", Canal
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/15840
+#EXTINF:-1 tvg-id="" tvg-name="US: Cine Sony" tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/sony.png" group-title="→ USA ←", Cine Sony
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/23401
+#EXTINF:-1 tvg-id="" tvg-name="USA**:CINE SONY" tvg-logo="" group-title="→ USA II ←", Cine Sony
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/35074
+#EXTINF:-1 tvg-id="" tvg-name="VIP_BR:CINEMAX HD" tvg-logo="" group-title="→ BRASIL ←", Cinemax
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/27143
+#EXTINF:-1 tvg-id="1509dtv.cl" tvg-name="ZCL• CINEMAX (HD)" tvg-logo="https://i.postimg.cc/XJRwqFR9/cinemax.png" group-title="→ ZAPPING CHILE ←", Cinemax
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/54366
+#EXTINF:-1 tvg-id="" tvg-name="CINEMAX 1 FHD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Cinemax_new.png/800px-Cinemax_new.png" group-title="ROMANIA", Cinemax 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/260038
+#EXTINF:-1 tvg-id="" tvg-name="CINEMAX 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/5/58/CINEMAX_2_logo.png" group-title="ROMANIA", Cinemax 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/260039
+#EXTINF:-1 tvg-id="" tvg-name="US: CineMax 5 Star Max FHD" tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/cinemax.png" group-title="→ USA ←", Cinemax 5 Star Max
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24133
+#EXTINF:-1 tvg-id="" tvg-name="US: Cinemax Action" tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/cinemax.png" group-title="→ USA ←", Cinemax Action
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24082
+#EXTINF:-1 tvg-id="" tvg-name="US: Cinemax Action 2 HD" tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/cinemax.png" group-title="→ USA ←", Cinemax Action 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24085
+#EXTINF:-1 tvg-id="" tvg-name="US: Cinemax Action East FHD" tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/cinemax.png" group-title="→ USA ←", Cinemax Action East
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24084
+#EXTINF:-1 tvg-id="" tvg-name="US: CineMax ActionMax East" tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/cinemax.png" group-title="→ USA ←", Cinemax Actionmax East
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24081
+#EXTINF:-1 tvg-id="" tvg-name="US: Cinemax East" tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/cinemax.png" group-title="→ USA ←", Cinemax East
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/23595
+#EXTINF:-1 tvg-id="" tvg-name="US: CineMax East .." tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/cinemax.png" group-title="→ USA ←", Cinemax East ..
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24079
+#EXTINF:-1 tvg-id="" tvg-name="US: CineMax MoreMax" tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/cinemax.png" group-title="→ USA ←", Cinemax Moremax
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24078
+#EXTINF:-1 tvg-id="" tvg-name="US: CineMax OuterMax FHD" tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/cinemax.png" group-title="→ USA ←", Cinemax Outermax
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/23941
+#EXTINF:-1 tvg-id="" tvg-name="US: Cinemax ThrillerMax FHD" tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/cinemax.png" group-title="→ USA ←", Cinemax Thrillermax
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/23823
+#EXTINF:-1 tvg-id="" tvg-name="US: Cinemax West" tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/cinemax.png" group-title="→ USA ←", Cinemax West
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/23594
+#EXTINF:-1 tvg-id="" tvg-name="DEP| TNT SPORTS BÁSICO | 2mb" tvg-logo="http://tv.streamid.tv:8080/images/9cfd46535a08195025fe6462127320fd.png" group-title="→ FUTBÓL CHILE ←", Dep Tnt Sports Básico 2Mb
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/283776
+#EXTINF:-1 tvg-id="" tvg-name="DEP| TNT SPORTS BÁSICO | HQ" tvg-logo="http://tv.streamid.tv:8080/images/9cfd46535a08195025fe6462127320fd.png" group-title="→ FUTBÓL CHILE ←", Dep Tnt Sports Básico Hq
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/283775
+#EXTINF:-1 tvg-id="" tvg-name="DEP| TNT SPORTS BÁSICO | HD (P)" tvg-logo="http://tv.streamid.tv:8080/images/9cfd46535a08195025fe6462127320fd.png" group-title="→ FUTBÓL CHILE ←", Dep Tnt Sports Básico P
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/283774
+#EXTINF:-1 tvg-id="" tvg-name="DEP | TNT SPORTS EN MAX (Eventos) 2MB" tvg-logo="https://entel.cdn.modyo.com/libraries/recursos/src/icon-lit/marcas/tnt-sports-max-1.png" group-title="→ FUTBÓL CHILE ←", Dep Tnt Sports En Max Eventos 2Mb
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/282054
+#EXTINF:-1 tvg-id="610dtv.cl" tvg-name="ZCL• DIRECTV SPORTS (HD)" tvg-logo="http://puntoz.xyz/LOGOS/directvsportschileb.png" group-title="→ ZAPPING CHILE ←", Directv Sports
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/54409
+#EXTINF:-1 tvg-id="" tvg-name="DEP• DIRECTV SPORTS 2 CL (HD) »3«" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/0/0f/DirecTV_Sports_2_Latin_America_%282018%29.png" group-title="→ DEPORTES LATINOS ←", Directv Sports Cl
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/475
+#EXTINF:-1 tvg-id="" tvg-name="CUL• DISCOVERY CHANNEL (HD) »1«" tvg-logo="https://i.postimg.cc/kMWhdk11/discovery-channel-logo-0.png" group-title="→ CULTURA ←", Discovery Channel
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/406
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/discoverycivilization.png", Discovery Civilization
+http://201.79.43.227:8085/canal/252
+#EXTINF:-1 tvg-id="" tvg-name="CUL• DISCOVERY H&H (HD) »1«" tvg-logo="https://i.postimg.cc/mrQFrNvs/discovery-home-and-health-logo.png" group-title="→ CULTURA ←", Discovery H&H
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/410
+#EXTINF:-1 tvg-id="" tvg-name="CUL• DISCOVERY INVESTIGATION (HD) »3«" tvg-logo="https://i.postimg.cc/y898s6Rg/ID-Investiga-o-Discovery.png" group-title="→ CULTURA ←", Discovery Investigation
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/439
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/discoverykids.png", Discovery Kids
+http://201.79.43.227:8085/canal/264
+#EXTINF:-1 tvg-id="" tvg-name="VIP_BR:DISCOVERY KIDS HD" tvg-logo="" group-title="→ BRASIL ←", Discovery Kids
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/27149
+#EXTINF:-1 tvg-id="330dtv.cl" tvg-name="ZCL• DISCOVERY KIDS (HD)" tvg-logo="http://puntoz.xyz/LOGOS/discoverykidsp.png" group-title="→ ZAPPING CHILE ←", Discovery Kids
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/54429
+#EXTINF:-1 tvg-id="" tvg-name="CUL• DISCOVERY SCIENCE (HD) »2«" tvg-logo="https://i.postimg.cc/rsbpjKBj/640px-Discovery-science-new-logo-2017.png" group-title="→ CULTURA ←", Discovery Science
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/415
+#EXTINF:-1 tvg-id="" tvg-name="LA_SD_MEX2:DIscovery Theater" tvg-logo="" group-title="→ MÉXICO ←", Discovery Theater
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24809
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/discoverytheater.png", Discovery Theater
+http://201.79.43.227:8085/canal/271
+#EXTINF:-1 tvg-id="" tvg-name="CUL• DISCOVERY TURBO (HD) »1«" tvg-logo="https://i.postimg.cc/rpQgmTXc/kisspng-discovery-turbo-television-channel-discovery-chann-5ae242c2a7be57-7776958815247776666871.png" group-title="→ CULTURA ←", Discovery Turbo
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/420
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/discoveryworld.png", Discovery World
+http://201.79.43.227:8085/canal/276
+#EXTINF:-1 tvg-id="" tvg-name="Disney Channel Latin America (480p)" tvg-logo="https://pbs.twimg.com/profile_images/1740338476736815104/vJGKgOJe_400x400.jpg" group-title="→ ARGENTINA ←", Disney Channel Latin America 480P
+http://168.181.122.234:8000/play/a038/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Disney Junior Latin America (480p)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Disney_Jr._2024.svg/512px-Disney_Jr._2024.svg.png" group-title="→ ARGENTINA ←", Disney Junior Latin America 480P
+http://168.181.122.234:8000/play/a037/index.m3u8
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/directvsports.png", Dsports
+http://201.79.43.227:8085/canal/312
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/directvplus.png", Dsports +
+http://201.79.43.227:8085/canal/314
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/directvsports.png", Dsports Op.
+http://201.79.43.227:8085/canal/1144
+#EXTINF:-1 tvg-id="" tvg-name="El Asesinato de Rachel Nickell (2026)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/4gcZdPpd6xFxfFHBX0VfxvGhchO.jpg" group-title="→ VOD DOCUMENTALES ←", El Asesinato De Rachel Nickell 2026
+http://23.153.217.158:8080/movie/976039225tv/663Dd63g9b4/281735.mkv
+#EXTINF:-1 tvg-id="" tvg-name="CUL• EL GOURMET (HD) »1«" tvg-logo="https://i.postimg.cc/JnjNXCSG/Elgourmet-logonuevo.png" group-title="→ CULTURA ←", El Gourmet
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/427
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/el13argentina.png", El Trece
+http://201.79.43.227:8085/canal/362
+#EXTINF:-1 tvg-id="" tvg-name="ES : DISNEY JUNIOR SD" tvg-logo="https://i.ibb.co/Gn6BRm7/PLAYDC.png" group-title="→ CINE Y SERIES ESPAÑA  ←", Es : Disney Junior
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/236524
+#EXTINF:-1 tvg-id="" tvg-name="ES : NICK JUNIOR SD" tvg-logo="https://i.ibb.co/GdZ5DBF/NICKJR.png" group-title="→ CINE Y SERIES ESPAÑA  ←", Es : Nick Junior
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/236526
+#EXTINF:-1 tvg-id="" tvg-name="ES : NICKELODEON SD" tvg-logo="https://i.ibb.co/mzq3d4t/NICK.png" group-title="→ CINE Y SERIES ESPAÑA  ←", Es : Nickelodeon
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/236528
+#EXTINF:-1 tvg-id="" tvg-name="ES | PARAMOUNT NETWORK SD" tvg-logo="https://i.ibb.co/XxkQ6w0/PARCH.png" group-title="→ ESPAÑA TDT ←", Es Paramount Network
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/236536
+#EXTINF:-1 tvg-id="" tvg-name="ES: AXN WHITE" tvg-logo="" group-title="→ CINE & SERIES ←", Es: Axn White
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/265585
+#EXTINF:-1 tvg-id="AXN Movies HD" tvg-name="ES:AXN MOVIES" tvg-logo="https://i.ibb.co/5hq2ShB/SET.png" group-title="→ ESPAÑA ←", Es:Axn Movies
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/12320
+#EXTINF:-1 tvg-id="Paramount Network" tvg-name="ES:PARAMOUNT NETWORK" tvg-logo="https://i.ibb.co/XxkQ6w0/PARCH.png" group-title="→ ESPAÑA ←", Es:Paramount Network
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/12439
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espn.png", Espn
+http://201.79.43.227:8085/canal/1111
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espn.png", Espn
+http://201.79.43.227:8085/canal/400
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espn.png", Espn Deportes
+http://201.79.43.227:8085/canal/1165
+#EXTINF:-1 tvg-id="1620dtv.cl" tvg-name="ZCL• ESPN EXTRA (HD)" tvg-logo="http://puntoz.xyz/LOGOS/espn.extrap.png" group-title="→ ZAPPING CHILE ←", Espn Extra
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/54417
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espnplus.png", Espn Plus
+http://201.79.43.227:8085/canal/404
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/espnpremium.png", Espn Premium
+http://201.79.43.227:8085/canal/408
+#EXTINF:-1 tvg-id="tntsports3.cl" tvg-name="FCL• TNT SPORTS (HD) »1«" tvg-logo="https://i.ibb.co/wcD5wDt/TNT-Sports-2023-svg.png" group-title="→ FUTBÓL CHILE ←", Fcl• Tnt Sports 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/98
+#EXTINF:-1 tvg-id="tntsports3.cl" tvg-name="FCL• TNT SPORTS (HD) »2«" tvg-logo="https://i.ibb.co/wcD5wDt/TNT-Sports-2023-svg.png" group-title="→ FUTBÓL CHILE ←", Fcl• Tnt Sports 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/99
+#EXTINF:-1 tvg-id="tntsports3.cl" tvg-name="FCL• TNT SPORTS (HD) »3«" tvg-logo="https://i.ibb.co/wcD5wDt/TNT-Sports-2023-svg.png" group-title="→ FUTBÓL CHILE ←", Fcl• Tnt Sports 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/56659
+#EXTINF:-1 tvg-id="tntsports3.cl" tvg-name="FCL• TNT SPORTS (HD) »4«" tvg-logo="https://i.ibb.co/wcD5wDt/TNT-Sports-2023-svg.png" group-title="→ FUTBÓL CHILE ←", Fcl• Tnt Sports 4
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/56660
+#EXTINF:-1 tvg-id="" tvg-name="FCL• TNT SPORTS PREMIUM (HD) »1«" tvg-logo="https://i.ibb.co/qYD5XRN/tnt-sport-premium.png" group-title="→ FUTBÓL CHILE ←", Fcl• Tnt Sports Premium 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/248242
+#EXTINF:-1 tvg-id="" tvg-name="FCL• TNT SPORTS PREMIUM (HD) »2«" tvg-logo="https://i.ibb.co/qYD5XRN/tnt-sport-premium.png" group-title="→ FUTBÓL CHILE ←", Fcl• Tnt Sports Premium 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/247844
+#EXTINF:-1 tvg-id="" tvg-name="FCL• TNT SPORTS PREMIUM 2 (HD) »1«" tvg-logo="https://i.ibb.co/qYD5XRN/tnt-sport-premium.png" group-title="→ FUTBÓL CHILE ←", Fcl• Tnt Sports Premium 2 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/248243
+#EXTINF:-1 tvg-id="tntsports2.cl" tvg-name="FCL• TNT SPORTS PREMIUM 2 (HD) »3«" tvg-logo="https://i.ibb.co/qYD5XRN/tnt-sport-premium.png" group-title="→ FUTBÓL CHILE ←", Fcl• Tnt Sports Premium 2 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/96
+#EXTINF:-1 tvg-id="tntsports2.cl" tvg-name="FCL• TNT SPORTS PREMIUM 2 (HD) »4«" tvg-logo="https://i.ibb.co/qYD5XRN/tnt-sport-premium.png" group-title="→ FUTBÓL CHILE ←", Fcl• Tnt Sports Premium 2 4
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/97
+#EXTINF:-1 tvg-id="tntsports.cl" tvg-name="FCL• TNT SPORTS PREMIUM (HD) »3«" tvg-logo="https://i.ibb.co/qYD5XRN/tnt-sport-premium.png" group-title="→ FUTBÓL CHILE ←", Fcl• Tnt Sports Premium 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/92
+#EXTINF:-1 tvg-id="tntsports.cl" tvg-name="FCL• TNT SPORTS PREMIUM (HD) »4«" tvg-logo="https://i.ibb.co/qYD5XRN/tnt-sport-premium.png" group-title="→ FUTBÓL CHILE ←", Fcl• Tnt Sports Premium 4
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/93
+#EXTINF:-1 tvg-id="" tvg-name="Golden Edge (lat)" tvg-logo="http://209.126.82.213/logos/pe_golden-edge_l.png" group-title="→ CINE GOLDEN ←", Golden Edge Lat
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65217
+#EXTINF:-1 tvg-id="" tvg-name="Golden Edge FHD (tp)®" tvg-logo="" group-title="→ CINE GOLDEN ←", Golden Edge Tp®
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65225
+#EXTINF:-1 tvg-id="" tvg-name="Golden (lat)" tvg-logo="http://209.126.82.213/logos/pe_golden_l.png" group-title="→ CINE GOLDEN ←", Golden Lat
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65215
+#EXTINF:-1 tvg-id="" tvg-name="Golden FHD (lat)®" tvg-logo="http://209.126.82.213/logos/pe_golden_l.png" group-title="→ CINE GOLDEN ←", Golden Lat®
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65216
+#EXTINF:-1 tvg-id="" tvg-name="Golden Plus FHD (cl)" tvg-logo="http://209.126.82.213/LogosP/Cine/cine_golden_plus.png" group-title="→ CINE GOLDEN ←", Golden Plus Cl
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65221
+#EXTINF:-1 tvg-id="I3.12421.schedulesdirect.org" tvg-name="Golden Plus (lat)" tvg-logo="http://209.126.82.213/logos/golden_plus.png" group-title="→ CINE GOLDEN ←", Golden Plus Lat
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65219
+#EXTINF:-1 tvg-id="" tvg-name="Golden Premier 2 HD (tp)" tvg-logo="" group-title="→ CINE GOLDEN ←", Golden Premier 2 Tp
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65226
+#EXTINF:-1 tvg-id="" tvg-name="Golden Premier HD (lat)" tvg-logo="http://209.126.82.213/logos/co_golden-premier-hd_l.png" group-title="→ CINE GOLDEN ←", Golden Premier Lat
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65223
+#EXTINF:-1 tvg-id="" tvg-name="Golden Premium HD (lat) ᶜˡᵃᵉˢᵛ" tvg-logo="" group-title="→ CINE GOLDEN ←", Golden Premium Lat ᶜˡᵃᵉˢᵛ
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65227
+#EXTINF:-1 tvg-id="" tvg-name="Golden TV (240p) [Not 24/7]" tvg-logo="https://i.imgur.com/NNd1lYl.png" group-title="→ ARGENTINA ←", Golden Tv 240P [Not 24/7]
+https://bozztv.com/gusa/gusa-goldentv/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="CUL• H2 (HD) »1«" tvg-logo="https://i.postimg.cc/3RhyP4bx/pngwing-com.png" group-title="→ CULTURA ←", H2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/429
+#EXTINF:-1 tvg-id="" tvg-name="HBO" tvg-logo="https://www.lyngsat-logo.com/logo/tv/hh/hbo_hu.png" group-title="ROMANIA", Hbo
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/260053
+#EXTINF:-1 tvg-id="" tvg-name="US: HBO" tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/hbo.png" group-title="→ USA ←", Hbo
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/23575
+#EXTINF:-1 tvg-id="" tvg-name="VIP_BR:HBO HD" tvg-logo="" group-title="→ BRASIL ←", Hbo
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/27177
+#EXTINF:-1 tvg-id="1481dtv.cl" tvg-name="ZCL• HBO (HD)" tvg-logo="http://puntoz.xyz/LOGOS/hbocosubB.png" group-title="→ ZAPPING CHILE ←", Hbo
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/54453
+#EXTINF:-1 tvg-id="" tvg-name="HBO 2 FHD" tvg-logo="https://www.lyngsat-logo.com/logo/tv/hh/hbo2_pl.png" group-title="ROMANIA", Hbo 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/260055
+#EXTINF:-1 tvg-id="" tvg-name="US: HBO 2 FHD" tvg-logo="https://www.lyngsat.com/logo/tv/hh/hbo2_lam.png" group-title="→ USA ←", Hbo 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24006
+#EXTINF:-1 tvg-id="" tvg-name="VIP_BR:HBO 2 HD" tvg-logo="" group-title="→ BRASIL ←", Hbo 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/27175
+#EXTINF:-1 tvg-id="525dtv.cl" tvg-name="ZCL• HBO 2 (HD)" tvg-logo="http://puntoz.net/LOGOS/hbo2b.png" group-title="→ ZAPPING CHILE ←", Hbo 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/54455
+#EXTINF:-1 tvg-id="" tvg-name="US: HBO 2 Comedy" tvg-logo="https://www.lyngsat.com/logo/tv/hh/hbo2_lam.png" group-title="→ USA ←", Hbo 2 Comedy
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/23997
+#EXTINF:-1 tvg-id="" tvg-name="US: HBO 2 East" tvg-logo="https://www.lyngsat.com/logo/tv/hh/hbo2_lam.png" group-title="→ USA ←", Hbo 2 East
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/23996
+#EXTINF:-1 tvg-id="" tvg-name="US: HBO 2 West FHD" tvg-logo="https://www.lyngsat.com/logo/tv/hh/hbo2_lam.png" group-title="→ USA ←", Hbo 2 West
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24005
+#EXTINF:-1 tvg-id="" tvg-name="HBO 3 HD" tvg-logo="https://www.lyngsat-logo.com/logo/tv/hh/hbo3_ce.png" group-title="ROMANIA", Hbo 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/260056
+#EXTINF:-1 tvg-id="" tvg-name="US: HBO Comedy HD" tvg-logo="https://www.lyngsat.com/logo/tv/hh/hbo_comedy_east.png" group-title="→ USA ←", Hbo Comedy
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24004
+#EXTINF:-1 tvg-id="" tvg-name="US: HBO East HD" tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/hbo.png" group-title="→ USA ←", Hbo East
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24003
+#EXTINF:-1 tvg-id="" tvg-name="US: HBO Family FHD" tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/hbofamily.png" group-title="→ USA ←", Hbo Family
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/23995
+#EXTINF:-1 tvg-id="" tvg-name="VIP_BR:HBO FAMILY HD" tvg-logo="" group-title="→ BRASIL ←", Hbo Family
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/27176
+#EXTINF:-1 tvg-id="hbo-family.mx" tvg-name="ZCL• HBO FAMILY (HD)" tvg-logo="http://puntoz.net/LOGOS/hbofamilyb.png" group-title="→ ZAPPING CHILE ←", Hbo Family
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/54458
+#EXTINF:-1 tvg-id="" tvg-name="US: HBO Pacific" tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/hbo.png" group-title="→ USA ←", Hbo Pacific
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/23625
+#EXTINF:-1 tvg-id="541dtv.cl" tvg-name="ZCL• HBO POP (HD)" tvg-logo="http://puntoz.net/LOGOS/hbopopb.png" group-title="→ ZAPPING CHILE ←", Hbo Pop
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/54460
+#EXTINF:-1 tvg-id="" tvg-name="US: HBO Signature" tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/hbosignature.png" group-title="→ USA ←", Hbo Signature
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24000
+#EXTINF:-1 tvg-id="" tvg-name="VIP_BR:HBO SIGNATURE HD" tvg-logo="" group-title="→ BRASIL ←", Hbo Signature
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/27178
+#EXTINF:-1 tvg-id="528dtv.cl" tvg-name="ZCL• HBO SIGNATURE (HD)" tvg-logo="http://puntoz.net/LOGOS/hbosignatureb.png" group-title="→ ZAPPING CHILE ←", Hbo Signature
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/54457
+#EXTINF:-1 tvg-id="" tvg-name="US: HBO West FHD" tvg-logo="" group-title="→ USA ←", Hbo West
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/256384
+#EXTINF:-1 tvg-id="542dtv.cl" tvg-name="ZCL• HBO XTREME (HD)" tvg-logo="http://puntoz.xyz/LOGOS/hboxtreamb.png" group-title="→ ZAPPING CHILE ←", Hbo Xtreme
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/54459
+#EXTINF:-1 tvg-id="" tvg-name="US: HBO Zone FHD" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/c/cc/HBO_Zone_2000.svg/revision/latest?cb=20200119223020&path-prefix=es" group-title="→ USA ←", Hbo Zone
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/23998
+#EXTINF:-1 tvg-id="526dtv.cl" tvg-name="ZCL• HBO+ (HD)" tvg-logo="http://puntoz.net/LOGOS/HBOMASB.png" group-title="→ ZAPPING CHILE ←", Hbo+
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/54454
+#EXTINF:-1 tvg-id="744dtv.cl" tvg-name="ZCL• HISTORY 2 (HD)" tvg-logo="http://puntoz.xyz/LOGOS/h2p.png" group-title="→ ZAPPING CHILE ←", History
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/54482
+#EXTINF:-1 tvg-id="" tvg-name="CUL• HISTORY CHANNEL (HD) »2«" tvg-logo="https://i.postimg.cc/wB83mRzQ/toppng-com-svg-history-channel-logo-835x768.png" group-title="→ CULTURA ←", History Channel
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/432
+#EXTINF:-1 tvg-id="" tvg-name="History Hit - Golden Cinema" tvg-logo="" group-title="RAKUTEN UK", History Hit - Golden Cinema
+https://lds-timeline-rakuten.amagi.tv/hls/amagi_hls_data_rakutenAA-lds-timeline-rakuten/CDN/master.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="INF• DISCOVERY KIDS (HD) »1«" tvg-logo="https://i.postimg.cc/P5srN2Lx/discovery-kids.png" group-title="→ INFANTILES ←", Inf• Discovery Kids 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/376
+#EXTINF:-1 tvg-id="" tvg-name="INF• DISCOVERY KIDS (HD) »2«" tvg-logo="https://i.postimg.cc/P5srN2Lx/discovery-kids.png" group-title="→ INFANTILES ←", Inf• Discovery Kids 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/377
+#EXTINF:-1 tvg-id="" tvg-name="INF• DISCOVERY KIDS (HD) »3«" tvg-logo="https://i.postimg.cc/P5srN2Lx/discovery-kids.png" group-title="→ INFANTILES ←", Inf• Discovery Kids 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/378
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/investigationdiscovery.png", Investigation Discovery
+http://201.79.43.227:8085/canal/579
+#EXTINF:-1 tvg-id="" tvg-name="LA_HD_MEX2:Discovery Kids HD" tvg-logo="" group-title="→ MÉXICO ←", La_Hd_Mex2:Discovery Kids
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24910
+#EXTINF:-1 tvg-id="" tvg-name="LA_HD_MEX2:Paramount Network HD" tvg-logo="" group-title="→ MÉXICO ←", La_Hd_Mex2:Paramount Network
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24937
+#EXTINF:-1 tvg-id="" tvg-name="LA_HD_MEX2:TNT Series HD" tvg-logo="" group-title="→ MÉXICO ←", La_Hd_Mex2:Tnt Series
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24946
+#EXTINF:-1 tvg-id="" tvg-name="LA_SD_MEX2:Discovery Kids" tvg-logo="" group-title="→ MÉXICO ←", La_Sd_Mex2:Discovery Kids
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24808
+#EXTINF:-1 tvg-id="" tvg-name="LA_SD_MEX2:Paramount Network" tvg-logo="" group-title="→ MÉXICO ←", La_Sd_Mex2:Paramount Network
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24838
+#EXTINF:-1 tvg-id="" tvg-name="LA_SD_MEX2:Space" tvg-logo="" group-title="→ MÉXICO ←", La_Sd_Mex2:Space
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24842
+#EXTINF:-1 tvg-id="" tvg-name="LA_SD_MEX2:TNT" tvg-logo="" group-title="→ MÉXICO ←", La_Sd_Mex2:Tnt
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24852
+#EXTINF:-1 tvg-id="" tvg-name="LA_SD_MEX2:TNT Series" tvg-logo="" group-title="→ MÉXICO ←", La_Sd_Mex2:Tnt Series
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/24853
+#EXTINF:-1 tvg-id="" tvg-name="Matchbox: La película (2026)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/ev2GnYar3LUyui8sOu4gqeMXvLi.jpg" group-title="→ VOD ESTRENOS 2026 ←", Matchbox: La Película 2026
+http://23.153.217.158:8080/movie/976039225tv/663Dd63g9b4/286205.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Mister Rogers' Neighborhood" tvg-logo="https://images.pluto.tv/channels/6686603ff01dbe0008d636cd/colorLogoPNG.png" group-title="PLUTO TV CANADA", Mister Rogers' Neighborhood
+https://stitcher.pluto.tv/stitch/hls/channel/6686603ff01dbe0008d636cd/master.m3u8?deviceType=web&servertSideAds=false&deviceMake=safari&deviceVersion=1&deviceId=spencer&appVersion=1&deviceDNT=0&deviceModel=web&sid=4ef3734a-62bc-11ef-8c7c-ead3b695e131
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/movistar_comedia.png", Movistar Cine Ñ
+http://201.79.43.227:8085/canal/662
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/movistar_deportes.png", Movistar Deportes
+http://201.79.43.227:8085/canal/665
+#EXTINF:-1 tvg-id="" tvg-name="MX || Cinemax SD" tvg-logo="https://pbs.twimg.com/profile_images/1157334251106381825/3O0jRDbV_400x400.jpg" group-title="→ MÉXICO II ←", Mx Cinemax
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/59427
+#EXTINF:-1 tvg-id="" tvg-name="MX || DISCOVERY KIDS SD | Infantil" tvg-logo="https://1.bp.blogspot.com/__2gkr01rYEc/SfprsAUsqgI/AAAAAAAAEEA/A-PhYB0PQMg/s400/DK-Logo-2009_cmyk_FINAL__3658502.jpg" group-title="→ MÉXICO II ←", Mx Discovery Kids Infantil
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/59462
+#EXTINF:-1 tvg-id="" tvg-name="MX || SPACE SD" tvg-logo="https://i.pinimg.com/236x/d6/6b/b5/d66bb576495837a6336a136895c0ee31--bein-sports-fox-sports.jpg" group-title="→ MÉXICO II ←", Mx Space
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/59425
+#EXTINF:-1 tvg-id="" tvg-name="MX || TNT SD" tvg-logo="https://multipress.com.mx/wp-content/uploads/2013/11/TNT.jpg" group-title="→ MÉXICO II ←", Mx Tnt
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/59431
+#EXTINF:-1 tvg-id="" tvg-name="MX || Tnt Series SD" tvg-logo="https://cdn.mitvstatic.com/channels/cl_tnt-series_m.png" group-title="→ MÉXICO II ←", Mx Tnt Series
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/59457
+#EXTINF:-1 tvg-id="" tvg-name="CUL• NAT GEO (HD) »4«" tvg-logo="https://i.postimg.cc/mkF0CkB7/kisspng-logo-national-geographic-society-television-channe-morgan-freeman-revelations-entertainment.png" group-title="→ CULTURA ←", Nat Geo
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/445
+#EXTINF:-1 tvg-id="" tvg-name="NATIONAL GEOGRAPHIC HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/1200px-Natgeologo.svg.png" group-title="→ DOCUMENTAL ESPAÑA ←", National Geographic
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/236364
+#EXTINF:-1 tvg-id="" tvg-name="NATIONAL GEOGRAPHIC WILD FHD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/d/d6/Nat_Geo_Wild_logo.png" group-title="→ DOCUMENTAL ESPAÑA ←", National Geographic Wild
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/236367
+#EXTINF:-1 tvg-id="" tvg-name="NATIONAL GEOGRAPHIC WILD HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/d/d6/Nat_Geo_Wild_logo.png" group-title="→ DOCUMENTAL ESPAÑA ←", National Geographic Wild
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/236366
+#EXTINF:-1 tvg-id="" tvg-name="Nick Space" tvg-logo="https://images.pluto.tv/channels/619b82cc70a9ba00074429e2/colorLogoPNG.png" group-title="PLUTO TV ALEMANIA", Nick Space
+https://stitcher.pluto.tv/stitch/hls/channel/619b82cc70a9ba00074429e2/master.m3u8?deviceType=web&servertSideAds=false&deviceMake=safari&deviceVersion=1&deviceId=spencer&appVersion=1&deviceDNT=0&deviceModel=web&sid=41ba0809-62bc-11ef-83ed-4ec11ef77758
+#EXTINF:-1 tvg-id="" tvg-name="Nick y Aaron Carter: Idolos Caídos S01 E01" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/7JEMkZ4hs6IQjazPBHBuD15rMDI.jpg" group-title="→ SERIES DOCUMENTALES ←", Nick Y Aaron Carter: Idolos Caídos S01 E01
+http://23.153.217.158:8080/series/976039225tv/663Dd63g9b4/252933.mp4
+#EXTINF:-1 tvg-id="" tvg-name="Nick y Aaron Carter: Idolos Caídos S01 E02" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/6UMgEwOfAcTsVv0FtzamE6xvhDc.jpg" group-title="→ SERIES DOCUMENTALES ←", Nick Y Aaron Carter: Idolos Caídos S01 E02
+http://23.153.217.158:8080/series/976039225tv/663Dd63g9b4/252934.mp4
+#EXTINF:-1 tvg-id="" tvg-name="Nick y Aaron Carter: Idolos Caídos S01 E03" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/zbLpnXcy9heyk0vrPPAPsBhCRl1.jpg" group-title="→ SERIES DOCUMENTALES ←", Nick Y Aaron Carter: Idolos Caídos S01 E03
+http://23.153.217.158:8080/series/976039225tv/663Dd63g9b4/252935.mp4
+#EXTINF:-1 tvg-id="" tvg-name="Nick y Aaron Carter: Idolos Caídos S01 E04" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/2bUBKSY6hlkebpIZtRBztUrOpXS.jpg" group-title="→ SERIES DOCUMENTALES ←", Nick Y Aaron Carter: Idolos Caídos S01 E04
+http://23.153.217.158:8080/series/976039225tv/663Dd63g9b4/252936.mp4
+#EXTINF:-1 tvg-id="" tvg-name="Nicky Jam: Vina Del Mar (2016)" tvg-logo="https://i.ytimg.com/vi/rUuaW8WUXiA/maxresdefault.jpg" group-title="→ VOD CONCIERTOS ←", Nicky Jam: Vina Del Mar 2016
+http://23.153.217.158:8080/movie/976039225tv/663Dd63g9b4/5507.mp4
+#EXTINF:-1 tvg-id="" tvg-name="Nirvana : Live at the Paramount (2011)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/fcNyEZ6G1yEGLfhHPgfyU2dTeWO.jpg" group-title="→ VOD CONCIERTOS ←", Nirvana : Live At The Paramount 2011
+http://23.153.217.158:8080/movie/976039225tv/663Dd63g9b4/5521.mp4
+#EXTINF:-1 tvg-id="" tvg-name="US: PARAMOUNT" tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/paramount.png" group-title="→ USA ←", Paramount
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/23935
+#EXTINF:-1 tvg-id="" tvg-name="VIP_BR:PARAMOUNT HD" tvg-logo="" group-title="→ BRASIL ←", Paramount
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/27194
+#EXTINF:-1 tvg-id="510dtv.cl" tvg-name="ZCL• PARAMOUNT CHANNEL (HD)" tvg-logo="http://puntoz.xyz/LOGOS/paramountp.png" group-title="→ ZAPPING CHILE ←", Paramount Channel
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/54472
+#EXTINF:-1 tvg-id="" tvg-name="Paramount Movie Channel" tvg-logo="https://images.pluto.tv/channels/5cb0cae7a461406ffe3f5213/colorLogoPNG.png" group-title="PLUTO TV USA", Paramount Movie Channel
+https://stitcher.pluto.tv/stitch/hls/channel/5cb0cae7a461406ffe3f5213/master.m3u8?deviceType=web&servertSideAds=false&deviceMake=safari&deviceVersion=1&deviceId=spencer&appVersion=1&deviceDNT=0&deviceModel=web&sid=66fdda05-62bc-11ef-b7b7-72aa874ccba6
+#EXTINF:-1 tvg-id="" tvg-name="Paramount Plus Picks" tvg-logo="https://logodownload.org/wp-content/uploads/2021/03/paramount-plus-logo.png" group-title="→ USA ←", Paramount Plus Picks
+https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/5ff8c708653d080007361b14/master.m3u8?advertisingId=&appName=web&appStoreUrl=&appVersion=DNT&app_name=&architecture=&buildVersion=&deviceDNT=0&deviceId=5d14fc31252d35decbc4080b&deviceLat=&deviceLon=&deviceMake=web&deviceModel=web&deviceType=web&deviceVersion=DNT&includeExtendedEvents=false&marketingRegion=US&serverSideAds=false&sid=873&terminate=false&userId=
+#EXTINF:-1 tvg-id="" tvg-name="Paramount+ Picks" tvg-logo="https://images.pluto.tv/channels/5ff8c708653d080007361b14/colorLogoPNG.png" group-title="PLUTO TV USA", Paramount+ Picks
+https://stitcher.pluto.tv/stitch/hls/channel/5ff8c708653d080007361b14/master.m3u8?deviceType=web&servertSideAds=false&deviceMake=safari&deviceVersion=1&deviceId=spencer&appVersion=1&deviceDNT=0&deviceModel=web&sid=66fdda05-62bc-11ef-b7b7-72aa874ccba6
+#EXTINF:-1 tvg-id="" tvg-name="Pluto TV Space" tvg-logo="https://images.pluto.tv/channels/61409f8d6feb30000766b675/colorLogoPNG.png" group-title="PLUTO TV ALEMANIA", Pluto Tv Space
+https://stitcher.pluto.tv/stitch/hls/channel/61409f8d6feb30000766b675/master.m3u8?deviceType=web&servertSideAds=false&deviceMake=safari&deviceVersion=1&deviceId=spencer&appVersion=1&deviceDNT=0&deviceModel=web&sid=41ba0809-62bc-11ef-83ed-4ec11ef77758
+#EXTINF:-1 tvg-id="" tvg-name="PPV EVENTO TNT SPORT EN MAX OP" tvg-logo="https://img.freepik.com/vector-premium/logotipo-ppv-letra-ppv-diseno-logotipo-carta-ppv-iniciales-logotipo-ppv-vinculado-circulo-monograma-mayusculas-tipografia-ppv-negocio-tecnologico-marca-inmobiliaria_229120-82137.jpg" group-title="→ FUTBÓL CHILE ←", Ppv Evento Tnt Sport En Max Op
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/282055
+#EXTINF:-1 tvg-id="" tvg-name="PT : AXN MOVIES HD" tvg-logo="http://live.phenixiptv.com:8080/images/ZUbFfR577OwfqSMNTCmm1VWwW7bRwIJULbKzcuLN3jBOGDB-SK0rNsA_4OdsmX1k.png" group-title="Portugal", Pt : Axn Movies
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/269494
+#EXTINF:-1 tvg-id="" tvg-name="PT : AXN Movies HD 265" tvg-logo="" group-title="Portugal", Pt : Axn Movies 265
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/269493
+#EXTINF:-1 tvg-id="" tvg-name="PT :  AXN MOVIES FULHD HEVC" tvg-logo="" group-title="Portugal", Pt : Axn Movies Fulhd Hevc
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/269550
+#EXTINF:-1 tvg-id="" tvg-name="PT :  AXN MOVIES HD HEVC" tvg-logo="http://live.phenixiptv.com:8080/images/3g3pPpn683RjmFf9NReXSP7VtVGVdC-bYbM14JftXKh1l6gVJtV5YHr1vHhED3ay2mTSJvJpcSD23539K81MWsix6pdtDA6UDqYSIXayTZtJ2BpfkWuz7Gtrgn6IYe0EP5OLTMUBiXUJyj8pr9fmlXOwdhOHkxWVA4sTZK2zj-KiltKdBp28qdEExrKggPMba4MGcZXZe594V3OOs2mSfQ.png" group-title="Portugal", Pt : Axn Movies Hevc
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/269549
+#EXTINF:-1 tvg-id="" tvg-name="PT : AXN MOVIES LOW" tvg-logo="" group-title="Portugal", Pt : Axn Movies Low
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/269492
+#EXTINF:-1 tvg-id="" tvg-name="PT : AXN MOVIES ᶠᴴᴰ" tvg-logo="http://live.phenixiptv.com:8080/images/ZUbFfR577OwfqSMNTCmm1VWwW7bRwIJULbKzcuLN3jBOGDB-SK0rNsA_4OdsmX1k.png" group-title="Portugal", Pt : Axn Movies ᶠᴴᴰ
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/269491
+#EXTINF:-1 tvg-id="" tvg-name="Radiocanal San Francisco (1080p)" tvg-logo="https://i.ibb.co/NNyDWsz/download-8.png" group-title="→ ARGENTINA ←", Radiocanal San Francisco
+http://204.199.3.2/.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Sony Cine HD" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/f/fb/Sony_Cine_2021_Logo.png/revision/latest?cb=20210222022500&path-prefix=es" group-title="→ CINE & SERIES ←", Sony Cine
+https://cdn.klowdtv.net/803B48A/n1.klowdtv.net/live1/cine_720p/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="VIP_BR:SPACE HD" tvg-logo="" group-title="→ BRASIL ←", Space
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/27201
+#EXTINF:-1 tvg-id="518dtv.ar" tvg-name="ZCL• SPACE (HD)" tvg-logo="http://puntoz.xyz/LOGOS/spacep.png" group-title="→ ZAPPING CHILE ←", Space
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/54470
+#EXTINF:-1 tvg-id="" tvg-name="Space & Science Now" tvg-logo="" group-title="RAKUTEN UK", Space & Science Now
+https://amg00376-magellan-amg00376c14-rakuten-uk-1694.playouts.now.amagi.tv/playlist/amg00376-magellantv-spacesciencenowcauk-rakutenuk/playlist.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Space Force S01 E01" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/t3uAHs5VIimhOQ8VPEyka9or20w.jpg" group-title="→ SERIES COMEDIA ←", Space Force S01 E01
+http://23.153.217.158:8080/series/976039225tv/663Dd63g9b4/50889.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Space Force S01 E02" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/ts0NZ1LCMh8mgVZTCNota4PhzXe.jpg" group-title="→ SERIES COMEDIA ←", Space Force S01 E02
+http://23.153.217.158:8080/series/976039225tv/663Dd63g9b4/50890.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Space Force S01 E03" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/3WMFeQBwT0nUwsk7jFk8YWcq4LD.jpg" group-title="→ SERIES COMEDIA ←", Space Force S01 E03
+http://23.153.217.158:8080/series/976039225tv/663Dd63g9b4/50891.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Space Force S01 E04" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/llMjthCcYLhtc5nGpNimZWsGbv9.jpg" group-title="→ SERIES COMEDIA ←", Space Force S01 E04
+http://23.153.217.158:8080/series/976039225tv/663Dd63g9b4/50892.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Space Force S01 E05" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/riJbXzCIIOaegeu1q5qalY3m2ZH.jpg" group-title="→ SERIES COMEDIA ←", Space Force S01 E05
+http://23.153.217.158:8080/series/976039225tv/663Dd63g9b4/50893.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Space Force S01 E06" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/3TECyB2frc32Yr8Wf52uIz4suXM.jpg" group-title="→ SERIES COMEDIA ←", Space Force S01 E06
+http://23.153.217.158:8080/series/976039225tv/663Dd63g9b4/50894.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Space Force S01 E07" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/1lRkArqzmzH9LrptTKsYY88kgft.jpg" group-title="→ SERIES COMEDIA ←", Space Force S01 E07
+http://23.153.217.158:8080/series/976039225tv/663Dd63g9b4/50895.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Space Force S01 E08" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/atHiOmBm1qUKEi3lBv7M7c1SeMh.jpg" group-title="→ SERIES COMEDIA ←", Space Force S01 E08
+http://23.153.217.158:8080/series/976039225tv/663Dd63g9b4/50896.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Space Force S01 E09" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/nJQG6r0yRyYuXGUFRTH9m4vKFEk.jpg" group-title="→ SERIES COMEDIA ←", Space Force S01 E09
+http://23.153.217.158:8080/series/976039225tv/663Dd63g9b4/50897.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Space Force S01 E10" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/aWKlyLwpbv0eU4Fr5ux5FEZCvgT.jpg" group-title="→ SERIES COMEDIA ←", Space Force S01 E10
+http://23.153.217.158:8080/series/976039225tv/663Dd63g9b4/50898.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Space Jam" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/2yyw20gloVgbzR9a5B15GqPdqux.jpg" group-title="→ VOD COMEDIA ←", Space Jam
+http://23.153.217.158:8080/movie/976039225tv/663Dd63g9b4/267567.mp4
+#EXTINF:-1 tvg-id="" tvg-name="Space Jam: Nuevas Leyendas (2021)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/i6E8fx8lAEI0PGGCUlaA2Ap1gWi.jpg" group-title="→ VOD INFANTILES ←", Space Jam: Nuevas Leyendas 2021
+http://23.153.217.158:8080/movie/976039225tv/663Dd63g9b4/6974.mkv
+#EXTINF:-1 tvg-id="" tvg-name="Space Jam: Una nueva era (2021)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/i6E8fx8lAEI0PGGCUlaA2Ap1gWi.jpg" group-title="→ VOD ESTRENOS 2021 ←", Space Jam: Una Nueva Era 2021
+http://23.153.217.158:8080/movie/976039225tv/663Dd63g9b4/2694.mkv
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/star.png", Star Channel
+http://201.79.43.227:8085/canal/832
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/star_fun.png", Star Fun
+http://201.79.43.227:8085/canal/836
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/star_hits.png", Star Hits
+http://201.79.43.227:8085/canal/837
+#EXTINF:-1 tvg-id="" tvg-name="Star Trek Deep Space Nine" tvg-logo="https://images.pluto.tv/channels/65c69bbfd77d450008c7ffee/colorLogoPNG.png" group-title="PLUTO TV USA", Star Trek Deep Space Nine
+https://stitcher.pluto.tv/stitch/hls/channel/65c69bbfd77d450008c7ffee/master.m3u8?deviceType=web&servertSideAds=false&deviceMake=safari&deviceVersion=1&deviceId=spencer&appVersion=1&deviceDNT=0&deviceModel=web&sid=66fdda05-62bc-11ef-b7b7-72aa874ccba6
+#EXTINF:-1 tvg-id="" tvg-name="Star Trek: Deep Space Nine" tvg-logo="https://images.pluto.tv/channels/65a67d200c7ff50008cb131a/colorLogoPNG.png" group-title="PLUTO TV ALEMANIA", Star Trek: Deep Space Nine
+https://stitcher.pluto.tv/stitch/hls/channel/65a67d200c7ff50008cb131a/master.m3u8?deviceType=web&servertSideAds=false&deviceMake=safari&deviceVersion=1&deviceId=spencer&appVersion=1&deviceDNT=0&deviceModel=web&sid=41ba0809-62bc-11ef-83ed-4ec11ef77758
+#EXTINF:-1 tvg-id="" tvg-name="SYFY HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/a/ab/Syfylogo.png" group-title="→ CINE Y SERIES ESPAÑA  ←", Syfy
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/236418
+#EXTINF:-1 tvg-id="" tvg-name="Teen Titans Go! See Space Jam (2021)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/rDZOdMlT6pQHupWdKt4yAie5TaF.jpg" group-title="→ VOD INFANTILES ←", Teen Titans Go! See Space Jam 2021
+http://23.153.217.158:8080/movie/976039225tv/663Dd63g9b4/6978.mkv
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/telefe.png", Telefe
+http://201.79.43.227:8085/canal/874
+#EXTINF:-1 tvg-id="" tvg-name="CUL• TLC (HD) »1«" tvg-logo="https://i.postimg.cc/05wkp2tt/622f4615ae7f8f3715381b48.png" group-title="→ CULTURA ←", Tlc
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/447
+#EXTINF:-1 tvg-id="" tvg-name="US: TNT FHD" tvg-logo="" group-title="→ USA ←", Tnt
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/23875
+#EXTINF:-1 tvg-id="" tvg-name="VIP_BR:TNT HD" tvg-logo="" group-title="→ BRASIL ←", Tnt
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/27215
+#EXTINF:-1 tvg-id="502dtv.cl" tvg-name="ZCL• TNT (HD)" tvg-logo="http://puntoz.net/LOGOS/tntp.png" group-title="→ ZAPPING CHILE ←", Tnt
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/54449
+#EXTINF:-1 tvg-id="" tvg-name="US: TNT Pacific" tvg-logo="http://ltv-reloaded.xyz:2095/images/tvlogos/tnt.png" group-title="→ USA ←", Tnt Pacific
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/23606
+#EXTINF:-1 tvg-id="" tvg-name="VIP_BR:TNT SERIES HD" tvg-logo="" group-title="→ BRASIL ←", Tnt Series
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/27216
+#EXTINF:-1 tvg-id="213dtv.cl" tvg-name="ZCL• TNT SERIES (HD)" tvg-logo="http://puntoz.net/LOGOS/tntseriesp.png" group-title="→ ZAPPING CHILE ←", Tnt Series
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/54450
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/tntsports.png", Tnt Sports
+http://201.79.43.227:8085/canal/934
+#EXTINF:-1 tvg-id="" tvg-name="DEP• TNT SPORTS AR (HD) »1«" tvg-logo="https://logodownload.org/wp-content/uploads/2021/01/tnt-sports-logo.png" group-title="→ DEPORTES LATINOS ←", Tnt Sports Ar 1
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/459
+#EXTINF:-1 tvg-id="" tvg-name="DEP• TNT SPORTS AR (HD) »2«" tvg-logo="https://logodownload.org/wp-content/uploads/2021/01/tnt-sports-logo.png" group-title="→ DEPORTES LATINOS ←", Tnt Sports Ar 2
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/460
+#EXTINF:-1 tvg-id="" tvg-name="DEP• TNT SPORTS AR (HD) »3«" tvg-logo="https://logodownload.org/wp-content/uploads/2021/01/tnt-sports-logo.png" group-title="→ DEPORTES LATINOS ←", Tnt Sports Ar 3
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/461
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/trece_colombia.png", Trece
+http://201.79.43.227:8085/canal/943
+#EXTINF:-1 tvg-id="" tvg-name="Argentina - TV Publica HD" tvg-logo="http://daleplay.biz:8080/images/78c7c06a9abed64d546c2a3e65236269.png" group-title="→ ARGENTINA ←", Tv Publica
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/16160
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/tycsports.png", Tyc Sports
+http://201.79.43.227:8085/canal/974
+#EXTINF:-1 tvg-logo="http://i.tvcluboficial.com/tycsports.png", Tyc Sports
+http://201.79.43.227:8085/canal/1143
+#EXTINF:-1 tvg-id="" tvg-name="Universal Channel HD (lat) ᶜˡᵃᵉˢᵛ" tvg-logo="" group-title="→ CINE UNIVERSAL ←", Universal Channel Lat ᶜˡᵃᵉˢᵛ
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65188
+#EXTINF:-1 tvg-id="1572dtv.cl" tvg-name="ZCL• UNIVERSAL CINEMA (HD)" tvg-logo="http://puntoz.xyz/LOGOS/universalcinamaB.png" group-title="→ ZAPPING CHILE ←", Universal Cinema
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/54464
+#EXTINF:-1 tvg-id="I3.12421.schedulesdirect.org" tvg-name="Universal Cinema HD (lat)" tvg-logo="http://209.126.82.213/logos/universal_cinema.png" group-title="→ CINE UNIVERSAL ←", Universal Cinema Lat
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65199
+#EXTINF:-1 tvg-id="" tvg-name="Universal Comedy HD (lat)" tvg-logo="http://209.126.82.213/logos/universal_comedy.png" group-title="→ CINE UNIVERSAL ←", Universal Comedy Lat
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65202
+#EXTINF:-1 tvg-id="" tvg-name="Universal Comedy HD (lat) ᶜˡᵃᵉˢᵛ" tvg-logo="" group-title="→ CINE UNIVERSAL ←", Universal Comedy Lat ᶜˡᵃᵉˢᵛ
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65189
+#EXTINF:-1 tvg-id="" tvg-name="Universal Crime Este HD (lat) ᶜˡᵃᵉˢᵛ" tvg-logo="" group-title="→ CINE UNIVERSAL ←", Universal Crime Este Lat ᶜˡᵃᵉˢᵛ
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65190
+#EXTINF:-1 tvg-id="I3.12421.schedulesdirect.org" tvg-name="Universal Crime HD (lat)" tvg-logo="http://209.126.82.213/logos/universal_crime.png" group-title="→ CINE UNIVERSAL ←", Universal Crime Lat
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65205
+#EXTINF:-1 tvg-id="" tvg-name="Universal Crime Oeste HD (lat) ᶜˡᵃᵉˢᵛ" tvg-logo="" group-title="→ CINE UNIVERSAL ←", Universal Crime Oeste Lat ᶜˡᵃᵉˢᵛ
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65191
+#EXTINF:-1 tvg-id="" tvg-name="Universal Premiere Este HD (lat) ᶜˡᵃᵉˢᵛ" tvg-logo="" group-title="→ CINE UNIVERSAL ←", Universal Premiere Este Lat ᶜˡᵃᵉˢᵛ
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65192
+#EXTINF:-1 tvg-id="I3.12421.schedulesdirect.org" tvg-name="Universal Premiere HD (lat)" tvg-logo="http://209.126.82.213/logos/universal_premiere.png" group-title="→ CINE UNIVERSAL ←", Universal Premiere Lat
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65208
+#EXTINF:-1 tvg-id="" tvg-name="Universal Premiere Oeste HD (lat) ᶜˡᵃᵉˢᵛ" tvg-logo="" group-title="→ CINE UNIVERSAL ←", Universal Premiere Oeste Lat ᶜˡᵃᵉˢᵛ
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65193
+#EXTINF:-1 tvg-id="" tvg-name="Universal Reality (lat)" tvg-logo="http://209.126.82.213/logos/universal_reality.png" group-title="→ CINE UNIVERSAL ←", Universal Reality Lat
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65210
+#EXTINF:-1 tvg-id="" tvg-name="Universal Reality HD (lat) ᶜˡᵃᵉˢᵛ" tvg-logo="" group-title="→ CINE UNIVERSAL ←", Universal Reality Lat ᶜˡᵃᵉˢᵛ
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65194
+#EXTINF:-1 tvg-id="" tvg-name="Universal TV (lat)" tvg-logo="http://209.126.82.213/logos/universal_channel.png" group-title="→ CINE UNIVERSAL ←", Universal Tv Lat
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/65195
+#EXTINF:-1 tvg-id="" tvg-name="WARNER TV HD" tvg-logo="https://i.postimg.cc/Y0DZszxK/Warner-TV-France-2021-svg.png" group-title="→ CINE Y SERIES ESPAÑA  ←", Warner Tv
+http://23.153.217.158:8080/976039225tv/663Dd63g9b4/236404
+#EXTINF:-1 tvg-id="" tvg-name="¡Los Jóvenes Titanes en acción! ven Space Jam (2021)" tvg-logo="https://image.tmdb.org/t/p/w600_and_h900_bestv2/rDZOdMlT6pQHupWdKt4yAie5TaF.jpg" group-title="→ VOD ESTRENOS 2021 ←", ¡Los Jóvenes Titanes En Acción! Ven Space Jam 2021
+http://23.153.217.158:8080/movie/976039225tv/663Dd63g9b4/2701.mkv

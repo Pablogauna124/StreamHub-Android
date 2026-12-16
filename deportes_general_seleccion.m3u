@@ -1,0 +1,17 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="1075dtv.cl" tvg-name="LAT | ESPN 3  HD" tvg-logo="http://new.oaktvpro.club:2095/images/f1fb8b0fe4696b5f37f2056e7559deea.png" group-title="DEPORTES GENERAL",LAT | ESPN 3  HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/7088.m3u
+#EXTINF:-1 tvg-id="1621dtv.co" tvg-name="LAT | ESPN 1  HD" tvg-logo="http://new.oaktvpro.club:2095/images/586c62e56d139ad91c9624e9575098c5.png" group-title="DEPORTES GENERAL",LAT | ESPN 1  HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/7091.m3u
+#EXTINF:-1 tvg-id="624dtv.co" tvg-name="LAT | ESPN 5 HD" tvg-logo="http://new.oaktvpro.club:2095/images/4d26ed5201c19cba093c70c98482645c.png" group-title="DEPORTES GENERAL",LAT | ESPN 5 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3457.m3u
+#EXTINF:-1 tvg-id="179directv.cl" tvg-name="LAT | DIRECTV SPORTS HD +" tvg-logo="http://new.oaktvpro.club:2095/images/d405415b6aad35c40dc9c48dde640dcf.png" group-title="DEPORTES GENERAL",LAT | DIRECTV SPORTS HD +
+http://new.strp.pro:8080/live/964186982/3soxiglu/7086.m3u
+#EXTINF:-1 tvg-id="624dtv.co" tvg-name="LAT | ESPN 4 HD" tvg-logo="http://new.oaktvpro.club:2095/images/34f95d13c1e11ea21b0bf5d2c2adcd3a.png" group-title="DEPORTES GENERAL",LAT | ESPN 4 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/207344.m3u
+#EXTINF:-1 tvg-id="622dtv.co" tvg-name="LAT | ESPN 2  HD" tvg-logo="http://new.oaktvpro.club:2095/images/e05728e124de78875ead63f8e70cfeca.png" group-title="DEPORTES GENERAL",LAT | ESPN 2  HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/7089.m3u
+#EXTINF:-1 tvg-id="612directv.cl" tvg-name="LAT | DIRECTV SPORTS 2 HD" tvg-logo="http://new.oaktvpro.club:2095/images/41518b274d35f23dae4857e145b426a1.png" group-title="DEPORTES GENERAL",LAT | DIRECTV SPORTS 2 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/7085.m3u
+#EXTINF:-1 tvg-id="603dtv.ar" tvg-name="LAT | NTN SPORTS HD AR" tvg-logo="http://new.oaktvpro.club:2095/images/32ca71ad42fca72ff72f4001fa0f4e15.png" group-title="DEPORTES GENERAL",LAT | NTN SPORTS HD AR
+http://new.strp.pro:8080/live/964186982/3soxiglu/7098.m3u

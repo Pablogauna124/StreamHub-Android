@@ -48,6 +48,7 @@ public class VodPlayerActivity extends Activity {
         new ArrayList<>();
     private int currentQueueIndex = -1;
     private boolean isRequestingNextEpisode = false;
+    private android.widget.TextView nowPlayingView;
     private final Handler progressHandler = new Handler(Looper.getMainLooper());
     private final Runnable progressSaveTask = new Runnable() {
         @Override public void run() {
@@ -195,10 +196,33 @@ public class VodPlayerActivity extends Activity {
         subtitlesParams.setMargins(margin, margin, margin, margin);
         root.addView(subtitlesButton, subtitlesParams);
 
+        nowPlayingView = new android.widget.TextView(this);
+        nowPlayingView.setTextColor(Color.WHITE);
+        nowPlayingView.setTextSize(14);
+        nowPlayingView.setTypeface(null, android.graphics.Typeface.BOLD);
+        nowPlayingView.setMaxLines(2);
+        nowPlayingView.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        nowPlayingView.setPadding(buttonDp(12), buttonDp(7), buttonDp(12), buttonDp(7));
+        nowPlayingView.setFocusable(false);
+        android.graphics.drawable.GradientDrawable infoBg = new android.graphics.drawable.GradientDrawable();
+        infoBg.setColor(Color.argb(195, 14, 20, 28));
+        infoBg.setCornerRadius(buttonDp(8));
+        infoBg.setStroke(buttonDp(1), Color.argb(150, 0, 229, 255));
+        nowPlayingView.setBackground(infoBg);
+        FrameLayout.LayoutParams infoParams = new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            Gravity.TOP | Gravity.START
+        );
+        infoParams.setMargins(margin, margin + buttonDp(48), margin, 0);
+        root.addView(nowPlayingView, infoParams);
+        updateNowPlayingInfo();
+
         // Sincronizar los botones adicionales con los controles nativos.
         subtitlesButton.setVisibility(View.GONE);
         skipButton.setVisibility(View.GONE);
         nextEpisodeButton.setVisibility(View.GONE);
+        nowPlayingView.setVisibility(View.GONE);
 
         playerView.setControllerVisibilityListener(
             (PlayerView.ControllerVisibilityListener) visibility -> {
@@ -207,6 +231,11 @@ public class VodPlayerActivity extends Activity {
                 nextEpisodeButton.setVisibility(
                     episodeQueue.isEmpty() ? View.GONE : visibility
                 );
+                if (nowPlayingView != null) {
+                    nowPlayingView.setVisibility(
+                        nowPlayingView.getText().length() == 0 ? View.GONE : visibility
+                    );
+                }
             }
         );
 
@@ -512,6 +541,7 @@ public class VodPlayerActivity extends Activity {
                         ? displayTitle
                         : nextItem.displayTitle;
                     getIntent().putExtra("title", titleToShow);
+                    updateNowPlayingInfo();
 
                     replaceMedia(
                         videoUrl,
@@ -551,6 +581,28 @@ public class VodPlayerActivity extends Activity {
 
 
     
+    private void updateNowPlayingInfo() {
+        if (nowPlayingView == null) return;
+        String label = "";
+        if (currentQueueIndex >= 0 && currentQueueIndex < episodeQueue.size()) {
+            VodActivity.EpisodeQueueItem item = episodeQueue.get(currentQueueIndex);
+            String sTitle = item.seriesTitle != null ? item.seriesTitle.trim() : "";
+            String epCode = (item.season > 0 && item.episode > 0) ? ("T" + item.season + " E" + item.episode) : "";
+            String epName = item.episodeTitle != null ? item.episodeTitle.trim() : "";
+            if (!sTitle.isEmpty() && !epCode.isEmpty()) {
+                label = sTitle + "  •  " + epCode;
+                if (!epName.isEmpty() && !epName.equalsIgnoreCase(epCode)) label += " — " + epName;
+            } else if (item.displayTitle != null && !item.displayTitle.trim().isEmpty()) {
+                label = item.displayTitle.trim();
+            }
+        }
+        if (label.isEmpty()) {
+            String raw = getIntent().getStringExtra("title");
+            if (raw != null) label = raw.trim();
+        }
+        nowPlayingView.setText(label);
+    }
+
     private int buttonDp(float value) {
         return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
     }

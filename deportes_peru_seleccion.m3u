@@ -1,0 +1,17 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="621dtv.pe" tvg-name="ESPN 1 HD" tvg-logo="http://new.oaktvpro.club:2095/images/15931443e63b0ebc2944ba0a77ae7334.png" group-title="DEPORTES PERU",ESPN 1 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3444.m3u
+#EXTINF:-1 tvg-id="3081dtv.cl" tvg-name="ESPN 6 HD" tvg-logo="http://new.oaktvpro.club:2095/images/c8fca111cbfec65dd8a2b89ebb7201d6.png" group-title="DEPORTES PERU",ESPN 6 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3460.m3u
+#EXTINF:-1 tvg-id="1075dtv.cl" tvg-name="ESPN 3 HD" tvg-logo="http://new.oaktvpro.club:2095/images/db858e9344f9477d8f5d1ea1f841f969.png" group-title="DEPORTES PERU",ESPN 3 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3453.m3u
+#EXTINF:-1 tvg-id="3082dtv.cl" tvg-name="ESPN 7 HD" tvg-logo="http://new.oaktvpro.club:2095/images/61ec4326e1c6b0728e35ad603df02f7c.png" group-title="DEPORTES PERU",ESPN 7 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3461.m3u
+#EXTINF:-1 tvg-id="610dtv.pe" tvg-name="D Sports PERU HD" tvg-logo="http://new.oaktvpro.club:2095/images/eb77a44d80338ce0ccbe364c0cbbf713.png" group-title="DEPORTES PERU",D Sports PERU HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3468.m3u
+#EXTINF:-1 tvg-id="612directv.cl" tvg-name="D SPORTS 2 HD" tvg-logo="http://new.oaktvpro.club:2095/images/176ad1a3f1b11fc7c03d2a182a98c91a.png" group-title="DEPORTES PERU",D SPORTS 2 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/132104.m3u
+#EXTINF:-1 tvg-id="179directv.cl" tvg-name="D SPORTS+ SD" tvg-logo="http://new.oaktvpro.club:2095/images/d3e1dc2f9e10a93b2f53a9f860e60f46.png" group-title="DEPORTES PERU",D SPORTS+ SD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3474.m3u
+#EXTINF:-1 tvg-id="629dtv.cl" tvg-name="TyC SPORTS HD" tvg-logo="http://new.oaktvpro.club:2095/images/aea10b442b97eeefcaf68e03a30dda1f.png" group-title="DEPORTES PERU",TyC SPORTS HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/132100.m3u

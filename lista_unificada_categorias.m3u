@@ -1,0 +1,183 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="" tvg-name="TNT Sports" tvg-logo="https://i.ibb.co/0VFv6Rfz/Captura-de-pantalla-2026-02-01-110104.png" group-title="ANDEN TV PACK FUTBOL",TNT Sports
+https://anden26.ddns.net/live/stream.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="ESPN Premium" tvg-logo="https://i.ibb.co/b56nbt9h/Captura-de-pantalla-2026-02-01-105301.png" group-title="ANDEN TV PACK FUTBOL",ESPN Premium
+https://serviciosatv78.ddns.net/live/stream.m3u8
+#EXTINF:-1 tvg-id="605dtv.ar" tvg-name="AR | FOX SPORTS 1 HD" tvg-logo="http://new.oaktvpro.club:2095/images/11a73bece1d00e94d41827465226bb9f.png" group-title="ARGENTINA",AR | FOX SPORTS 1 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5727.m3u
+#EXTINF:-1 tvg-id="606dtv.ar" tvg-name="AR | FOX SPORTS 2 HD" tvg-logo="http://new.oaktvpro.club:2095/images/a8a2a67a9d323de3a28bd40f03009ebf.png" group-title="ARGENTINA",AR | FOX SPORTS 2 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5729.m3u
+#EXTINF:-1 tvg-id="607dtv.ar" tvg-name="AR | FOX SPORTS 3 HD" tvg-logo="http://new.oaktvpro.club:2095/images/b4749e05dfc75170de117201cde9e374.png" group-title="ARGENTINA",AR | FOX SPORTS 3 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5731.m3u
+#EXTINF:-1 tvg-id="123dtv.ar" tvg-name="AR | TELEFE HD" tvg-logo="http://new.oaktvpro.club:2095/images/05f8899cbc9a9510ebb015e10de57617.png" group-title="ARGENTINA",AR | TELEFE HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5733.m3u
+#EXTINF:-1 tvg-id="629dtv.cl" tvg-name="AR | TYC SPORTS HD" tvg-logo="http://new.oaktvpro.club:2095/images/aea10b442b97eeefcaf68e03a30dda1f.png" group-title="ARGENTINA",AR | TYC SPORTS HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5736.m3u
+#EXTINF:-1 tvg-id="622dtv.ar" tvg-name="AR  | ESPN 2 HD" tvg-logo="http://new.oaktvpro.club:2095/images/339a07f27bf4deb373b38730ee65bdf9.png" group-title="ARGENTINA",AR  | ESPN 2 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5741.m3u
+#EXTINF:-1 tvg-id="656dtv.ar" tvg-name="AR | DEPOR TV HD" tvg-logo="noimage.png" group-title="ARGENTINA",AR | DEPOR TV HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5743.m3u
+#EXTINF:-1 tvg-id="152dtv.cl" tvg-name="AR | CANAL 13 HD (sat)" tvg-logo="http://new.oaktvpro.club:2095/images/7e0b06d28bc985825fc29a414703ed68.png" group-title="ARGENTINA",AR | CANAL 13 HD (sat)
+http://new.strp.pro:8080/live/964186982/3soxiglu/5746.m3u
+#EXTINF:-1 tvg-id="" tvg-name="AR | EL NUEVE HD (sat)" tvg-logo="http://new.oaktvpro.club:2095/images/bcbe7526bf90e9dea1439efb355d156a.png" group-title="ARGENTINA",AR | EL NUEVE HD (sat)
+http://new.strp.pro:8080/live/964186982/3soxiglu/5749.m3u
+#EXTINF:-1 tvg-id="717dtv.ar" tvg-name="AR | C5N HD" tvg-logo="http://new.oaktvpro.club:2095/images/f7ce0d4e21dab8ff61183d3ea87b4355.jpg" group-title="ARGENTINA",AR | C5N HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5752.m3u
+#EXTINF:-1 tvg-id="238dtv.ar" tvg-name="AR | VOLVER" tvg-logo="http://new.oaktvpro.club:2095/images/dca78cdffefe8dd6889fa54cb9d982a4.png" group-title="ARGENTINA",AR | VOLVER
+http://new.strp.pro:8080/live/964186982/3soxiglu/5753.m3u
+#EXTINF:-1 tvg-id="726dtv.ar" tvg-name="AR | Telemax HD" tvg-logo="http://new.oaktvpro.club:2095/images/10a353b3f6bd2b499ba6a041c8a2bdd4.png" group-title="ARGENTINA",AR | Telemax HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5758.m3u
+#EXTINF:-1 tvg-id="719dtv.ar" tvg-name="AR | A24 HD" tvg-logo="http://new.oaktvpro.club:2095/images/0ce348545b1f4e94312d36d814e88ebe.jpg" group-title="ARGENTINA",AR | A24 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5760.m3u
+#EXTINF:-1 tvg-id="" tvg-name="AR-| ARGENTINISIMA HD" tvg-logo="noimage.png" group-title="ARGENTINA",AR-| ARGENTINISIMA HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5765.m3u
+#EXTINF:-1 tvg-id="el-garage.ar" tvg-name="AR-| EL GARAGE TV HD" tvg-logo="noimage.png" group-title="ARGENTINA",AR-| EL GARAGE TV HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5767.m3u
+#EXTINF:-1 tvg-id="716dtv.ar" tvg-name="AR | NOTICIAS TN HD" tvg-logo="noimage.png" group-title="ARGENTINA",AR | NOTICIAS TN HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5769.m3u
+#EXTINF:-1 tvg-id="236dtv.ar" tvg-name="AR | CIUDAD MAGAZINE" tvg-logo="noimage.png" group-title="ARGENTINA",AR | CIUDAD MAGAZINE
+http://new.strp.pro:8080/live/964186982/3soxiglu/5773.m3u
+#EXTINF:-1 tvg-id="" tvg-name="EsPñ pREMIUM" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/ESPN_Premium_logo.svg/960px-ESPN_Premium_logo.svg.png" group-title="ARGENTINA",EsPñ pREMIUM
+http://new.strp.pro:8080/live/964186982/3soxiglu/392572.m3u
+#EXTINF:-1 tvg-id="123dtv.ar" tvg-name="AR | TELEFE HD (sat)" tvg-logo="" group-title="ARGENTINA",AR | TELEFE HD (sat)
+http://new.strp.pro:8080/live/964186982/3soxiglu/422609.m3u
+#EXTINF:-1 tvg-id="629dtv.cl" tvg-name="AR | TYC SPORTS FHD ((sat)" tvg-logo="http://new.oaktvpro.club:2095/images/aea10b442b97eeefcaf68e03a30dda1f.png" group-title="ARGENTINA",AR | TYC SPORTS FHD ((sat)
+http://new.strp.pro:8080/live/964186982/3soxiglu/302090.m3u
+#EXTINF:-1 tvg-id="214dtv.cl" tvg-name="A3SERIES HD" tvg-logo="http://new.oaktvpro.club:2095/images/4751f6836df731d02425157ecc75c831.jpg" group-title="CINE PREMIUM",A3SERIES HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/6486.m3u
+#EXTINF:-1 tvg-id="207dtv.cl" tvg-name="A&E HD" tvg-logo="http://new.oaktvpro.club:2095/images/4e7f2be55d9b2289d08db4dcfc75622e.png" group-title="CINE PREMIUM",A&E HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/184126.m3u
+#EXTINF:-1 tvg-id="210dtv.cl" tvg-name="AMC HD" tvg-logo="http://new.oaktvpro.club:2095/images/70b4a136794524fabbb978d8375e17ba.png" group-title="CINE PREMIUM",AMC HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3496.m3u
+#EXTINF:-1 tvg-id="" tvg-name="AMC SERIES HD" tvg-logo="https://i.ytimg.com/vi/q-ImVW8iRNA/maxresdefault.jpg" group-title="CINE PREMIUM",AMC SERIES HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/6261.m3u
+#EXTINF:-1 tvg-id="209dtv.co" tvg-name="AXN HD" tvg-logo="http://new.oaktvpro.club:2095/images/cb28c68af5d67d82913bd85478b149e8.png" group-title="CINE PREMIUM",AXN HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3497.m3u
+#EXTINF:-1 tvg-id="507dtv.co" tvg-name="CINECANAL HD" tvg-logo="http://new.oaktvpro.club:2095/images/53b26630dc813b344a6436fb7847bf37.png" group-title="CINE PREMIUM",CINECANAL HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/164709.m3u
+#EXTINF:-1 tvg-id="514dtv.cl" tvg-name="CINE LATINO" tvg-logo="http://new.oaktvpro.club:2095/images/c0b6550f7b85955679a33a8f3834e269.png" group-title="CINE PREMIUM",CINE LATINO
+http://new.strp.pro:8080/live/964186982/3soxiglu/3499.m3u
+#EXTINF:-1 tvg-id="1509dtv.cl" tvg-name="CINEMAX HD" tvg-logo="http://new.oaktvpro.club:2095/images/2a9478172db521521ff10ad53f3c3bbd.png" group-title="CINE PREMIUM",CINEMAX HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3501.m3u
+#EXTINF:-1 tvg-id="de-pelicula.mx" tvg-name="De Pelicula HD" tvg-logo="http://new.oaktvpro.club:2095/images/a39c6e7ff3480ced559ea2eb4ec24837.png" group-title="CINE PREMIUM",De Pelicula HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/6256.m3u
+#EXTINF:-1 tvg-id="503dtv.cl" tvg-name="GOLDEN HD" tvg-logo="http://new.oaktvpro.club:2095/images/425a6dcdf714a52d48ac9f4d57a73d43.png" group-title="CINE PREMIUM",GOLDEN HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3506.m3u
+#EXTINF:-1 tvg-id="517dtv.cl" tvg-name="GOLDEN EDGE HD" tvg-logo="http://new.oaktvpro.club:2095/images/425a6dcdf714a52d48ac9f4d57a73d43.png" group-title="CINE PREMIUM",GOLDEN EDGE HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/195971.m3u
+#EXTINF:-1 tvg-id="1524dtv.co" tvg-name="HBO HD" tvg-logo="http://new.oaktvpro.club:2095/images/5017405d9545062577e4d27a331940ba.png" group-title="CINE PREMIUM",HBO HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3511.m3u
+#EXTINF:-1 tvg-id="525dtv.cl" tvg-name="HBO 2 HD" tvg-logo="http://new.oaktvpro.club:2095/images/1698b33f46641162b8c6678e668fb36d.png" group-title="CINE PREMIUM",HBO 2 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3512.m3u
+#EXTINF:-1 tvg-id="1534dtv.cl" tvg-name="HBO FAMILY HD" tvg-logo="http://new.oaktvpro.club:2095/images/2853bbda26601aacbefb042b066493fb.png" group-title="CINE PREMIUM",HBO FAMILY HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3513.m3u
+#EXTINF:-1 tvg-id="526dtv.cl" tvg-name="HBO PLUS  HD (sat)" tvg-logo="http://new.oaktvpro.club:2095/images/731efb30a83f849b9fa1fee910750ba1.png" group-title="CINE PREMIUM",HBO PLUS  HD (sat)
+http://new.strp.pro:8080/live/964186982/3soxiglu/3516.m3u
+#EXTINF:-1 tvg-id="541dtv.cl" tvg-name="HBO POP HD" tvg-logo="http://new.oaktvpro.club:2095/images/56bc1518eccca8948744bc91945295bd.png" group-title="CINE PREMIUM",HBO POP HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3517.m3u
+#EXTINF:-1 tvg-id="528dtv.cl" tvg-name="HBO SIGNATURE HD (sat)" tvg-logo="http://new.oaktvpro.club:2095/images/c9b21fa91159e2b7d641afed20f7d80e.png" group-title="CINE PREMIUM",HBO SIGNATURE HD (sat)
+http://new.strp.pro:8080/live/964186982/3soxiglu/3518.m3u
+#EXTINF:-1 tvg-id="542dtv.cl" tvg-name="HBO Xtreme HD" tvg-logo="http://new.oaktvpro.club:2095/images/02dc00716b630144e6913f015f3ab044.png" group-title="CINE PREMIUM",HBO Xtreme HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3519.m3u
+#EXTINF:-1 tvg-id="1506dtv.cl" tvg-name="SONY HD" tvg-logo="http://new.oaktvpro.club:2095/images/e1104d685cd235f23bebade8e34468bd.png" group-title="CINE PREMIUM",SONY HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3521.m3u
+#EXTINF:-1 tvg-id="1506dtv.cl" tvg-name="SONY MOVIES HD" tvg-logo="data:image/jpeg;base64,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" group-title="CINE PREMIUM",SONY MOVIES HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/411567.m3u
+#EXTINF:-1 tvg-id="518dtv.ar" tvg-name="SPACE CHANEL HD" tvg-logo="http://new.oaktvpro.club:2095/images/823256fe15fe6cba8860afa9e0b78c0b.png" group-title="CINE PREMIUM",SPACE CHANEL HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3522.m3u
+#EXTINF:-1 tvg-id="108mvstr.pe" tvg-name="STAR CHANNEL  HD" tvg-logo="http://new.oaktvpro.club:2095/images/0f0c2eee1f2c9c9a7c4f4e6ce39601b4.png" group-title="CINE PREMIUM",STAR CHANNEL  HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3523.m3u
+#EXTINF:-1 tvg-id="508dtv.cl" tvg-name="STUDIO UNIVERSAL HD" tvg-logo="http://new.oaktvpro.club:2095/images/0d3cc402dc62130d09be191bb79579fc.png" group-title="CINE PREMIUM",STUDIO UNIVERSAL HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3524.m3u
+#EXTINF:-1 tvg-id="502dtv.cl" tvg-name="TNT HD" tvg-logo="http://new.oaktvpro.club:2095/images/dfb77b3e4bb2bc5b9dae20b1bd1737d8.png" group-title="CINE PREMIUM",TNT HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3526.m3u
+#EXTINF:-1 tvg-id="213dtv.cl" tvg-name="TNT SERIES  HD" tvg-logo="http://new.oaktvpro.club:2095/images/1118c32cb70f8fb2f56b87c106d6f055.png" group-title="CINE PREMIUM",TNT SERIES  HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3527.m3u
+#EXTINF:-1 tvg-id="218dtv.cl" tvg-name="UNIVERSAL CHANNEL HD" tvg-logo="http://new.oaktvpro.club:2095/images/7c55637e5b05e66469906370dc7f2ae8.png" group-title="CINE PREMIUM",UNIVERSAL CHANNEL HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3529.m3u
+#EXTINF:-1 tvg-id="" tvg-name="UNIVERSAL CRIME HD" tvg-logo="http://new.oaktvpro.club:2095/images/2c37796b8af1ad696864de8c471a0596.jpg" group-title="CINE PREMIUM",UNIVERSAL CRIME HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3532.m3u
+#EXTINF:-1 tvg-id="1206dtv.cl" tvg-name="WARNER HD" tvg-logo="http://new.oaktvpro.club:2095/images/8fef9c51c148c2bda0b9c7e64d6e6e7e.png" group-title="CINE PREMIUM",WARNER HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3535.m3u
+#EXTINF:-1 tvg-id="1513dtv.cl" tvg-name="DHE" tvg-logo="http://new.oaktvpro.club:2095/images/622f5006cc936a3aa98572f5f5c4b5a4.png" group-title="CINE PREMIUM",DHE
+http://new.strp.pro:8080/live/964186982/3soxiglu/195154.m3u
+#EXTINF:-1 tvg-id="734dtv.cl" tvg-name="ANIMAL Planet HD" tvg-logo="http://new.oaktvpro.club:2095/images/444083b3edf2d96086ea26fd583cd366.png" group-title=" DOCUMENTALES",ANIMAL Planet HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/81026.m3u
+#EXTINF:-1 tvg-id="" tvg-name="CANAL COCINA HD." tvg-logo="http://new.oaktvpro.club:2095/images/6945978f4d764e1fccf5f9c14749f66d.JPG" group-title=" DOCUMENTALES",CANAL COCINA HD.
+http://new.strp.pro:8080/live/964186982/3soxiglu/5679.m3u
+#EXTINF:-1 tvg-id="732dtv.cl" tvg-name="Discovery Channel HD" tvg-logo="http://new.oaktvpro.club:2095/images/567be101797359d575fb482648ec3d2f.png" group-title=" DOCUMENTALES",Discovery Channel HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5671.m3u
+#EXTINF:-1 tvg-id="" tvg-name="Discovery Familia HD" tvg-logo="http://new.oaktvpro.club:2095/images/49f82bc18371384f4c815acf24292bd8.png" group-title=" DOCUMENTALES",Discovery Familia HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5674.m3u
+#EXTINF:-1 tvg-id="discovery-science.cl" tvg-name="DISCOVERY Science" tvg-logo="http://new.oaktvpro.club:2095/images/cdbc777e75d0dd2a661aa968ba32b266.png" group-title=" DOCUMENTALES",DISCOVERY Science
+http://new.strp.pro:8080/live/964186982/3soxiglu/5672.m3u
+#EXTINF:-1 tvg-id="1731dtv.cl" tvg-name="DISCOVERY THEATER HD (sat)" tvg-logo="http://new.oaktvpro.club:2095/images/71b601a11b0724b0b6dee751b0432ace.png" group-title=" DOCUMENTALES",DISCOVERY THEATER HD (sat)
+http://new.strp.pro:8080/live/964186982/3soxiglu/147479.m3u
+#EXTINF:-1 tvg-id="736dtv.cl" tvg-name="DISCOVERY Turbo HD" tvg-logo="http://new.oaktvpro.club:2095/images/4de6086712bd9de1964c46571de7cee6.png" group-title=" DOCUMENTALES",DISCOVERY Turbo HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5673.m3u
+#EXTINF:-1 tvg-id="742dtv.cl" tvg-name="HISTORY HD" tvg-logo="http://new.oaktvpro.club:2095/images/358f25cf5a5b80b2f4c193856ba0ceb1.png" group-title=" DOCUMENTALES",HISTORY HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5675.m3u
+#EXTINF:-1 tvg-id="744dtv.cl" tvg-name="History 2 HD" tvg-logo="http://new.oaktvpro.club:2095/images/be6b5f67442f9b48a68498c0e6819cc3.PNG" group-title=" DOCUMENTALES",History 2 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5676.m3u
+#EXTINF:-1 tvg-id="229dtv.co" tvg-name="Home & Health 4K" tvg-logo="http://new.oaktvpro.club:2095/images/ae2de9e98561ec3266cd698007939992.png" group-title=" DOCUMENTALES" timeshift="1",Home & Health 4K
+http://new.strp.pro:8080/live/964186982/3soxiglu/302082.m3u
+#EXTINF:-1 tvg-id="221dtv.cl" tvg-name="HOLA! TV" tvg-logo="http://new.oaktvpro.club:2095/images/7170f6dba6100a4524c574741382c378.jpg" group-title=" DOCUMENTALES",HOLA! TV
+http://new.strp.pro:8080/live/964186982/3soxiglu/5681.m3u
+#EXTINF:-1 tvg-id="228dtv.cl" tvg-name="LIFETIME HD" tvg-logo="http://new.oaktvpro.club:2095/images/f146abc1b71a5926a83d319a7d6d0279.png" group-title=" DOCUMENTALES",LIFETIME HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5682.m3u
+#EXTINF:-1 tvg-id="865mvstr.cl" tvg-name="Love Nature FHD" tvg-logo="http://new.oaktvpro.club:2095/images/e815f0f5c238df2eead243745cfbf347.png" group-title=" DOCUMENTALES",Love Nature FHD
+http://new.strp.pro:8080/live/964186982/3soxiglu/278020.m3u
+#EXTINF:-1 tvg-id="730dtv.cl" tvg-name="NATIONAL Geographic HD" tvg-logo="http://new.oaktvpro.club:2095/images/70ea0a456f4a91358d81255769e87275.png" group-title=" DOCUMENTALES",NATIONAL Geographic HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/92882.m3u
+#EXTINF:-1 tvg-id="730dtv.cl" tvg-name="NATIONAL GEOGRAPHIC WILD" tvg-logo="http://new.oaktvpro.club:2095/images/d131e0cf0bfb26f565cfff2774a3cd8f.png" group-title=" DOCUMENTALES",NATIONAL GEOGRAPHIC WILD
+http://new.strp.pro:8080/live/964186982/3soxiglu/6587.m3u
+#EXTINF:-1 tvg-id="651dtv.ar" tvg-name="TLC HD" tvg-logo="http://new.oaktvpro.club:2095/images/e8f96ce2f3062f3eb65b2e41af3be79e.png" group-title=" DOCUMENTALES",TLC HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5680.m3u
+#EXTINF:-1 tvg-id="1075dtv.cl" tvg-name="LAT | ESPN 3  HD" tvg-logo="http://new.oaktvpro.club:2095/images/f1fb8b0fe4696b5f37f2056e7559deea.png" group-title="DEPORTES GENERAL",LAT | ESPN 3  HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/7088.m3u
+#EXTINF:-1 tvg-id="1621dtv.co" tvg-name="LAT | ESPN 1  HD" tvg-logo="http://new.oaktvpro.club:2095/images/586c62e56d139ad91c9624e9575098c5.png" group-title="DEPORTES GENERAL",LAT | ESPN 1  HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/7091.m3u
+#EXTINF:-1 tvg-id="624dtv.co" tvg-name="LAT | ESPN 5 HD" tvg-logo="http://new.oaktvpro.club:2095/images/4d26ed5201c19cba093c70c98482645c.png" group-title="DEPORTES GENERAL",LAT | ESPN 5 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3457.m3u
+#EXTINF:-1 tvg-id="179directv.cl" tvg-name="LAT | DIRECTV SPORTS HD +" tvg-logo="http://new.oaktvpro.club:2095/images/d405415b6aad35c40dc9c48dde640dcf.png" group-title="DEPORTES GENERAL",LAT | DIRECTV SPORTS HD +
+http://new.strp.pro:8080/live/964186982/3soxiglu/7086.m3u
+#EXTINF:-1 tvg-id="624dtv.co" tvg-name="LAT | ESPN 4 HD" tvg-logo="http://new.oaktvpro.club:2095/images/34f95d13c1e11ea21b0bf5d2c2adcd3a.png" group-title="DEPORTES GENERAL",LAT | ESPN 4 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/207344.m3u
+#EXTINF:-1 tvg-id="622dtv.co" tvg-name="LAT | ESPN 2  HD" tvg-logo="http://new.oaktvpro.club:2095/images/e05728e124de78875ead63f8e70cfeca.png" group-title="DEPORTES GENERAL",LAT | ESPN 2  HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/7089.m3u
+#EXTINF:-1 tvg-id="612directv.cl" tvg-name="LAT | DIRECTV SPORTS 2 HD" tvg-logo="http://new.oaktvpro.club:2095/images/41518b274d35f23dae4857e145b426a1.png" group-title="DEPORTES GENERAL",LAT | DIRECTV SPORTS 2 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/7085.m3u
+#EXTINF:-1 tvg-id="603dtv.ar" tvg-name="LAT | NTN SPORTS HD AR" tvg-logo="http://new.oaktvpro.club:2095/images/32ca71ad42fca72ff72f4001fa0f4e15.png" group-title="DEPORTES GENERAL",LAT | NTN SPORTS HD AR
+http://new.strp.pro:8080/live/964186982/3soxiglu/7098.m3u
+#EXTINF:-1 tvg-id="621dtv.pe" tvg-name="ESPN 1 HD" tvg-logo="http://new.oaktvpro.club:2095/images/15931443e63b0ebc2944ba0a77ae7334.png" group-title="DEPORTES PERU",ESPN 1 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3444.m3u
+#EXTINF:-1 tvg-id="3081dtv.cl" tvg-name="ESPN 6 HD" tvg-logo="http://new.oaktvpro.club:2095/images/c8fca111cbfec65dd8a2b89ebb7201d6.png" group-title="DEPORTES PERU",ESPN 6 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3460.m3u
+#EXTINF:-1 tvg-id="1075dtv.cl" tvg-name="ESPN 3 HD" tvg-logo="http://new.oaktvpro.club:2095/images/db858e9344f9477d8f5d1ea1f841f969.png" group-title="DEPORTES PERU",ESPN 3 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3453.m3u
+#EXTINF:-1 tvg-id="3082dtv.cl" tvg-name="ESPN 7 HD" tvg-logo="http://new.oaktvpro.club:2095/images/61ec4326e1c6b0728e35ad603df02f7c.png" group-title="DEPORTES PERU",ESPN 7 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3461.m3u
+#EXTINF:-1 tvg-id="610dtv.pe" tvg-name="D Sports PERU HD" tvg-logo="http://new.oaktvpro.club:2095/images/eb77a44d80338ce0ccbe364c0cbbf713.png" group-title="DEPORTES PERU",D Sports PERU HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3468.m3u
+#EXTINF:-1 tvg-id="612directv.cl" tvg-name="D SPORTS 2 HD" tvg-logo="http://new.oaktvpro.club:2095/images/176ad1a3f1b11fc7c03d2a182a98c91a.png" group-title="DEPORTES PERU",D SPORTS 2 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/132104.m3u
+#EXTINF:-1 tvg-id="179directv.cl" tvg-name="D SPORTS+ SD" tvg-logo="http://new.oaktvpro.club:2095/images/d3e1dc2f9e10a93b2f53a9f860e60f46.png" group-title="DEPORTES PERU",D SPORTS+ SD
+http://new.strp.pro:8080/live/964186982/3soxiglu/3474.m3u
+#EXTINF:-1 tvg-id="629dtv.cl" tvg-name="TyC SPORTS HD" tvg-logo="http://new.oaktvpro.club:2095/images/aea10b442b97eeefcaf68e03a30dda1f.png" group-title="DEPORTES PERU",TyC SPORTS HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/132100.m3u
+#EXTINF:-1 tvg-id="304dtv.cl" tvg-name="CARTOON NETWORK HD" tvg-logo="http://new.oaktvpro.club:2095/images/f15eb23dd2b38cc112d083131f6104ae.png" group-title=" INFANTIL",CARTOON NETWORK HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/17575.m3u
+#EXTINF:-1 tvg-id="334dtv.cl" tvg-name="CARTOONITO HD" tvg-logo="http://new.oaktvpro.club:2095/images/a5559c91265601b6d3f6096151a6fbb3.png" group-title=" INFANTIL",CARTOONITO HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5473.m3u
+#EXTINF:-1 tvg-id="330dtv.co" tvg-name="DISCOVERY KIDS HD" tvg-logo="http://new.oaktvpro.club:2095/images/6c8463be5d69521692c3f7f0de6123dc.png" group-title=" INFANTIL",DISCOVERY KIDS HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/17576.m3u
+#EXTINF:-1 tvg-id="315dtv.cl" tvg-name="DISNEY JR HD" tvg-logo="http://new.oaktvpro.club:2095/images/843ab947cb4d3ccfc498dae43a9df626.png" group-title=" INFANTIL",DISNEY JR HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/17578.m3u
+#EXTINF:-1 tvg-id="" tvg-name="DREAMWORKS HD" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWGUVf2PFu1WJ4g2eTi89kjSsLWROaWXeJfA&s" group-title=" INFANTIL",DREAMWORKS HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/409559.m3u
+#EXTINF:-1 tvg-id="308dtv.cl" tvg-name="NICK HD (ba)" tvg-logo="http://new.oaktvpro.club:2095/images/d603ee2e1236c5e2c520e4badf4e6a61.png" group-title=" INFANTIL",NICK HD (ba)
+http://new.strp.pro:8080/live/964186982/3soxiglu/5476.m3u
+#EXTINF:-1 tvg-id="309dtv.cl" tvg-name="NICK JR HD" tvg-logo="http://new.oaktvpro.club:2095/images/d9de3420ee5ed37c7430fa23e32f2468.png" group-title=" INFANTIL",NICK JR HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5477.m3u
+#EXTINF:-1 tvg-id="308dtv.cl" tvg-name="NICKELODEON HD" tvg-logo="http://new.oaktvpro.club:2095/images/39c7df4ac1f024c0585a2b00a80e3001.png" group-title=" INFANTIL",NICKELODEON HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/17579.m3u

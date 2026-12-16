@@ -1,0 +1,9 @@
+STREAMHUB - PAQUETE DE ICONO
+
+1. Copiar el contenido de app/ dentro de la carpeta app/ del proyecto.
+2. En app/src/main/AndroidManifest.xml, dentro de <application>, agregar:
+   android:icon="@mipmap/ic_launcher"
+   android:roundIcon="@mipmap/ic_launcher"
+
+No reemplazar el Manifest completo. Solo agregar esos dos atributos a la etiqueta <application>.
+El paquete incluye iconos legacy por densidad y un icono adaptable para Android 8+.

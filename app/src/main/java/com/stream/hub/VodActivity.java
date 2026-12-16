@@ -788,11 +788,16 @@ public class VodActivity extends Activity {
         cards.setOrientation(LinearLayout.HORIZONTAL);
         cards.setClipToPadding(false);
 
+        java.util.HashSet<String> seenSeriesKeys = new java.util.HashSet<>();
         int upTargetId = moviesTabBtn != null ? moviesTabBtn.getId() : View.NO_ID;
 
         for (java.util.Map.Entry<String, ?> entry : entries) {
             try {
                 final String progressKey = entry.getKey();
+                if (progressKey.startsWith("episode:")) {
+                    String[] parts = progressKey.split(":");
+                    if (parts.length >= 3 && !seenSeriesKeys.add(parts[1] + ":" + parts[2])) continue;
+                }
                 final JSONObject data = new JSONObject((String) entry.getValue());
                 String title = data.optString("title", "Contenido");
                 String posterUrl = data.optString("poster", "");

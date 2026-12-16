@@ -1,0 +1,558 @@
+package com.stream.hub;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.ViewGroup;
+import android.view.Gravity;
+import android.view.View;
+import android.graphics.Color;
+import android.widget.TextView;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.Toast;
+
+import android.net.Uri;
+
+import androidx.media3.common.C;
+import androidx.media3.common.MediaItem;
+import androidx.media3.common.MimeTypes;
+import androidx.media3.common.PlaybackException;
+import androidx.media3.common.Player;
+import androidx.media3.datasource.DefaultHttpDataSource;
+import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.exoplayer.trackselection.DefaultTrackSelector;
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
+import androidx.media3.ui.PlayerView;
+import androidx.media3.ui.TrackSelectionDialogBuilder;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+
+public class VodPlayerActivity extends Activity {
+    private ExoPlayer player;
+    private PlayerView playerView;
+    private DefaultTrackSelector trackSelector;
+    private Button nextEpisodeButton;
+    private final List<VodActivity.EpisodeQueueItem> episodeQueue =
+        new ArrayList<>();
+    private int currentQueueIndex = -1;
+    private boolean isRequestingNextEpisode = false;
+
+    
+    
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+
+        String videoUrl = getIntent().getStringExtra("url");
+        String mimeType = getIntent().getStringExtra("mime_type");
+        String headerJson = getIntent().getStringExtra("headers");
+
+        if (videoUrl == null || videoUrl.isEmpty()) {
+            Toast.makeText(this, "URL de vídeo vacía.", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+
+        Map<String, String> requestHeaders = new HashMap<>();
+        try {
+            JSONObject headers = new JSONObject(
+                headerJson == null ? "{}" : headerJson
+            );
+            Iterator<String> keys = headers.keys();
+            while (keys.hasNext()) {
+                String key = keys.next();
+                requestHeaders.put(key, headers.optString(key, ""));
+            }
+        } catch (Exception e) {
+            Toast.makeText(this, "Cabeceras de reproducción inválidas.", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+
+        String userAgent = requestHeaders.get("User-Agent");
+        if (userAgent == null || userAgent.isEmpty()) {
+            userAgent = "Mozilla/5.0";
+        }
+
+        DefaultHttpDataSource.Factory httpFactory =
+            new DefaultHttpDataSource.Factory()
+                .setUserAgent(userAgent)
+                .setAllowCrossProtocolRedirects(true)
+                .setDefaultRequestProperties(requestHeaders);
+
+        playerView = new PlayerView(this);
+        playerView.setUseController(true);
+        playerView.setLayoutParams(new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.MATCH_PARENT
+        ));
+        playerView.setKeepScreenOn(true);
+        playerView.setBackgroundColor(Color.BLACK);
+        FrameLayout root = new FrameLayout(this);
+        root.addView(playerView);
+        setContentView(root);
+
+        trackSelector = new DefaultTrackSelector(this);
+        trackSelector.setParameters(
+            trackSelector.buildUponParameters()
+                .setPreferredTextLanguage("es")
+                .setSelectUndeterminedTextLanguage(false)
+                .build()
+        );
+
+        player = new ExoPlayer.Builder(this)
+            .setTrackSelector(trackSelector)
+            .setMediaSourceFactory(
+                new DefaultMediaSourceFactory(this)
+                    .setDataSourceFactory(httpFactory)
+            )
+            .build();
+
+        playerView.setPlayer(player);
+
+        Button subtitlesButton = new Button(this);
+        subtitlesButton.setText("Subtítulos");
+        subtitlesButton.setAllCaps(false);
+        subtitlesButton.setContentDescription("Seleccionar pista de subtítulos");
+
+        FrameLayout.LayoutParams subtitlesParams =
+            new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.TOP | Gravity.END
+            );
+
+        int margin = (int) (12 * getResources().getDisplayMetrics().density);
+
+        loadEpisodeQueueFromIntent();
+
+        nextEpisodeButton = new Button(this);
+        nextEpisodeButton.setText("Siguiente episodio");
+        nextEpisodeButton.setAllCaps(false);
+        nextEpisodeButton.setContentDescription("Reproducir siguiente episodio");
+
+        FrameLayout.LayoutParams nextParams =
+            new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.TOP | Gravity.START
+            );
+        nextParams.setMargins(margin, margin, margin, margin);
+        nextEpisodeButton.setVisibility(
+            episodeQueue.isEmpty() ? View.GONE : View.VISIBLE
+        );
+        root.addView(nextEpisodeButton, nextParams);
+
+        nextEpisodeButton.setOnClickListener(v -> requestNextEpisode(false));
+
+        Button skipButton = new Button(this);
+        skipButton.setText("Omitir +2 min");
+        skipButton.setAllCaps(false);
+        skipButton.setContentDescription("Avanzar dos minutos");
+
+        FrameLayout.LayoutParams skipParams =
+            new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM | Gravity.END
+            );
+        skipParams.setMargins(margin, margin, margin, margin * 6);
+        root.addView(skipButton, skipParams);
+
+        skipButton.setOnClickListener(v -> {
+            if (player == null) return;
+
+            long duration = player.getDuration();
+            long target = player.getCurrentPosition() + 120000L;
+
+            if (duration != C.TIME_UNSET && duration > 0) {
+                target = Math.min(target, duration);
+            }
+
+            player.seekTo(Math.max(0L, target));
+        });
+
+
+        subtitlesParams.setMargins(margin, margin, margin, margin);
+        root.addView(subtitlesButton, subtitlesParams);
+
+        // Sincronizar los botones adicionales con los controles nativos.
+        subtitlesButton.setVisibility(View.GONE);
+        skipButton.setVisibility(View.GONE);
+        nextEpisodeButton.setVisibility(View.GONE);
+
+        playerView.setControllerVisibilityListener(
+            (PlayerView.ControllerVisibilityListener) visibility -> {
+                subtitlesButton.setVisibility(visibility);
+                skipButton.setVisibility(visibility);
+                nextEpisodeButton.setVisibility(
+                    episodeQueue.isEmpty() ? View.GONE : visibility
+                );
+            }
+        );
+
+        playerView.showController();
+
+
+        subtitlesButton.setOnClickListener(v ->
+            new AlertDialog.Builder(VodPlayerActivity.this)
+                .setTitle("Seleccionar subtítulos")
+                .setItems(
+                    new String[]{"Automática", "Español", "Desactivados"},
+                    (dialog, which) -> {
+                        DefaultTrackSelector.Parameters.Builder parameters =
+                            trackSelector.buildUponParameters();
+
+                        parameters.clearOverridesOfType(C.TRACK_TYPE_TEXT);
+                        parameters.setTrackTypeDisabled(
+                            C.TRACK_TYPE_TEXT, which == 2
+                        );
+
+                        if (which == 1) {
+                            parameters.setPreferredTextLanguage("es");
+                        } else if (which == 0) {
+                            parameters.setPreferredTextLanguage(null);
+                        }
+
+                        trackSelector.setParameters(parameters);
+
+                        String message = which == 2
+                            ? "Subtítulos desactivados"
+                            : which == 1
+                                ? "Subtítulos en español"
+                                : "Selección automática";
+
+                        Toast.makeText(
+                            VodPlayerActivity.this,
+                            message,
+                            Toast.LENGTH_SHORT
+                        ).show();
+                    }
+                )
+                .show()
+        );
+        player.addListener(new Player.Listener() {
+            @Override
+            public void onPlayerError(PlaybackException error) {
+                Log.e("StreamHubSubtitles", "ERROR: " + error.getMessage());
+                Toast.makeText(
+                    VodPlayerActivity.this,
+                    "Error de reproducción: " + error.getMessage(),
+                    Toast.LENGTH_LONG
+                ).show();
+            }
+
+            @Override
+            public void onTracksChanged(androidx.media3.common.Tracks tracks) {
+                Log.e("StreamHubSubtitles", "========== PISTAS DETECTADAS ==========");
+                for (androidx.media3.common.Tracks.Group group : tracks.getGroups()) {
+                    androidx.media3.common.TrackGroup trackGroup =
+                        group.getMediaTrackGroup();
+
+                    for (int i = 0; i < group.length; i++) {
+                        androidx.media3.common.Format format =
+                            trackGroup.getFormat(i);
+
+                        Log.e("StreamHubSubtitles",
+                            "tipo=" + group.getType()
+                            + " idioma=" + format.language
+                            + " mime=" + format.sampleMimeType
+                            + " seleccionado=" + group.isTrackSelected(i)
+                            + " compatible=" + group.isTrackSupported(i)
+                            + " etiqueta=" + format.label
+                        );
+                    }
+                }
+            }
+
+            @Override
+            public void onPlaybackStateChanged(int playbackState) {
+                if (playbackState == Player.STATE_ENDED) {
+                    if (!episodeQueue.isEmpty()) {
+                        requestNextEpisode(true);
+                    }
+                }
+            }
+        });
+
+        MediaItem.Builder mediaItem = new MediaItem.Builder().setUri(videoUrl);
+        if (mimeType != null && !mimeType.isEmpty()) {
+            mediaItem.setMimeType(mimeType);
+        }
+
+        String subtitleUri = getIntent().getStringExtra("subtitle_uri");
+        Log.e("StreamHubSubtitles", "URI subtítulo externo: " + subtitleUri);
+        if (subtitleUri != null && !subtitleUri.isEmpty()) {
+            MediaItem.SubtitleConfiguration subtitle =
+                new MediaItem.SubtitleConfiguration.Builder(
+                    Uri.parse(subtitleUri)
+                )
+                    .setMimeType(MimeTypes.APPLICATION_SUBRIP)
+                    .setLanguage(getIntent().getStringExtra("subtitle_language") == null
+                        ? "es"
+                        : getIntent().getStringExtra("subtitle_language"))
+                    .setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
+                    .build();
+
+            mediaItem.setSubtitleConfigurations(
+                Collections.singletonList(subtitle)
+            );
+        }
+
+        player.setMediaItem(mediaItem.build());
+        player.prepare();
+        player.play();
+    }
+
+
+    public void replaceMedia(
+        String videoUrl,
+        String mimeType,
+        String headerJson,
+        String subtitleUri,
+        String subtitleLanguage
+    ) {
+        if (player == null || videoUrl == null || videoUrl.isEmpty()) {
+            Toast.makeText(this, "No se pudo cargar el siguiente episodio.", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        try {
+            Map<String, String> requestHeaders = new HashMap<>();
+            JSONObject headers = new JSONObject(
+                headerJson == null ? "{}" : headerJson
+            );
+
+            Iterator<String> keys = headers.keys();
+            while (keys.hasNext()) {
+                String key = keys.next();
+                requestHeaders.put(key, headers.optString(key, ""));
+            }
+
+            String userAgent = requestHeaders.get("User-Agent");
+            if (userAgent == null || userAgent.isEmpty()) {
+                userAgent = "Mozilla/5.0";
+            }
+
+            DefaultHttpDataSource.Factory httpFactory =
+                new DefaultHttpDataSource.Factory()
+                    .setUserAgent(userAgent)
+                    .setAllowCrossProtocolRedirects(true)
+                    .setDefaultRequestProperties(requestHeaders);
+
+            MediaItem.Builder mediaItem =
+                new MediaItem.Builder().setUri(videoUrl);
+
+            if (mimeType != null && !mimeType.isEmpty()) {
+                mediaItem.setMimeType(mimeType);
+            }
+
+            if (subtitleUri != null && !subtitleUri.isEmpty()) {
+                MediaItem.SubtitleConfiguration subtitle =
+                    new MediaItem.SubtitleConfiguration.Builder(
+                        Uri.parse(subtitleUri)
+                    )
+                        .setMimeType(MimeTypes.APPLICATION_SUBRIP)
+                        .setLanguage(
+                            subtitleLanguage == null || subtitleLanguage.isEmpty()
+                                ? "es"
+                                : subtitleLanguage
+                        )
+                        .setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
+                        .build();
+
+                mediaItem.setSubtitleConfigurations(
+                    Collections.singletonList(subtitle)
+                );
+            }
+
+            DefaultMediaSourceFactory mediaSourceFactory =
+                new DefaultMediaSourceFactory(this)
+                    .setDataSourceFactory(httpFactory);
+
+            player.setMediaSource(
+                mediaSourceFactory.createMediaSource(mediaItem.build())
+            );
+            player.prepare();
+            player.play();
+
+        } catch (Exception e) {
+            Log.e("StreamHubVOD", "Error al reemplazar el contenido", e);
+            Toast.makeText(
+                this,
+                "Error al cargar el siguiente episodio: " + e.getMessage(),
+                Toast.LENGTH_LONG
+            ).show();
+        }
+    }
+
+    private void loadEpisodeQueueFromIntent() {
+        episodeQueue.clear();
+        currentQueueIndex = -1;
+        String queueJsonStr = getIntent().getStringExtra("episode_queue");
+        if (queueJsonStr == null || queueJsonStr.isEmpty()) return;
+
+        try {
+            JSONArray array = new JSONArray(queueJsonStr);
+            String savedLanguage = getIntent().getStringExtra("seriesflix_language");
+            for (int i = 0; i < array.length(); i++) {
+                VodActivity.EpisodeQueueItem item =
+                    VodActivity.EpisodeQueueItem.fromJson(array.optJSONObject(i));
+                if (item != null) {
+                    if ((item.selectedLanguage == null || item.selectedLanguage.isEmpty())
+                        && savedLanguage != null && !savedLanguage.isEmpty()) {
+                        item.selectedLanguage = savedLanguage;
+                    }
+                    episodeQueue.add(item);
+                }
+            }
+            int idx = getIntent().getIntExtra("episode_queue_index", 0);
+            if (!episodeQueue.isEmpty()) {
+                currentQueueIndex = Math.max(0, Math.min(idx, episodeQueue.size() - 1));
+            }
+        } catch (Exception e) {
+            Log.e("StreamHubVOD", "Error leyendo cola de episodios", e);
+            episodeQueue.clear();
+            currentQueueIndex = -1;
+        }
+    }
+
+    private void setNextButtonLoading(boolean loading) {
+        if (nextEpisodeButton == null) return;
+        nextEpisodeButton.setEnabled(!loading);
+        nextEpisodeButton.setText(
+            loading ? "Cargando siguiente..." : "Siguiente episodio"
+        );
+    }
+
+    private void requestNextEpisode(boolean isAutoAdvance) {
+        if (isRequestingNextEpisode) return;
+
+        if (episodeQueue.isEmpty()) {
+            if (!isAutoAdvance) {
+                Toast.makeText(
+                    this,
+                    "No hay más episodios en la cola.",
+                    Toast.LENGTH_SHORT
+                ).show();
+            }
+            return;
+        }
+
+        int nextIndex = currentQueueIndex + 1;
+        if (nextIndex < 0 || nextIndex >= episodeQueue.size()) {
+            Toast.makeText(
+                this,
+                "Has llegado al último episodio de la serie.",
+                Toast.LENGTH_LONG
+            ).show();
+            return;
+        }
+
+        final VodActivity.EpisodeQueueItem nextItem = episodeQueue.get(nextIndex);
+        isRequestingNextEpisode = true;
+        setNextButtonLoading(true);
+
+        if (!isAutoAdvance) {
+            Toast.makeText(
+                this,
+                "Cargando T" + nextItem.season + "E" + nextItem.episode + "...",
+                Toast.LENGTH_SHORT
+            ).show();
+        }
+
+        VodActivity.requestNextEpisodeFromPlayer(
+            nextItem,
+            new VodActivity.EpisodeResolutionCallback() {
+                @Override
+                public void onEpisodeResolved(
+                    String videoUrl,
+                    String mimeType,
+                    String headersJson,
+                    String subtitleUri,
+                    String subtitleLanguage,
+                    String displayTitle,
+                    String resolvedLanguage
+                ) {
+                    isRequestingNextEpisode = false;
+                    setNextButtonLoading(false);
+
+                    if (isFinishing() || isDestroyed() || player == null) return;
+
+                    currentQueueIndex = nextIndex;
+                    if (resolvedLanguage != null && !resolvedLanguage.isEmpty()) {
+                        for (int i = currentQueueIndex; i < episodeQueue.size(); i++) {
+                            episodeQueue.get(i).selectedLanguage = resolvedLanguage;
+                        }
+                    }
+
+                    String titleToShow = (displayTitle != null && !displayTitle.isEmpty())
+                        ? displayTitle
+                        : nextItem.displayTitle;
+                    getIntent().putExtra("title", titleToShow);
+
+                    replaceMedia(
+                        videoUrl,
+                        mimeType,
+                        headersJson,
+                        subtitleUri,
+                        subtitleLanguage
+                    );
+
+                    Toast.makeText(
+                        VodPlayerActivity.this,
+                        "Reproduciendo: " + titleToShow,
+                        Toast.LENGTH_SHORT
+                    ).show();
+                }
+
+                @Override
+                public void onEpisodeError(String errorMessage) {
+                    isRequestingNextEpisode = false;
+                    setNextButtonLoading(false);
+
+                    if (isFinishing() || isDestroyed()) return;
+
+                    String detail = (errorMessage == null || errorMessage.isEmpty())
+                        ? "No se pudo resolver el siguiente episodio."
+                        : errorMessage;
+                    Toast.makeText(
+                        VodPlayerActivity.this,
+                        "Error al cargar siguiente episodio: " + detail,
+                        Toast.LENGTH_LONG
+                    ).show();
+                }
+            }
+        );
+    }
+
+
+
+    
+    private int buttonDp(float value) {
+        return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
+    }
+
+    
+    @Override
+    protected void onDestroy() {
+        if (playerView != null) {
+            playerView.setPlayer(null);
+        }
+        if (player != null) {
+            player.release();
+            player = null;
+        }
+        super.onDestroy();
+    }
+}

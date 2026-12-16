@@ -1,0 +1,33 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="734dtv.cl" tvg-name="ANIMAL Planet HD" tvg-logo="http://new.oaktvpro.club:2095/images/444083b3edf2d96086ea26fd583cd366.png" group-title=" DOCUMENTALES",ANIMAL Planet HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/81026.m3u
+#EXTINF:-1 tvg-id="" tvg-name="CANAL COCINA HD." tvg-logo="http://new.oaktvpro.club:2095/images/6945978f4d764e1fccf5f9c14749f66d.JPG" group-title=" DOCUMENTALES",CANAL COCINA HD.
+http://new.strp.pro:8080/live/964186982/3soxiglu/5679.m3u
+#EXTINF:-1 tvg-id="732dtv.cl" tvg-name="Discovery Channel HD" tvg-logo="http://new.oaktvpro.club:2095/images/567be101797359d575fb482648ec3d2f.png" group-title=" DOCUMENTALES",Discovery Channel HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5671.m3u
+#EXTINF:-1 tvg-id="" tvg-name="Discovery Familia HD" tvg-logo="http://new.oaktvpro.club:2095/images/49f82bc18371384f4c815acf24292bd8.png" group-title=" DOCUMENTALES",Discovery Familia HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5674.m3u
+#EXTINF:-1 tvg-id="discovery-science.cl" tvg-name="DISCOVERY Science" tvg-logo="http://new.oaktvpro.club:2095/images/cdbc777e75d0dd2a661aa968ba32b266.png" group-title=" DOCUMENTALES",DISCOVERY Science
+http://new.strp.pro:8080/live/964186982/3soxiglu/5672.m3u
+#EXTINF:-1 tvg-id="1731dtv.cl" tvg-name="DISCOVERY THEATER HD (sat)" tvg-logo="http://new.oaktvpro.club:2095/images/71b601a11b0724b0b6dee751b0432ace.png" group-title=" DOCUMENTALES",DISCOVERY THEATER HD (sat)
+http://new.strp.pro:8080/live/964186982/3soxiglu/147479.m3u
+#EXTINF:-1 tvg-id="736dtv.cl" tvg-name="DISCOVERY Turbo HD" tvg-logo="http://new.oaktvpro.club:2095/images/4de6086712bd9de1964c46571de7cee6.png" group-title=" DOCUMENTALES",DISCOVERY Turbo HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5673.m3u
+#EXTINF:-1 tvg-id="742dtv.cl" tvg-name="HISTORY HD" tvg-logo="http://new.oaktvpro.club:2095/images/358f25cf5a5b80b2f4c193856ba0ceb1.png" group-title=" DOCUMENTALES",HISTORY HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5675.m3u
+#EXTINF:-1 tvg-id="744dtv.cl" tvg-name="History 2 HD" tvg-logo="http://new.oaktvpro.club:2095/images/be6b5f67442f9b48a68498c0e6819cc3.PNG" group-title=" DOCUMENTALES",History 2 HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5676.m3u
+#EXTINF:-1 tvg-id="229dtv.co" tvg-name="Home & Health 4K" tvg-logo="http://new.oaktvpro.club:2095/images/ae2de9e98561ec3266cd698007939992.png" group-title=" DOCUMENTALES" timeshift="1",Home & Health 4K
+http://new.strp.pro:8080/live/964186982/3soxiglu/302082.m3u
+#EXTINF:-1 tvg-id="221dtv.cl" tvg-name="HOLA! TV" tvg-logo="http://new.oaktvpro.club:2095/images/7170f6dba6100a4524c574741382c378.jpg" group-title=" DOCUMENTALES",HOLA! TV
+http://new.strp.pro:8080/live/964186982/3soxiglu/5681.m3u
+#EXTINF:-1 tvg-id="228dtv.cl" tvg-name="LIFETIME HD" tvg-logo="http://new.oaktvpro.club:2095/images/f146abc1b71a5926a83d319a7d6d0279.png" group-title=" DOCUMENTALES",LIFETIME HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5682.m3u
+#EXTINF:-1 tvg-id="865mvstr.cl" tvg-name="Love Nature FHD" tvg-logo="http://new.oaktvpro.club:2095/images/e815f0f5c238df2eead243745cfbf347.png" group-title=" DOCUMENTALES",Love Nature FHD
+http://new.strp.pro:8080/live/964186982/3soxiglu/278020.m3u
+#EXTINF:-1 tvg-id="730dtv.cl" tvg-name="NATIONAL Geographic HD" tvg-logo="http://new.oaktvpro.club:2095/images/70ea0a456f4a91358d81255769e87275.png" group-title=" DOCUMENTALES",NATIONAL Geographic HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/92882.m3u
+#EXTINF:-1 tvg-id="730dtv.cl" tvg-name="NATIONAL GEOGRAPHIC WILD" tvg-logo="http://new.oaktvpro.club:2095/images/d131e0cf0bfb26f565cfff2774a3cd8f.png" group-title=" DOCUMENTALES",NATIONAL GEOGRAPHIC WILD
+http://new.strp.pro:8080/live/964186982/3soxiglu/6587.m3u
+#EXTINF:-1 tvg-id="651dtv.ar" tvg-name="TLC HD" tvg-logo="http://new.oaktvpro.club:2095/images/e8f96ce2f3062f3eb65b2e41af3be79e.png" group-title=" DOCUMENTALES",TLC HD
+http://new.strp.pro:8080/live/964186982/3soxiglu/5680.m3u
