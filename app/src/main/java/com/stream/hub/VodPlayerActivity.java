@@ -48,6 +48,10 @@ public class VodPlayerActivity extends Activity {
         new ArrayList<>();
     private int currentQueueIndex = -1;
     private boolean isRequestingNextEpisode = false;
+    private static java.lang.ref.WeakReference<VodPlayerActivity> pendingPlayerRef;
+    private android.view.View loadingOverlay;
+    private android.widget.TextView loadingText;
+    private boolean isPendingLoad = false;
     private android.widget.TextView nowPlayingView;
     private final Handler progressHandler = new Handler(Looper.getMainLooper());
     private final Runnable progressSaveTask = new Runnable() {
@@ -67,7 +71,8 @@ public class VodPlayerActivity extends Activity {
         String mimeType = getIntent().getStringExtra("mime_type");
         String headerJson = getIntent().getStringExtra("headers");
 
-        if (videoUrl == null || videoUrl.isEmpty()) {
+        isPendingLoad = getIntent().getBooleanExtra("pending_load", false);
+        if ((videoUrl == null || videoUrl.isEmpty()) && !isPendingLoad) {
             Toast.makeText(this, "URL de vídeo vacía.", Toast.LENGTH_LONG).show();
             finish();
             return;
@@ -110,6 +115,33 @@ public class VodPlayerActivity extends Activity {
         playerView.setBackgroundColor(Color.BLACK);
         FrameLayout root = new FrameLayout(this);
         root.addView(playerView);
+        android.widget.LinearLayout loaderBox = new android.widget.LinearLayout(this);
+        loaderBox.setOrientation(android.widget.LinearLayout.VERTICAL);
+        loaderBox.setGravity(Gravity.CENTER);
+        loaderBox.setBackgroundColor(Color.BLACK);
+        loaderBox.setVisibility(isPendingLoad ? View.VISIBLE : View.GONE);
+
+        android.widget.ProgressBar spinner = new android.widget.ProgressBar(this);
+        spinner.setIndeterminate(true);
+        loaderBox.addView(spinner);
+
+        loadingText = new android.widget.TextView(this);
+        loadingText.setText("Iniciando reproducción...");
+        loadingText.setTextColor(Color.WHITE);
+        loadingText.setTextSize(16);
+        loadingText.setTypeface(null, android.graphics.Typeface.BOLD);
+        loadingText.setPadding(0, buttonDp(14), 0, 0);
+        loaderBox.addView(loadingText);
+
+        loadingOverlay = loaderBox;
+        root.addView(loadingOverlay, new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.MATCH_PARENT
+        ));
+        if (isPendingLoad) {
+            pendingPlayerRef = new java.lang.ref.WeakReference<>(this);
+        }
+
         setContentView(root);
 
         trackSelector = new DefaultTrackSelector(this);
@@ -124,7 +156,7 @@ public class VodPlayerActivity extends Activity {
             .setTrackSelector(trackSelector)
             .setMediaSourceFactory(
                 new DefaultMediaSourceFactory(this)
-                    .setDataSourceFactory(httpFactory)
+                    .setDataSourceFactory(new androidx.media3.datasource.DefaultDataSource.Factory(this, httpFactory))
             )
             .build();
 
@@ -134,6 +166,7 @@ public class VodPlayerActivity extends Activity {
         subtitlesButton.setText("Subtítulos");
         subtitlesButton.setAllCaps(false);
         subtitlesButton.setContentDescription("Seleccionar pista de subtítulos");
+        stylePlayerButton(subtitlesButton);
 
         FrameLayout.LayoutParams subtitlesParams =
             new FrameLayout.LayoutParams(
@@ -150,6 +183,7 @@ public class VodPlayerActivity extends Activity {
         nextEpisodeButton.setText("Siguiente episodio");
         nextEpisodeButton.setAllCaps(false);
         nextEpisodeButton.setContentDescription("Reproducir siguiente episodio");
+        stylePlayerButton(nextEpisodeButton);
 
         FrameLayout.LayoutParams nextParams =
             new FrameLayout.LayoutParams(
@@ -323,35 +357,37 @@ public class VodPlayerActivity extends Activity {
             }
         });
 
-        MediaItem.Builder mediaItem = new MediaItem.Builder().setUri(videoUrl);
-        if (mimeType != null && !mimeType.isEmpty()) {
-            mediaItem.setMimeType(mimeType);
+        if (!isPendingLoad && videoUrl != null && !videoUrl.isEmpty()) {
+            MediaItem.Builder mediaItem = new MediaItem.Builder().setUri(videoUrl);
+            if (mimeType != null && !mimeType.isEmpty()) {
+                mediaItem.setMimeType(mimeType);
+            }
+
+            String subtitleUri = getIntent().getStringExtra("subtitle_uri");
+            Log.e("StreamHubSubtitles", "URI subtítulo externo: " + subtitleUri);
+            if (subtitleUri != null && !subtitleUri.isEmpty()) {
+                MediaItem.SubtitleConfiguration subtitle =
+                    new MediaItem.SubtitleConfiguration.Builder(
+                        Uri.parse(subtitleUri)
+                    )
+                        .setMimeType(MimeTypes.APPLICATION_SUBRIP)
+                        .setLanguage(getIntent().getStringExtra("subtitle_language") == null
+                            ? "es"
+                            : getIntent().getStringExtra("subtitle_language"))
+                        .setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
+                        .build();
+
+                mediaItem.setSubtitleConfigurations(
+                    Collections.singletonList(subtitle)
+                );
+            }
+
+            player.setMediaItem(mediaItem.build());
+            restorePlaybackProgress();
+            player.prepare();
+            player.play();
+            progressHandler.postDelayed(progressSaveTask, 10000L);
         }
-
-        String subtitleUri = getIntent().getStringExtra("subtitle_uri");
-        Log.e("StreamHubSubtitles", "URI subtítulo externo: " + subtitleUri);
-        if (subtitleUri != null && !subtitleUri.isEmpty()) {
-            MediaItem.SubtitleConfiguration subtitle =
-                new MediaItem.SubtitleConfiguration.Builder(
-                    Uri.parse(subtitleUri)
-                )
-                    .setMimeType(MimeTypes.APPLICATION_SUBRIP)
-                    .setLanguage(getIntent().getStringExtra("subtitle_language") == null
-                        ? "es"
-                        : getIntent().getStringExtra("subtitle_language"))
-                    .setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
-                    .build();
-
-            mediaItem.setSubtitleConfigurations(
-                Collections.singletonList(subtitle)
-            );
-        }
-
-        player.setMediaItem(mediaItem.build());
-        restorePlaybackProgress();
-        player.prepare();
-        player.play();
-        progressHandler.postDelayed(progressSaveTask, 10000L);
     }
 
 
@@ -362,6 +398,7 @@ public class VodPlayerActivity extends Activity {
         String subtitleUri,
         String subtitleLanguage
     ) {
+        if (loadingOverlay != null) loadingOverlay.setVisibility(View.GONE);
         if (player == null || videoUrl == null || videoUrl.isEmpty()) {
             Toast.makeText(this, "No se pudo cargar el siguiente episodio.", Toast.LENGTH_LONG).show();
             return;
@@ -418,7 +455,7 @@ public class VodPlayerActivity extends Activity {
 
             DefaultMediaSourceFactory mediaSourceFactory =
                 new DefaultMediaSourceFactory(this)
-                    .setDataSourceFactory(httpFactory);
+                    .setDataSourceFactory(new androidx.media3.datasource.DefaultDataSource.Factory(this, httpFactory));
 
             player.setMediaSource(
                 mediaSourceFactory.createMediaSource(mediaItem.build())
@@ -603,7 +640,112 @@ public class VodPlayerActivity extends Activity {
         nowPlayingView.setText(label);
     }
 
-    private int buttonDp(float value) {
+    public static boolean deliverPendingMedia(
+        String videoUrl,
+        String mimeType,
+        String headersJson,
+        String subtitleUri,
+        String subtitleLanguage,
+        String title,
+        String poster,
+        String contentId,
+        String contentProvider
+    ) {
+        VodPlayerActivity act = pendingPlayerRef != null ? pendingPlayerRef.get() : null;
+        if (act == null || act.isFinishing() || act.isDestroyed() || !act.isPendingLoad) {
+            return false;
+        }
+        act.runOnUiThread(() -> {
+            if (act.isFinishing() || act.isDestroyed() || act.player == null) return;
+            act.isPendingLoad = false;
+            pendingPlayerRef = null;
+            act.getIntent().putExtra("url", videoUrl);
+            act.getIntent().putExtra("mime_type", mimeType);
+            act.getIntent().putExtra("headers", headersJson);
+            if (title != null) act.getIntent().putExtra("title", title);
+            if (poster != null) act.getIntent().putExtra("poster", poster);
+            if (contentId != null) act.getIntent().putExtra("content_id", contentId);
+            if (contentProvider != null) act.getIntent().putExtra("content_provider", contentProvider);
+            if (act.loadingOverlay != null) act.loadingOverlay.setVisibility(View.GONE);
+            act.replaceMedia(videoUrl, mimeType, headersJson, subtitleUri, subtitleLanguage);
+        });
+        return true;
+    }
+
+    public static void deliverPendingError(String message) {
+        VodPlayerActivity act = pendingPlayerRef != null ? pendingPlayerRef.get() : null;
+        if (act == null || act.isFinishing() || act.isDestroyed()) return;
+        act.runOnUiThread(() -> {
+            act.isPendingLoad = false;
+            pendingPlayerRef = null;
+            if (!act.isFinishing() && !act.isDestroyed()) {
+                Toast.makeText(act, message != null ? message : "Error al iniciar reproducción.", Toast.LENGTH_LONG).show();
+                act.finish();
+            }
+        });
+    }
+
+        private void stylePlayerButton(Button button) {
+        int radius = buttonDp(10);
+        int strokeNormal = Math.max(1, buttonDp(1));
+        int strokeFocused = Math.max(2, buttonDp(2));
+
+        android.graphics.drawable.GradientDrawable normal = new android.graphics.drawable.GradientDrawable();
+        normal.setColor(android.graphics.Color.parseColor("#CC141414"));
+        normal.setCornerRadius(radius);
+        normal.setStroke(strokeNormal, android.graphics.Color.parseColor("#66FFFFFF"));
+
+        android.graphics.drawable.GradientDrawable focused = new android.graphics.drawable.GradientDrawable();
+        focused.setColor(android.graphics.Color.parseColor("#E50914"));
+        focused.setCornerRadius(radius);
+        focused.setStroke(strokeFocused, android.graphics.Color.WHITE);
+
+        android.graphics.drawable.GradientDrawable disabled = new android.graphics.drawable.GradientDrawable();
+        disabled.setColor(android.graphics.Color.parseColor("#66141414"));
+        disabled.setCornerRadius(radius);
+        disabled.setStroke(strokeNormal, android.graphics.Color.parseColor("#33FFFFFF"));
+
+        android.graphics.drawable.StateListDrawable states = new android.graphics.drawable.StateListDrawable();
+        states.addState(new int[]{-android.R.attr.state_enabled}, disabled);
+        states.addState(new int[]{android.R.attr.state_pressed}, focused);
+        states.addState(new int[]{android.R.attr.state_focused}, focused);
+        states.addState(new int[]{android.R.attr.state_selected}, focused);
+        states.addState(new int[]{}, normal);
+
+        android.content.res.ColorStateList textColors = new android.content.res.ColorStateList(
+            new int[][]{
+                new int[]{-android.R.attr.state_enabled},
+                new int[]{android.R.attr.state_focused},
+                new int[]{android.R.attr.state_pressed},
+                new int[]{}
+            },
+            new int[]{
+                android.graphics.Color.parseColor("#88FFFFFF"),
+                android.graphics.Color.WHITE,
+                android.graphics.Color.WHITE,
+                android.graphics.Color.parseColor("#F2F2F2")
+            }
+        );
+
+        button.setBackground(states);
+        button.setTextColor(textColors);
+        button.setTextSize(14);
+        button.setTypeface(null, android.graphics.Typeface.BOLD);
+        button.setAllCaps(false);
+        button.setIncludeFontPadding(false);
+        button.setMinHeight(0);
+        button.setMinimumHeight(0);
+        button.setMinWidth(0);
+        button.setMinimumWidth(0);
+        button.setPadding(buttonDp(16), buttonDp(10), buttonDp(16), buttonDp(10));
+        button.setFocusable(true);
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
+            button.setStateListAnimator(null);
+            button.setElevation(0f);
+        }
+    }
+
+        private int buttonDp(float value) {
         return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
     }
 

@@ -243,7 +243,7 @@ public class MainActivity extends AppCompatActivity {
             isTvDevice ? dp(16) : dp(10),
             isTvDevice ? dp(8) : dp(6)
         );
-        rootLayout.setBackgroundColor(Color.rgb(11, 15, 20));
+        rootLayout.setBackgroundColor(Color.rgb(0, 0, 0));
         rootLayout.setKeepScreenOn(true);
 
         titleView = new TextView(this);
@@ -251,7 +251,7 @@ public class MainActivity extends AppCompatActivity {
         titleView.setTextSize(isTvDevice ? 30 : 24);
         titleView.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         titleView.setLetterSpacing(0.04f);
-        titleView.setTextColor(Color.rgb(0, 229, 255));
+        titleView.setTextColor(Color.rgb(229, 9, 20));
         titleView.setGravity(Gravity.CENTER_VERTICAL);
         titleView.setPadding(
             isTvDevice ? dp(18) : dp(12), 0,
@@ -260,7 +260,7 @@ public class MainActivity extends AppCompatActivity {
 
         android.graphics.drawable.GradientDrawable titleBackground =
             new android.graphics.drawable.GradientDrawable();
-        titleBackground.setColor(Color.rgb(19, 26, 33));
+        titleBackground.setColor(Color.rgb(16, 16, 16));
         titleBackground.setCornerRadius(dp(10));
         titleBackground.setStroke(dp(1), Color.rgb(38, 54, 66));
         titleView.setBackground(titleBackground);
@@ -276,7 +276,7 @@ public class MainActivity extends AppCompatActivity {
         vodTestButton = new Button(this);
         vodTestButton.setText("Pelis y Series");
         vodTestButton.setAllCaps(false);
-        vodTestButton.setTextColor(Color.rgb(10, 16, 20));
+        vodTestButton.setTextColor(Color.WHITE);
         vodTestButton.setTypeface(null, android.graphics.Typeface.BOLD);
         vodTestButton.setTextSize(isTvDevice ? 14 : 13);
         vodTestButton.setFocusable(true);
@@ -288,12 +288,12 @@ public class MainActivity extends AppCompatActivity {
             vodBtnBg.setCornerRadius(dp(12));
             if (focused) {
                 vodBtnBg.setColor(Color.rgb(18, 44, 56));
-                vodBtnBg.setStroke(dp(2), Color.rgb(0, 229, 255));
+                vodBtnBg.setStroke(dp(2), Color.rgb(229, 9, 20));
                 vodTestButton.setTextColor(Color.WHITE);
             } else {
-                vodBtnBg.setColor(Color.rgb(0, 188, 212));
+                vodBtnBg.setColor(Color.rgb(229, 9, 20));
                 vodBtnBg.setStroke(dp(1), Color.rgb(128, 238, 255));
-                vodTestButton.setTextColor(Color.rgb(10, 16, 20));
+                vodTestButton.setTextColor(Color.WHITE);
             }
             vodTestButton.setBackground(vodBtnBg);
             vodTestButton.setElevation(focused ? dp(8) : dp(3));
@@ -418,12 +418,12 @@ public class MainActivity extends AppCompatActivity {
 
         fullscreenButton = new Button(this);
         fullscreenButton.setText("Pantalla completa");
-        fullscreenButton.setTextColor(Color.rgb(10, 16, 20));
+        fullscreenButton.setTextColor(Color.WHITE);
         fullscreenButton.setTypeface(null, android.graphics.Typeface.BOLD);
         fullscreenButton.setTextSize(11);
         fullscreenButton.setAllCaps(false);
         fullscreenButton.setBackgroundTintList(
-            android.content.res.ColorStateList.valueOf(Color.rgb(0, 188, 212))
+            android.content.res.ColorStateList.valueOf(Color.rgb(229, 9, 20))
         );
         fullscreenButton.setFocusable(true);
         fullscreenButton.setVisibility(View.GONE);
@@ -585,7 +585,7 @@ public class MainActivity extends AppCompatActivity {
 
         TextView channelPanelTitle = new TextView(this);
         channelPanelTitle.setText("CANALES");
-        channelPanelTitle.setTextColor(Color.rgb(0, 229, 255));
+        channelPanelTitle.setTextColor(Color.rgb(229, 9, 20));
         channelPanelTitle.setTextSize(18);
         channelPanelTitle.setGravity(Gravity.CENTER_VERTICAL);
         channelPanelTitle.setPadding(dp(16), dp(8), dp(12), dp(8));
@@ -666,7 +666,7 @@ public class MainActivity extends AppCompatActivity {
             dp(10), isTvDevice ? dp(6) : dp(4),
             dp(10), isTvDevice ? dp(6) : dp(4)
         );
-        epgPanel.setBackgroundColor(Color.rgb(17, 21, 27));
+        epgPanel.setBackgroundColor(Color.rgb(10, 10, 10));
 
         LinearLayout channelHeader = new LinearLayout(this);
         channelHeader.setOrientation(LinearLayout.HORIZONTAL);
@@ -716,7 +716,7 @@ public class MainActivity extends AppCompatActivity {
         epgProgress.setMax(100);
         epgProgress.setProgressTintList(
             android.content.res.ColorStateList.valueOf(
-                Color.rgb(0, 229, 255)
+                Color.rgb(229, 9, 20)
             )
         );
         epgProgress.setProgressBackgroundTintList(
@@ -765,7 +765,7 @@ public class MainActivity extends AppCompatActivity {
             boolean focused = channelSearchInput.hasFocus();
             searchBg.setStroke(
                 focused ? dp(2) : dp(1),
-                focused ? Color.rgb(0, 229, 255) : Color.rgb(46, 62, 76)
+                focused ? Color.rgb(229, 9, 20) : Color.rgb(46, 62, 76)
             );
             channelSearchInput.setBackground(searchBg);
         };
@@ -833,7 +833,7 @@ public class MainActivity extends AppCompatActivity {
         rootLayout.addView(channelFilterBar);
 
         channelList = new ListView(this);
-        channelList.setBackgroundColor(Color.rgb(17, 21, 27));
+        channelList.setBackgroundColor(Color.rgb(10, 10, 10));
         channelList.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
         channelList.setFocusable(true);
         channelList.setItemsCanFocus(false);
@@ -842,9 +842,9 @@ public class MainActivity extends AppCompatActivity {
 
         android.graphics.drawable.GradientDrawable selectedRow =
             new android.graphics.drawable.GradientDrawable();
-        selectedRow.setColor(Color.rgb(22, 46, 58));
+        selectedRow.setColor(Color.rgb(65, 10, 14));
         selectedRow.setCornerRadius(dp(10));
-        selectedRow.setStroke(dp(2), Color.rgb(0, 229, 255));
+        selectedRow.setStroke(dp(2), Color.rgb(229, 9, 20));
 
         channelSelector.addState(
             new int[]{android.R.attr.state_pressed}, selectedRow);
@@ -2353,9 +2353,9 @@ public class MainActivity extends AppCompatActivity {
 
         android.graphics.drawable.GradientDrawable popupBackground =
             new android.graphics.drawable.GradientDrawable();
-        popupBackground.setColor(Color.rgb(19, 26, 33));
+        popupBackground.setColor(Color.rgb(16, 16, 16));
         popupBackground.setCornerRadius(dp(10));
-        popupBackground.setStroke(dp(1), Color.rgb(42, 58, 66));
+        popupBackground.setStroke(dp(1), Color.rgb(55, 55, 55));
 
         categorySpinner.setPopupBackgroundDrawable(popupBackground);
         categorySpinner.setDropDownVerticalOffset(dp(4));

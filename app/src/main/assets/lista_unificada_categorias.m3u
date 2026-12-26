@@ -485,3 +485,52 @@ https://serviciosatv78.ddns.net/live/stream.m3u8
 https://www.youtube.com/channel/UCba3hpU7EFBSk817y9qZkiA/live
 #EXTINF:-1 group-title="🏙️ Buenos Aires",El Nueve
 https://www.youtube.com/channel/UCUT4NmGqjrVpKf2JyiS_bbA/live
+
+#EXTINF:-1 group-title="PRUEBA EXTERNA",3110 TNT Sports Premiun HD
+http://205.235.6.29:8000/play/a104/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",Animal Planet
+http://205.235.6.29:8000/play/a0yp/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",Baby TV
+http://205.235.6.29:8000/play/a0yj/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",Cartoon Network HD
+http://205.235.6.29:8000/play/a11q/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",Comedy Central HD
+http://205.235.6.29:8000/play/a0y7/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",DHE HD
+http://205.235.6.29:8000/play/a10y/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",Discovery Channel  HD
+http://205.235.6.29:8000/play/a0yq/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",Discovery H&H
+http://205.235.6.29:8000/play/a0y6/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",Discovery Theater HD
+http://205.235.6.29:8000/play/a10z/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",Disney Channel
+http://205.235.6.29:8000/play/a0zp/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",Disney Jr.
+http://205.235.6.29:8000/play/a0zj/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",ESPN 2 HD
+http://205.235.6.29:8000/play/a11i/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",ESPN 4 HD
+http://205.235.6.29:8000/play/a11h/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",ESPN 7
+http://205.235.6.29:8000/play/a0zv/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",ESPN HD
+http://205.235.6.29:8000/play/a0zf/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",ESPN Premium HD 1
+http://205.235.6.29:8000/play/a0wl/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",ID HD
+http://205.235.6.29:8000/play/a0yt/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",Pasiones HD
+http://205.235.6.29:8000/play/a10x/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",Plim Plim TV
+http://205.235.6.29:8000/play/a0xo/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",STAR CHANNEL
+http://205.235.6.29:8000/play/a0x7/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",Space
+http://205.235.6.29:8000/play/a11p/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",TNT HD
+http://205.235.6.29:8000/play/a0yr/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",Tlnovelas 
+http://205.235.6.29:8000/play/a0wi/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",Warner TV HD
+http://205.235.6.29:8000/play/a0ys/index.m3u8
