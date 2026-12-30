@@ -87,6 +87,9 @@ public class MainActivity extends AppCompatActivity {
     private float swipeStartY;
 
     private WebView youtubeWebView;
+    private boolean maintenanceActive = false;
+    private android.widget.VideoView maintenanceVideoView;
+    private long maintenanceGeneration = 0L;
     private LinearLayout rootLayout;
     private LinearLayout contentLayout;
     private LinearLayout leftColumn;
@@ -346,6 +349,10 @@ public class MainActivity extends AppCompatActivity {
         playerContainer = new FrameLayout(this);
         playerContainer.setBackgroundColor(Color.BLACK);
         playerView = new PlayerView(this);
+        try {
+            android.view.View vid = playerView.getVideoSurfaceView();
+            if (vid == null) playerView.setShutterBackgroundColor(Color.BLACK);
+        } catch (Throwable ignored) {}
         playerView.setShowRewindButton(false);
         playerView.setShowFastForwardButton(false);
         playerView.setShowPreviousButton(false);
@@ -1728,6 +1735,10 @@ public class MainActivity extends AppCompatActivity {
                         ", causa=" + causeType);
                 }
 
+                if (currentChannel == null || currentChannel.name == null || !currentChannel.name.toUpperCase(java.util.Locale.ROOT).contains("PAKA PAKA") || pakaRetryCount >= 3) {
+                    playMaintenanceClip(httpError != null ? "HTTP " + httpError.responseCode : error.getErrorCodeName());
+                    return;
+                }
                 if (error.errorCode ==
                         PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW &&
                         currentChannel != null &&
@@ -1763,14 +1774,14 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void onMediaItemTransition(
-                MediaItem mediaItem, int reason
+                @androidx.annotation.Nullable MediaItem mediaItem, int reason
             ) {
+                String mime = (mediaItem == null || mediaItem.localConfiguration == null)
+                    ? "desconocido"
+                    : mediaItem.localConfiguration.mimeType;
                 android.util.Log.i("StreamHub",
                     "Cambio de medio; motivo=" + reason
-                    + ", tipoMime="
-                    + (mediaItem.localConfiguration == null
-                        ? "desconocido"
-                        : mediaItem.localConfiguration.mimeType));
+                    + ", tipoMime=" + mime);
             }
 
             @Override
@@ -1795,6 +1806,80 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+
+
+    private void hideMaintenanceVideoView() {
+        if (maintenanceVideoView != null) {
+            try {
+                maintenanceVideoView.stopPlayback();
+                maintenanceVideoView.setVisibility(View.GONE);
+            } catch (Throwable ignored) {}
+        }
+    }
+
+    private void playMaintenanceClip(String reason) {
+        if (maintenanceActive && maintenanceVideoView != null && maintenanceVideoView.isPlaying()) {
+            return;
+        }
+        maintenanceActive = true;
+        final long gen = ++maintenanceGeneration;
+
+        if (mainHandler != null) {
+            if (pakaRetryRunnable != null) mainHandler.removeCallbacks(pakaRetryRunnable);
+            mainHandler.removeCallbacksAndMessages(null);
+        }
+
+        try {
+            destroyYoutubeWebView();
+        } catch (Throwable ignored) {}
+
+        if (player != null) {
+            try {
+                player.stop();
+                player.clearMediaItems();
+            } catch (Throwable ignored) {}
+        }
+        if (playerView != null) {
+            playerView.setVisibility(View.GONE);
+        }
+
+        ViewGroup container = (playerView != null && playerView.getParent() instanceof ViewGroup)
+            ? (ViewGroup) playerView.getParent()
+            : null;
+
+        if (container != null) {
+            if (maintenanceVideoView == null) {
+                maintenanceVideoView = new android.widget.VideoView(this);
+                ViewGroup.LayoutParams lp = new ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                );
+                container.addView(maintenanceVideoView, lp);
+            }
+            maintenanceVideoView.setVisibility(View.VISIBLE);
+            maintenanceVideoView.bringToFront();
+
+            android.net.Uri uri = android.net.Uri.parse(
+                "android.resource://" + getPackageName() + "/" + R.raw.canalenmantenimiento);
+            maintenanceVideoView.setVideoURI(uri);
+            maintenanceVideoView.setOnPreparedListener(mp -> {
+                mp.setLooping(true);
+                mp.start();
+            });
+            maintenanceVideoView.setOnErrorListener((mp, what, extra) -> {
+                android.util.Log.e("StreamHub", "VideoView mantenimiento error what=" + what + " extra=" + extra);
+                return true;
+            });
+            maintenanceVideoView.start();
+            android.util.Log.i("StreamHub", "playMaintenanceClip VideoView gen=" + gen + " -> " + uri + " reason=" + reason);
+        }
+
+        if (status != null) {
+            String suffix = (reason == null || reason.isEmpty()) ? "" : " · " + reason;
+            status.setText("Canal en mantenimiento" + suffix);
+            status.bringToFront();
+        }
+    }
     private void schedulePakaRetry() {
         if (currentChannel == null ||
             currentChannel.name == null ||
@@ -1951,7 +2036,7 @@ public class MainActivity extends AppCompatActivity {
                     .setMimeType(MimeTypes.APPLICATION_M3U8)
                     .build();
 
-                status.setText("Reproduciendo: " + channel.name);
+                if (!maintenanceActive) status.setText("Reproduciendo: " + channel.name);
                 player.setMediaItem(item);
                 player.prepare();
                 player.play();
@@ -2011,9 +2096,48 @@ public class MainActivity extends AppCompatActivity {
 
         status.setText("Conectando con YouTube: " + channelName);
 
+        android.webkit.WebSettings ws = youtubeWebView.getSettings();
+        ws.setJavaScriptEnabled(true);
+        ws.setDomStorageEnabled(true);
+        ws.setMediaPlaybackRequiresUserGesture(false);
+        ws.setUserAgentString("Mozilla/5.0 (Linux; Android 13; RMO-NX3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36");
+        android.webkit.CookieManager.getInstance().setAcceptCookie(true);
+        android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(youtubeWebView, true);
+
+        youtubeWebView.setWebViewClient(new android.webkit.WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(android.webkit.WebView view, android.webkit.WebResourceRequest request) {
+                android.net.Uri uri = request.getUrl();
+                if (uri != null && ("accounts.google.com".equals(uri.getHost()) || uri.toString().contains("consent"))) {
+                    try {
+                        startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, uri));
+                        return true;
+                    } catch (Throwable ignored) {}
+                }
+                return false;
+            }
+        });
+
+        String watchUrl = channelId.startsWith("VIDEO:")
+            ? "https://m.youtube.com/watch?v=" + channelId.substring(6)
+            : "https://www.youtube.com/channel/" + channelId + "/live";
+        youtubeWebView.setTag(watchUrl);
+
+        youtubeWebView.postDelayed(() -> {
+            if (youtubeWebView == null || maintenanceActive || isFinishing() || isDestroyed()) return;
+            youtubeWebView.evaluateJavascript(
+                "(function(){var t=(document.body&&(document.body.innerText||document.body.textContent))||'';return (t.indexOf('152')!==-1||t.indexOf('bot')!==-1||t.indexOf('Accede')!==-1||t.indexOf('no est')!==-1)?'ERR':'OK';})()",
+                val -> {
+                    if (youtubeWebView == null) return;
+                    if (val == null || val.contains("ERR") || val.equals("null")) {
+                        playMaintenanceClip("YouTube 152-4");
+                    }
+                }
+            );
+        }, 3500L);
         youtubeWebView.loadDataWithBaseURL(
-            "https://streamhub.local/",
-            html,
+            "https://www.youtube.com/",
+            html.replace("https://streamhub.local", "https://www.youtube.com"),
             "text/html",
             "UTF-8",
             null
@@ -2159,6 +2283,9 @@ public class MainActivity extends AppCompatActivity {
         updateEpgDisplay();
         pakaRetryCount = 0;
         pakaLiveWindowRecoveryCount = 0;
+        maintenanceActive = false;
+        maintenanceActive = false;
+        hideMaintenanceVideoView();
         status.setText("Abriendo: " + channel.name);
 
         try {
@@ -2195,6 +2322,7 @@ public class MainActivity extends AppCompatActivity {
                 youtubeChannelId = "VIDEO:yGLVhAklLyM";
             }
 
+            youtubeChannelId = null; // Desactivado: priorizar .ts/.m3u8 del M3U
             if (youtubeChannelId != null) {
                 player.pause();
                 player.clearMediaItems();
@@ -2204,6 +2332,7 @@ public class MainActivity extends AppCompatActivity {
 
             destroyYoutubeWebView();
             playerView.setVisibility(View.VISIBLE);
+            if (player != null) { playerView.setPlayer(null); playerView.setPlayer(player); }
 
             Uri uri;
 
@@ -2216,7 +2345,7 @@ public class MainActivity extends AppCompatActivity {
                     this, channel.streamUrl
                 );
                 pakaPakaProxyUrl = pakaPakaProxy.start();
-                status.setText("Esperando playlist HLS: " + channel.name);
+                if (!maintenanceActive) status.setText("Esperando playlist HLS: " + channel.name);
                 preparePakaWhenReady(
                     channel, pakaPakaProxyUrl,
                     pakaPakaProxy.getPlaylistFile(), generation

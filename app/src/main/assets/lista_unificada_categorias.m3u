@@ -1,32 +1,24 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/buenos-aires/CHamericatv.png" group-title="🏙️ Buenos Aires",America TV
-https://dai.google.com/linear/hls/event/OY2i_lL4SMyXE5Zaj4ULEg/master.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/buenos-aires/CHtvpublica.png" group-title="🏙️ Buenos Aires",TV Pública
-https://g4.proy-hor.transport.edge-access.net:443/b16/ngrp:c7_vivo01_dai_source-20001_all/c7_vivo01_dai_source-20001_480p.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/buenos-aires/CHtelefe.png" group-title="🏙️ Buenos Aires",Telefe
-http://45.134.141.161:2200/ARG/TELEFE_HD/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="America Tv" tvg-logo="file:///android_asset/logos/america_tv.png" group-title="TV || ARGENTINA",America Tv
+http://alfastr3am.lat:2082/Y7WdMZrdpx/dBck2QcF76/731639.ts
+#EXTINF:-1 tvg-id="" tvg-name="TV Pública" tvg-logo="file:///android_asset/logos/tv_publica.png" group-title="TV || ARGENTINA",TV Pública
+http://alfastr3am.lat:2082/Y7WdMZrdpx/dBck2QcF76/731677.ts
+#EXTINF:-1 tvg-id="" tvg-name="Telefe" tvg-logo="file:///android_asset/logos/telefe.png" group-title="TV || ARGENTINA",Telefe
+http://alfastr3am.lat:2082/Y7WdMZrdpx/dBck2QcF76/731672.ts
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/buenos-aires/CHeltrece.png" group-title="🏙️ Buenos Aires",El Trece
-https://livetrx01.vodgc.net/eltrecetv/index.m3u8
+https://live-01-02-eltrece.vodgc.net/eltrecetv/index.m3u8?PlaylistM3UCL
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/buenos-aires/CHargentinisimasatelital.png" group-title="🏙️ Buenos Aires",Argentinisima Satelital
-https://stream1.sersat.com/hls/argentinisima.m3u8
+https://stream1.sersat.com/hls/argentinisima.m3u8?PlaylistM3UCL
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/buenos-aires/CHnettv.png" group-title="🏙️ Buenos Aires",Net TV
-https://www.youtube.com/channel/UC8aY1r3sNj1nujEisGkxtyA/live
+https://unlimited1-cl-isp.dps.live/nettv/nettv.smil/playlist.m3u8?PlaylistM3UCL
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/buenos-aires/CHtelemax.png" group-title="🏙️ Buenos Aires",Telemax
-http://stream-gtlc.telecentro.net.ar/hls/telemaxhls/main.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/buenos-aires/CHtelemax.png" group-title="🏙️ Buenos Aires",Telemax
-http://201.217.246.42:44310/Live/b2a71699bb0fb8179a07e9db02e020ed/telemax.playlist.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/noticias/CHa24.png" group-title="🎙️ Noticias",A24
-https://www.youtube.com/channel/UCR9120YBAqMfntqgRTKmkjQ/live
+https://stream-gtlc.telecentro.net.ar/hls/telemaxhls/main.m3u8?PlaylistM3UCL
+#EXTINF:-1 tvg-id="244" tvg-name="T5 Satelital" tvg-logo="https://cdn.m3u.cl/logo/244_T5_Satelital.png" group-title="📰 Noticias",T5 Satelital
+https://stream.t5satelital.blog/hls/t5satelitalweb.m3u8?PlaylistM3UCL
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/noticias/CHcanal26.png" group-title="🎙️ Noticias",Canal 26
 http://stream-gtlc.telecentro.net.ar/hls/canal26hls/main.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/noticias/CHcanale.png" group-title="🎙️ Noticias",Canal E
-https://www.youtube.com/channel/UCW53kA_WXKWVxJbpHrTOBfw/live
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/noticias/CHcronicatv.png" group-title="🎙️ Noticias",Cronica TV
-https://www.youtube.com/channel/UCT7KFGv6s2a-rh2Jq8ZdM1g/live
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/noticias/CHtn.png" group-title="🎙️ Noticias",TN
-https://dai.google.com/linear/hls/event/5OEEtA9FR-yrvhNE5K8PQQ/master.m3u8
-#EXTINF:-1 group-title="🎙️ Noticias",C5N
-https://www.youtube.com/channel/UCFgk2Q2mVO1BklRQhSv6p0w/live
+#EXTINF:-1 tvg-id="" tvg-name="TN" tvg-logo="file:///android_asset/logos/tn.png" group-title="TV || ARGENTINA",TN
+http://alfastr3am.lat:2082/Y7WdMZrdpx/dBck2QcF76/743923.ts
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/cultura/CHanimalplanet.png" group-title="🚜 Cultura",Animal Planet Discovery
 http://45.167.1.136:8000/play/a03i
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/cultura/CHanimalplanet.png" group-title="🚜 Cultura",Animal Planet Discovery
@@ -54,7 +46,7 @@ http://170.244.209.30:8000/play/a05x/index.m3u8
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/cultura/CHelgourmet.png" group-title="🚜 Cultura",El Gourmet
 http://45.167.1.136:8000/play/a02h
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/cultura/CHelgourmet.png" group-title="🚜 Cultura",El Gourmet
-http://45.70.168.162:12316/play/a024/index.m3u8
+http://alfastr3am.lat:2082/Y7WdMZrdpx/dBck2QcF76/683915.ts
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/cultura/CHfoodnetwork.png" group-title="🚜 Cultura",Food Network
 http://45.167.1.136:8000/play/a04d
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/cultura/CHh&hdiscovery.png" group-title="🚜 Cultura",H&H Discovery
@@ -241,8 +233,6 @@ https://jmp2.uk/plu-5dcddf1ed95e740009fef7ab.m3u8
 https://jmp2.uk/plu-5e972a21ad709d00074195ba.m3u8
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/cine/CHplutotvseries.png" group-title="🎬 Cine",Pluto TV Series
 https://jmp2.uk/plu-5dcde1317578340009b751d0.m3u8
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/cine/CHrakutentvpelistop.png" group-title="🎬 Cine",RakutenTV Pelis Top
-https://top-movies-rakuten-tv-es.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-5983/master.m3u8?ads.amznbrmid=&ads.amznregion=&ads.amznslots=&ads.app_bundle=com.rakuten.tv&ads.app_name=RakutenTV&ads.app_store_url=rakuten.tv&ads.app_version=&ads.brand_name=&ads.content_livestream=0&ads.content_url=rakuten.tv&ads.device_lmt=1&ads.device_make=&ads.device_model=&ads.device_year=&ads.did=&ads.env=prod&ads.extra_eids=&ads.gam_correlator=&ads.gdpr_consent=&ads.google_ad_manager_nonce=&ads.ifa_type=&ads.inv_partner_domain=rakuten.tv&ads.ip=185.214.97.75&ads.market=es&ads.network_name=RakutenTV&ads.os_language=&ads.placement=1&ads.platform=web&ads.player_height=&ads.player_width=&ads.pod_type=playerpage_midroll&ads.ppid=&ads.prodq=1&ads.rating=16&ads.rtv_channel_id=5983&ads.rtv_channel_name=top-movies-rakuten-tv_es&ads.rtv_content_id=5983&ads.rtv_content_language=es&ads.rtv_language=es&ads.rtvid=271859&ads.streaming_id=1f8e6c44-30c8-4797-a406-b3fa0ef5fa89&ads.tivo_devcountry=&ads.tivo_devmakedate=&ads.tivo_mvpd=&ads.tivo_platform=&ads.tivo_usid=&ads.tivo_uxloc=&ads.user_type=visitor&channel_id=5983&publishing_platform_id=5&tenant_identifier=rtv
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/musica/CHretroplus.png" group-title="🎬 Cine",Retro Plus
 https://tls-cl.cdnz.cl/retroplustvtres/live/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/cine/CHruntimeaccion.png" group-title="🎬 Cine",Runtime Accion
@@ -288,7 +278,7 @@ http://45.167.1.136:8000/play/a066
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/cine/CHuniversalpremiere.png" group-title="🎬 Cine",Universal Premiere
 http://45.167.1.136:8000/play/a063
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/cine/CHuniversalpremiere.png" group-title="🎬 Cine",Universal Premiere
-http://38.137.192.250:8000/play/a0d5
+http://alfastr3am.lat:2082/Y7WdMZrdpx/dBck2QcF76/684106.ts
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/cine/CHuniversalpremiere.png" group-title="🎬 Cine",Universal Premiere
 http://170.244.209.30:8000/play/a0y4/index.m3u8
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/cine/CHuniversaltv.png" group-title="🎬 Cine",Universal TV
@@ -343,7 +333,7 @@ https://cdn.cvattv.com.ar/live/c3eds/FoxSports/SA_Live_dash_enc_C/FoxSports.mpd
 https://stream1.sersat.com/hls/garagetv.m3u8
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/deportes/CHtntsports.png" group-title="⚽ Deportes",TNT Sports
 http://38.137.192.250:8000/play/a07d
-#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/deportes/CHtntsports1.png" group-title="⚽ Deportes",TNT Sports 1
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/deportes/CHtntsports1.png" group-title="⚽ Deportes",TNT Sports
 https://live-pv-ta.amazon.fastly-edge.com/iad-nitro/live/clients/dash/enc/cllekigzzn/out/v1/bd3b0c314fff4bb1ab4693358f3cd2d3/cenc.mpd
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/deportes/CHtycsports.png" group-title="⚽ Deportes",TyC Sports
 http://38.44.109.41:8003/play/a02l/index.m3u8
@@ -474,20 +464,16 @@ https://livepeercdn.studio/hls/132ekew5u1m403gy/index.m3u8
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/comedia/CHcomedycentral.png" group-title="🤡 Comedia",Comedy Central
 http://38.137.192.250:8000/play/a04k
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/comedia/CHdistritocomedia.png" group-title="🤡 Comedia",Distrito Comedia
-http://38.44.109.41:8003/play/a00j/index.m3u8
+http://alfastr3am.lat:2082/Y7WdMZrdpx/dBck2QcF76/683913.ts
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/CINECITY2023/cinecity/refs/heads/cinecity.net/logos/comedia/CHuniversalcomedy.png" group-title="🤡 Comedia",Universal Comedy
 http://45.167.1.136:8000/play/a067
-#EXTINF:-1 tvg-id="" tvg-name="TNT Sports" tvg-logo="https://i.ibb.co/0VFv6Rfz/Captura-de-pantalla-2026-02-01-110104.png" group-title="ANDEN TV PACK FUTBOL",TNT Sports
-https://anden26.ddns.net/live/stream.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="TN" tvg-logo="file:///android_asset/logos/tn.png" group-title="ANDEN TV PACK FUTBOL",TN
+http://alfastr3am.lat:2082/Y7WdMZrdpx/dBck2QcF76/743923.ts
 #EXTINF:-1 tvg-id="" tvg-name="ESPN Premium" tvg-logo="https://i.ibb.co/b56nbt9h/Captura-de-pantalla-2026-02-01-105301.png" group-title="ANDEN TV PACK FUTBOL",ESPN Premium
 https://serviciosatv78.ddns.net/live/stream.m3u8
-#EXTINF:-1 group-title="🎙️ Noticias",LN+
-https://www.youtube.com/channel/UCba3hpU7EFBSk817y9qZkiA/live
-#EXTINF:-1 group-title="🏙️ Buenos Aires",El Nueve
-https://www.youtube.com/channel/UCUT4NmGqjrVpKf2JyiS_bbA/live
 
-#EXTINF:-1 group-title="PRUEBA EXTERNA",3110 TNT Sports Premiun HD
-http://205.235.6.29:8000/play/a104/index.m3u8
+#EXTINF:-1 group-title="PRUEBA EXTERNA",TN
+http://alfastr3am.lat:2082/Y7WdMZrdpx/dBck2QcF76/743923.ts
 #EXTINF:-1 group-title="PRUEBA EXTERNA",Animal Planet
 http://205.235.6.29:8000/play/a0yp/index.m3u8
 #EXTINF:-1 group-title="PRUEBA EXTERNA",Baby TV
@@ -495,9 +481,9 @@ http://205.235.6.29:8000/play/a0yj/index.m3u8
 #EXTINF:-1 group-title="PRUEBA EXTERNA",Cartoon Network HD
 http://205.235.6.29:8000/play/a11q/index.m3u8
 #EXTINF:-1 group-title="PRUEBA EXTERNA",Comedy Central HD
-http://205.235.6.29:8000/play/a0y7/index.m3u8
+http://alfastr3am.lat:2082/Y7WdMZrdpx/dBck2QcF76/683912.ts
 #EXTINF:-1 group-title="PRUEBA EXTERNA",DHE HD
-http://205.235.6.29:8000/play/a10y/index.m3u8
+http://alfastr3am.lat:2082/Y7WdMZrdpx/dBck2QcF76/683783.ts
 #EXTINF:-1 group-title="PRUEBA EXTERNA",Discovery Channel  HD
 http://205.235.6.29:8000/play/a0yq/index.m3u8
 #EXTINF:-1 group-title="PRUEBA EXTERNA",Discovery H&H
@@ -505,17 +491,17 @@ http://205.235.6.29:8000/play/a0y6/index.m3u8
 #EXTINF:-1 group-title="PRUEBA EXTERNA",Discovery Theater HD
 http://205.235.6.29:8000/play/a10z/index.m3u8
 #EXTINF:-1 group-title="PRUEBA EXTERNA",Disney Channel
-http://205.235.6.29:8000/play/a0zp/index.m3u8
+http://alfastr3am.lat:2082/Y7WdMZrdpx/dBck2QcF76/684055.ts
 #EXTINF:-1 group-title="PRUEBA EXTERNA",Disney Jr.
 http://205.235.6.29:8000/play/a0zj/index.m3u8
 #EXTINF:-1 group-title="PRUEBA EXTERNA",ESPN 2 HD
-http://205.235.6.29:8000/play/a11i/index.m3u8
+http://alfastr3am.lat:2082/Y7WdMZrdpx/dBck2QcF76/683823.ts
 #EXTINF:-1 group-title="PRUEBA EXTERNA",ESPN 4 HD
-http://205.235.6.29:8000/play/a11h/index.m3u8
+http://alfastr3am.lat:2082/Y7WdMZrdpx/dBck2QcF76/684116.ts
 #EXTINF:-1 group-title="PRUEBA EXTERNA",ESPN 7
 http://205.235.6.29:8000/play/a0zv/index.m3u8
 #EXTINF:-1 group-title="PRUEBA EXTERNA",ESPN HD
-http://205.235.6.29:8000/play/a0zf/index.m3u8
+http://alfastr3am.lat:2082/Y7WdMZrdpx/dBck2QcF76/681957.ts
 #EXTINF:-1 group-title="PRUEBA EXTERNA",ESPN Premium HD 1
 http://205.235.6.29:8000/play/a0wl/index.m3u8
 #EXTINF:-1 group-title="PRUEBA EXTERNA",ID HD
@@ -525,12 +511,12 @@ http://205.235.6.29:8000/play/a10x/index.m3u8
 #EXTINF:-1 group-title="PRUEBA EXTERNA",Plim Plim TV
 http://205.235.6.29:8000/play/a0xo/index.m3u8
 #EXTINF:-1 group-title="PRUEBA EXTERNA",STAR CHANNEL
-http://205.235.6.29:8000/play/a0x7/index.m3u8
+http://alfastr3am.lat:2082/Y7WdMZrdpx/dBck2QcF76/684120.ts
 #EXTINF:-1 group-title="PRUEBA EXTERNA",Space
-http://205.235.6.29:8000/play/a11p/index.m3u8
-#EXTINF:-1 group-title="PRUEBA EXTERNA",TNT HD
-http://205.235.6.29:8000/play/a0yr/index.m3u8
+http://alfastr3am.lat:2082/Y7WdMZrdpx/dBck2QcF76/683805.ts
 #EXTINF:-1 group-title="PRUEBA EXTERNA",Tlnovelas 
 http://205.235.6.29:8000/play/a0wi/index.m3u8
 #EXTINF:-1 group-title="PRUEBA EXTERNA",Warner TV HD
 http://205.235.6.29:8000/play/a0ys/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="A24" tvg-logo="https://i.ibb.co/C53bV1v1/canva-icono-redondo-de-la-bandera-de-argentina-maf.png" group-title="TV || ARGENTINA",A24
+http://alfastr3am.lat:2082/Y7WdMZrdpx/dBck2QcF76/731637.ts
