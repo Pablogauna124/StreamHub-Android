@@ -402,20 +402,22 @@ public class VodPlayerActivity extends Activity {
                 );
             }
 
-            player.setMediaItem(mediaItem.build());
             String __introUrl = getIntent() != null ? getIntent().getStringExtra("intro_url") : null;
-        if (__introUrl != null && !__introUrl.isEmpty() && !introActive) {
-            String __mainUrl = getIntent().getStringExtra("url");
-            String __mainMime = getIntent().getStringExtra("mime_type");
-            String __subUri = getIntent().getStringExtra("subtitle_uri");
-            String __subLang = getIntent().getStringExtra("subtitle_language");
-            @SuppressWarnings("unchecked")
-            java.util.Map<String, String> __hdrs = (getIntent().getSerializableExtra("headers") instanceof java.util.Map)
-                    ? (java.util.Map<String, String>) getIntent().getSerializableExtra("headers")
-                    : null;
-            armIntroAutoTransition(__mainUrl, __mainMime, __hdrs, __subUri, __subLang);
-        }
-        restorePlaybackProgress();
+            if (__introUrl != null && !__introUrl.isEmpty() && !introActive) {
+                String __mainUrl = getIntent().getStringExtra("url");
+                String __mainMime = getIntent().getStringExtra("mime_type");
+                String __subUri = getIntent().getStringExtra("subtitle_uri");
+                String __subLang = getIntent().getStringExtra("subtitle_language");
+                @SuppressWarnings("unchecked")
+                java.util.Map<String, String> __hdrs = (getIntent().getSerializableExtra("headers") instanceof java.util.Map)
+                        ? (java.util.Map<String, String>) getIntent().getSerializableExtra("headers")
+                        : null;
+                player.setMediaItem(new MediaItem.Builder().setUri(Uri.parse(__introUrl)).build());
+                armIntroAutoTransition(__mainUrl, __mainMime, __hdrs, __subUri, __subLang);
+            } else {
+                player.setMediaItem(mediaItem.build());
+                restorePlaybackProgress();
+            }
             player.prepare();
             player.play();
             progressHandler.postDelayed(progressSaveTask, 10000L);
@@ -430,6 +432,7 @@ public class VodPlayerActivity extends Activity {
         String subtitleUri,
         String subtitleLanguage
     ) {
+        cancelIntroTransition();
         if (loadingOverlay != null) loadingOverlay.setVisibility(View.GONE);
         if (player == null || videoUrl == null || videoUrl.isEmpty()) {
             Toast.makeText(this, "No se pudo cargar el siguiente episodio.", Toast.LENGTH_LONG).show();
@@ -934,13 +937,13 @@ public class VodPlayerActivity extends Activity {
         cancelIntroTransition();
 
         try {
-            java.lang.reflect.Method m = getClass().getDeclaredMethod(
-                    "replaceMedia",
-                    String.class, String.class, java.util.Map.class, String.class, String.class);
-            m.setAccessible(true);
-            m.invoke(this, movieUrl, mimeType, headers, subUri, subLang);
+            String headersJson = "{}";
+            if (headers != null && !headers.isEmpty()) {
+                headersJson = new org.json.JSONObject(headers).toString();
+            }
+            replaceMedia(movieUrl, mimeType, headersJson, subUri, subLang);
+            restorePlaybackProgress();
             return;
-        } catch (NoSuchMethodException ignored) {
         } catch (Exception e) {
             android.util.Log.w("VodPlayerActivity", "Fallback en transición post-intro", e);
         }

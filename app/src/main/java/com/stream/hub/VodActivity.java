@@ -2929,7 +2929,7 @@ public class VodActivity extends Activity {
                                 if (cineFuture != null) cineFuture.cancel(true);
                                 handler.post(() -> {
                                     if (isFinishing() || isDestroyed()) return;
-                                    runAfterIntro(() -> startActivityForResult(intent, REQ_VOD_PLAYER));
+                                    startActivityForResult(intent, REQ_VOD_PLAYER);
                                 });
                             }
                         });
@@ -4339,7 +4339,7 @@ public class VodActivity extends Activity {
         if (introDialog == null || !introDialog.isShowing() || introFinished) {
             action.run();
             overridePendingTransition(0, 0);
-            handler.postDelayed(this::dismissIntroOverlay, 1200);
+            dismissIntroOverlay();
         } else {
             pendingAfterIntro = action;
         }
