@@ -30,7 +30,8 @@
         <activity
             android:name=".VodActivity"
             android:exported="false" 
-            android:windowSoftInputMode="adjustNothing"/>
+            android:windowSoftInputMode="adjustNothing"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"/>
             
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -43,7 +44,9 @@
         </provider>
         <activity
             android:name=".VodPlayerActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize" />
     
         <activity
             android:name=".CineCalidadWebActivity"

@@ -26,6 +26,7 @@ public class CineCalidadWebActivity extends Activity {
     private final android.os.Handler autoHandler =
         new android.os.Handler(android.os.Looper.getMainLooper());
     private int autoAttempts = 0;
+    private volatile boolean handedOffToPlayer = false;
 
     private static final String AUTO_SCRIPT =
         "(function() {" +
@@ -38,17 +39,44 @@ public class CineCalidadWebActivity extends Activity {
         "}" +
         "}" +
         "var videos=document.querySelectorAll('video');" +
+        "var anyPlaying=false;" +
         "for(var j=0;j<videos.length;j++) {" +
         "var v=videos[j];" +
-        "if(v.paused && v.readyState>=2) {var r=v.play(); if(r&&r.catch)r.catch(function(){});}" +
+        "if(!v.paused && v.currentTime>0) { anyPlaying=true; continue; }" +
+        "if(v.paused) { var r=v.play(); if(r&&r.catch)r.catch(function(){}); }" +
         "}" +
-        "return videos.length;" +
+        "if(!anyPlaying) {" +
+        "var plays=document.querySelectorAll('.jw-icon-display,.vjs-big-play-button,.plyr__control--overlaid,button[class*=play i],div[class*=play-btn i],div[class*=play_btn i]');" +
+        "for(var k=0;k<plays.length;k++) {" +
+        "var p=plays[k];" +
+        "if(p.getClientRects().length) { p.click(); break; }" +
+        "}" +
+        "}" +
+        "return anyPlaying ? 'playing' : String(videos.length);" +
         "})()";
 
     private final Runnable autoStart = new Runnable() {
         @Override public void run() {
             if (webView == null || isFinishing() || isDestroyed()) return;
-            webView.evaluateJavascript(AUTO_SCRIPT, null);
+            if (autoAttempts == 2 || autoAttempts == 5) {
+                float cx = webView.getWidth() / 2f;
+                float cy = webView.getHeight() / 2f;
+                if (cx > 0 && cy > 0) {
+                    long t = android.os.SystemClock.uptimeMillis();
+                    android.view.MotionEvent down = android.view.MotionEvent.obtain(t, t, android.view.MotionEvent.ACTION_DOWN, cx, cy, 0);
+                    android.view.MotionEvent up = android.view.MotionEvent.obtain(t, t + 60, android.view.MotionEvent.ACTION_UP, cx, cy, 0);
+                    webView.dispatchTouchEvent(down);
+                    webView.dispatchTouchEvent(up);
+                    down.recycle();
+                    up.recycle();
+                }
+                if (message != null) message.setVisibility(View.GONE);
+            }
+            webView.evaluateJavascript(AUTO_SCRIPT, value -> {
+                if (value != null && (value.contains("playing") || !value.equals("\"0\""))) {
+                    if (message != null) message.setVisibility(View.GONE);
+                }
+            });
             if (++autoAttempts < 45) {
                 autoHandler.postDelayed(this, 1000);
             }
@@ -117,7 +145,22 @@ public class CineCalidadWebActivity extends Activity {
         messageParams.setMargins(12, 8, 12, 24);
         root.addView(message, messageParams);
 
+        FrameLayout blackCover = new FrameLayout(this);
+        blackCover.setBackgroundColor(Color.BLACK);
+        ProgressBar waitSpinner = new ProgressBar(this);
+        waitSpinner.setIndeterminate(true);
+        blackCover.addView(waitSpinner, new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            Gravity.CENTER
+        ));
+        root.addView(blackCover, new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.MATCH_PARENT
+        ));
+
         setContentView(root);
+        overridePendingTransition(0, 0);
 
         // CINE_POPUP_DIAGNOSTIC
         webView.getSettings().setSupportMultipleWindows(true);
@@ -168,6 +211,65 @@ public class CineCalidadWebActivity extends Activity {
                             "UTF-8",
                             new java.io.ByteArrayInputStream(new byte[0])
                         );
+                    }
+                }
+
+                String fullUrl = uri.toString();
+                String lowerUrl = fullUrl.toLowerCase(java.util.Locale.US);
+                if (!handedOffToPlayer && (lowerUrl.contains(".m3u8") || lowerUrl.contains(".mp4"))) {
+                    java.util.Map<String, String> reqHeaders = request.getRequestHeaders();
+                    boolean isPreflight = false;
+                    if (reqHeaders != null) {
+                        for (String k : reqHeaders.keySet()) {
+                            if ("access-control-request-method".equalsIgnoreCase(k)) {
+                                isPreflight = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (!isPreflight) {
+                        handedOffToPlayer = true;
+                        final String mime = lowerUrl.contains(".m3u8")
+                            ? "application/x-mpegURL"
+                            : "video/mp4";
+                        org.json.JSONObject headersJson = new org.json.JSONObject();
+                        try {
+                            if (reqHeaders != null) {
+                                for (java.util.Map.Entry<String, String> e : reqHeaders.entrySet()) {
+                                    String k = e.getKey();
+                                    String kl = k.toLowerCase(java.util.Locale.US);
+                                    if (kl.startsWith("sec-") || kl.startsWith("access-control-")) {
+                                        continue;
+                                    }
+                                    headersJson.put(k, e.getValue());
+                                }
+                            }
+                        } catch (Exception ignored) {}
+                        final String fHeaders = headersJson.toString();
+                        android.util.Log.i("CineStream", "HANDOFF -> ExoPlayer: " + fullUrl);
+                        android.util.Log.i("CineStream", "HANDOFF HEADERS: " + fHeaders);
+                        runOnUiThread(() -> {
+                            if (isFinishing() || isDestroyed()) return;
+                            try {
+                                autoHandler.removeCallbacks(autoStart);
+                                if (webView != null) {
+                                    webView.stopLoading();
+                                    webView.loadUrl("about:blank");
+                                }
+                            } catch (Exception ignored) {}
+                            android.content.Intent p = new android.content.Intent(
+                                CineCalidadWebActivity.this,
+                                VodPlayerActivity.class
+                            );
+                            p.putExtra("url", fullUrl);
+                            p.putExtra("mime_type", mime);
+                            p.putExtra("headers", fHeaders);
+                            p.putExtra("content_provider", "cinecalidad");
+                            startActivity(p);
+                            overridePendingTransition(0, 0);
+                            finish();
+                            overridePendingTransition(0, 0);
+                        });
                     }
                 }
 

@@ -41,6 +41,11 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.Executors;
 
 public class VodActivity extends Activity {
+    private static final int REQ_VOD_PLAYER = 7101;
+    private android.app.Dialog introDialog;
+    private boolean introFinished = false;
+    private Runnable introTimeoutRunnable = null;
+    private Runnable pendingAfterIntro = null;
     private static final String BASE = "https://easyapi.sh/";
     private static final String AUDIO_LANGUAGE = "es-419";
 
@@ -97,6 +102,7 @@ public class VodActivity extends Activity {
     private String currentTitle = "";
     private String currentPosterUrl = "";
     private String currentProvider = "easyplay";
+    private String currentYear = "";
     private String currentSeriesFlixUrl = "";
     private String currentSeriesFlixLanguage = null;
     private boolean resolvingPlayback = false;
@@ -1197,109 +1203,75 @@ public class VodActivity extends Activity {
         executor.execute(() -> {
             try {
                 if (policy.isEmpty()) {
-                    JSONObject config = new JSONObject(
-                        get("content-platform/v1/config")
-                    );
-                    policy = config.optString("revision", "");
-                    if (policy.isEmpty()) {
-                        throw new Exception("El servidor no devolvió la revisión del catálogo.");
-                    }
+                    policy = "local";
                 }
 
-                String path = "catalog/languages/v2/titles"
-                    + "?kind=" + enc(requestedKind)
-                    + "&mode=library"
-                    + "&language=" + enc(AUDIO_LANGUAGE)
-                    + "&q=" + enc(requestedQuery)
-                    + "&offset=" + offset
-                    + "&limit=50"
-                    + "&policy=" + enc(policy);
-
-                if (!snapshot.isEmpty()) {
-                    path += "&snapshot=" + enc(snapshot);
-                }
-
-                JSONObject response = new JSONObject(get(path));
-                JSONArray received = response.optJSONArray("metas");
-                if (received == null) received = new JSONArray();
-
-                JSONArray filtered = new JSONArray();
-                for (int i = 0; i < received.length(); i++) {
-                    JSONObject item = received.optJSONObject(i);
-                    if (item != null && hasConfirmedAudio(item, AUDIO_LANGUAGE)) {
-                        item.put("_provider", "easyplay");
-                        filtered.put(item);
-                    }
-                }
-
-                final int responseTotal = response.optInt("total", 0);
-                final int responseNext = response.optInt(
-                    "next_offset", offset + received.length()
-                );
-                final boolean responseMore = response.optBoolean("has_more", false);
-                final String responseSnapshot = response.optString("snapshot", snapshot);
-
+                // EasyPlay desactivado en catálogo: paginación real para SeriesFlix y CineCalidad
+                int startPage = reset ? 1 : Math.max(1, offset);
+                int maxPages = reset ? 3 : 1;
+                int currentPage = startPage;
+                int addedTotal = 0;
+                boolean reachedEnd = false;
                 JSONArray combined = new JSONArray();
-                for (int i = 0; i < filtered.length(); i++) {
-                    combined.put(filtered.optJSONObject(i));
+                java.util.HashSet<String> known = new java.util.HashSet<>();
+                if (!reset) {
+                    for (int i = 0; i < metas.length(); i++) {
+                        JSONObject existing = metas.optJSONObject(i);
+                        if (existing == null) continue;
+                        String key = sfNormalize(existing.optString("name", ""));
+                        if (!key.isEmpty()) known.add(key);
+                    }
                 }
 
                 String seriesFlixWarning = "";
-                if (reset && "series".equals(requestedKind)
-                    && !requestedQuery.trim().isEmpty()) {
+                for (int step = 0; step < maxPages; step++) {
+                    JSONArray batch;
                     try {
-                        JSONArray sfResults = searchSeriesFlix(requestedQuery);
-                        java.util.HashSet<String> known = new java.util.HashSet<>();
-
-                        for (int i = 0; i < combined.length(); i++) {
-                            JSONObject item = combined.optJSONObject(i);
-                            if (item == null) continue;
-                            String key = sfNormalize(item.optString("name", ""));
-                            if (!key.isEmpty()) known.add(key);
+                        if ("series".equals(requestedKind)) {
+                            batch = searchSeriesFlix(requestedQuery, currentPage);
+                        } else {
+                            batch = searchCineCalidad(requestedQuery, currentPage);
                         }
-
-                        for (int i = 0; i < sfResults.length(); i++) {
-                            JSONObject item = sfResults.optJSONObject(i);
-                            if (item == null) continue;
-                            String key = sfNormalize(item.optString("name", ""));
-                            if (key.isEmpty() || known.contains(key)) continue;
-                            known.add(key);
-                            combined.put(item);
+                    } catch (Exception provErr) {
+                        if (step == 0) {
+                            seriesFlixWarning = ("series".equals(requestedKind)
+                                ? " · SeriesFlix no disponible: "
+                                : " · Cine Calidad no disponible: ") + provErr.getMessage();
                         }
-                    } catch (Exception sfError) {
-                        seriesFlixWarning = " · SeriesFlix no disponible: "
-                            + sfError.getMessage();
+                        reachedEnd = true;
+                        break;
+                    }
+
+                    if (batch == null || batch.length() == 0) {
+                        reachedEnd = true;
+                        break;
+                    }
+
+                    int addedInPage = 0;
+                    for (int i = 0; i < batch.length(); i++) {
+                        JSONObject item = batch.optJSONObject(i);
+                        if (item == null) continue;
+                        String key = sfNormalize(item.optString("name", ""));
+                        if (key.isEmpty() || known.contains(key)) continue;
+                        known.add(key);
+                        combined.put(item);
+                        addedInPage++;
+                        addedTotal++;
+                    }
+                    currentPage++;
+                    if (addedInPage == 0) {
+                        reachedEnd = true;
+                        break;
+                    }
+                    if (reset && addedTotal >= 20) {
+                        break;
                     }
                 }
 
-
-                // CINECALIDAD_CATALOGO_INTEGRADO
-                if (reset && "movie".equals(requestedKind)
-                    && !requestedQuery.trim().isEmpty()) {
-                    try {
-                        JSONArray cineResults = searchCineCalidad(requestedQuery);
-                        java.util.HashSet<String> known = new java.util.HashSet<>();
-
-                        for (int i = 0; i < combined.length(); i++) {
-                            JSONObject item = combined.optJSONObject(i);
-                            if (item == null) continue;
-                            String key = sfNormalize(item.optString("name", ""));
-                            if (!key.isEmpty()) known.add(key);
-                        }
-
-                        for (int i = 0; i < cineResults.length(); i++) {
-                            JSONObject item = cineResults.optJSONObject(i);
-                            if (item == null) continue;
-                            String key = sfNormalize(item.optString("name", ""));
-                            if (key.isEmpty() || known.contains(key)) continue;
-                            known.add(key);
-                            combined.put(item);
-                        }
-                    } catch (Exception cineError) {
-                        seriesFlixWarning += " · Cine Calidad no disponible: "
-                            + cineError.getMessage();
-                    }
-                }
+                final int responseNext = currentPage;
+                final boolean responseMore = !reachedEnd && addedTotal > 0;
+                final int responseTotal = (reset ? 0 : metas.length()) + addedTotal;
+                final String responseSnapshot = "";
 
                 final JSONArray page = combined;
                 final String finalSeriesFlixWarning = seriesFlixWarning;
@@ -1360,14 +1332,27 @@ public class VodActivity extends Activity {
     }
 
     private JSONArray searchSeriesFlix(String searchQuery) throws Exception {
+        return searchSeriesFlix(searchQuery, 1);
+    }
+
+    private JSONArray searchSeriesFlix(String searchQuery, int page) throws Exception {
         final String base = "https://seriesflixhd.lol/";
         final String userAgent =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
             + "AppleWebKit/537.36 (KHTML, like Gecko) "
             + "Chrome/124.0.0.0 Safari/537.36";
 
-        String searchUrl = base + "?s="
-            + URLEncoder.encode(searchQuery, "UTF-8");
+        String q = searchQuery == null ? "" : searchQuery.trim();
+        int p = Math.max(1, page);
+        String searchUrl;
+        if (q.isEmpty()) {
+            searchUrl = p <= 1 ? base : (base + "page/" + p + "/");
+        } else {
+            String encQ = URLEncoder.encode(q, "UTF-8");
+            searchUrl = p <= 1
+                ? (base + "?s=" + encQ)
+                : (base + "page/" + p + "/?s=" + encQ);
+        }
         String html = sfGetText(searchUrl, base, userAgent);
 
         java.util.regex.Matcher articles =
@@ -1476,8 +1461,15 @@ public class VodActivity extends Activity {
     }
 
     private JSONArray searchCineCalidad(String searchQuery) throws Exception {
-        String address = "https://www.cinecalidad.ec/page/1?s="
-            + URLEncoder.encode(searchQuery, "UTF-8");
+        return searchCineCalidad(searchQuery, 1);
+    }
+
+    private JSONArray searchCineCalidad(String searchQuery, int page) throws Exception {
+        String q = searchQuery == null ? "" : searchQuery.trim();
+        int p = Math.max(1, page);
+        String address = q.isEmpty()
+            ? ("https://www.cinecalidad.ec/page/" + p + "/")
+            : ("https://www.cinecalidad.ec/page/" + p + "?s=" + URLEncoder.encode(q, "UTF-8"));
         String html = cineGetText(address);
         java.util.regex.Matcher articles =
             java.util.regex.Pattern.compile(
@@ -1747,6 +1739,10 @@ public class VodActivity extends Activity {
         currentTitle = title;
         currentPosterUrl = detail.optString("poster", item.optString("poster", ""));
         currentProvider = item.optString("_provider", "easyplay");
+        String yr = detail.optString("year", item.optString("year", "")).trim();
+        if (yr.isEmpty()) yr = detail.optString("releaseInfo", item.optString("releaseInfo", "")).trim();
+        java.util.regex.Matcher yrm = java.util.regex.Pattern.compile("\\b(19|20)\\d{2}\\b").matcher(yr);
+        currentYear = yrm.find() ? yrm.group() : "";
         currentSeriesFlixUrl = item.optString("_sf_url", "");
         currentSeriesFlixLanguage = null;
         episodesContainer = null;
@@ -1891,11 +1887,13 @@ public class VodActivity extends Activity {
                             Toast.LENGTH_LONG).show();
                         return;
                     }
-                    Intent cineIntent = new Intent(
-                        this, CineCalidadWebActivity.class
+                    showIntroOverlay();
+                    startBgCineResolver(
+                        cinePlayUrl,
+                        title,
+                        currentPosterUrl,
+                        id
                     );
-                    cineIntent.putExtra("url", cinePlayUrl);
-                    startActivity(cineIntent);
                 });
             } else {
                 playback.setOnClickListener(v ->
@@ -2354,6 +2352,9 @@ public class VodActivity extends Activity {
             return;
         }
         resolvingPlayback = true;
+        if (callback == null) {
+            showIntroOverlay();
+        }
 
         executor.execute(() -> {
             try {
@@ -2468,6 +2469,7 @@ public class VodActivity extends Activity {
                 final String headersJson = headers == null ? "{}" : headers.toString();
 
                 handler.post(() -> {
+                    if (callback != null) dismissIntroOverlay();
                     resolvingPlayback = false;
                     if (selectedLanguage != null && !selectedLanguage.isEmpty()) {
                         currentSeriesFlixLanguage = selectedLanguage;
@@ -2580,23 +2582,7 @@ public class VodActivity extends Activity {
 
         resolvingPlayback = true;
         if (callback == null) {
-            Intent pendingIntent = new Intent(this, VodPlayerActivity.class);
-            pendingIntent.putExtra("pending_load", true);
-            pendingIntent.putExtra("title", displayTitle);
-            pendingIntent.putExtra("poster", currentPosterUrl);
-            pendingIntent.putExtra("content_id", titleId);
-            pendingIntent.putExtra("content_provider", "easyplay");
-            attachEpisodeQueueToIntent(
-                pendingIntent,
-                "easyplay",
-                titleId,
-                seriesTitle,
-                "",
-                null,
-                season,
-                episode
-            );
-            startActivity(pendingIntent);
+            showIntroOverlay();
         }
 
         executor.execute(() -> {
@@ -2675,6 +2661,38 @@ public class VodActivity extends Activity {
                 }
             }
 
+            // EasyPlay desactivado en reproducción: películas directo a CineCalidad; series solo SeriesFlix
+            boolean disableEasyPlay = true;
+            if (disableEasyPlay) if (season <= 0 && episode <= 0) {
+                final String baseQuery = displayTitle == null ? "" : displayTitle.trim();
+                final String fQuery = baseQuery;
+                final String fDisplayTitle = displayTitle;
+                final String fPosterUrl = currentPosterUrl;
+                final String fTitleId = titleId;
+                final String fCinePlayUrl = fQuery.isEmpty() ? "" : resolveCineCalidadUrlBg(fQuery);
+                handler.post(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    resolvingPlayback = false;
+                    if (fCinePlayUrl != null && !fCinePlayUrl.isEmpty()) {
+                        startBgCineResolver(fCinePlayUrl, fDisplayTitle, fPosterUrl, fTitleId);
+                    } else {
+                        dismissIntroOverlay();
+                        status.setText("Película no disponible.");
+                        Toast.makeText(this, "No disponible en CineCalidad.", Toast.LENGTH_LONG).show();
+                    }
+                });
+                return;
+            } else {
+                handler.post(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    resolvingPlayback = false;
+                    dismissIntroOverlay();
+                    status.setText("Episodio no disponible.");
+                    Toast.makeText(this, "No disponible en SeriesFlix.", Toast.LENGTH_LONG).show();
+                });
+                return;
+            }
+
             try {
                 String videoUrl;
                 String mimeType;
@@ -2687,7 +2705,7 @@ public class VodActivity extends Activity {
                 request.put("season", season);
                 request.put("episode", episode);
                 request.put("maximum_resolution", 1080);
-                request.put("preferred_provider", "moviebox");
+                // request.put("preferred_provider", "moviebox");
 
                 URL url = new URL(BASE + "playback/v1/resolve");
                 HttpURLConnection connection =
@@ -2872,7 +2890,49 @@ public class VodActivity extends Activity {
                             season,
                             episode
                         );
-                        startActivity(intent);
+                        final String fSelectedUrl = selectedUrl;
+                        final String fHeadersJson = headersJson;
+                        final String fQuery = displayTitle == null ? "" : displayTitle.trim();
+                        final java.util.concurrent.Future<String> cineFuture =
+                            fQuery.isEmpty()
+                                ? null
+                                : subtitleExecutor.submit(() -> resolveCineCalidadUrlBg(fQuery));
+                        executor.execute(() -> {
+                            long durMs = probeStreamDurationMs(fSelectedUrl, fHeadersJson);
+                            android.util.Log.i("StreamHubProvider", "Duración previa en segundo plano: " + durMs + " ms");
+                            if (durMs > 0 && durMs < 90_000L && cineFuture != null) {
+                                String cinePlayUrl = "";
+                                try {
+                                    cinePlayUrl = cineFuture.get(3, java.util.concurrent.TimeUnit.SECONDS);
+                                } catch (Exception ignored) {}
+                                final String fCinePlayUrl = cinePlayUrl;
+                                final String fDisplayTitle = displayTitle;
+                                final String fPosterUrl = currentPosterUrl;
+                                final String fTitleId = titleId;
+                                handler.post(() -> {
+                                    if (isFinishing() || isDestroyed()) return;
+                                    resolvingPlayback = false;
+                                    if (fCinePlayUrl != null && !fCinePlayUrl.isEmpty()) {
+                                        startBgCineResolver(
+                                            fCinePlayUrl,
+                                            fDisplayTitle,
+                                            fPosterUrl,
+                                            fTitleId
+                                        );
+                                    } else {
+                                        dismissIntroOverlay();
+                                        status.setText("Película no disponible.");
+                                        Toast.makeText(this, "No disponible en servidor alternativo.", Toast.LENGTH_LONG).show();
+                                    }
+                                });
+                            } else {
+                                if (cineFuture != null) cineFuture.cancel(true);
+                                handler.post(() -> {
+                                    if (isFinishing() || isDestroyed()) return;
+                                    runAfterIntro(() -> startActivityForResult(intent, REQ_VOD_PLAYER));
+                                });
+                            }
+                        });
                     }
                 });
 
@@ -3551,7 +3611,26 @@ public class VodActivity extends Activity {
 
                     ArrayAdapter<String> seasonAdapter = new ArrayAdapter<String>(VodActivity.this, android.R.layout.simple_spinner_item, labels) {
                         @Override public View getView(int pos, View conv, android.view.ViewGroup par) { TextView tv = (TextView) super.getView(pos, conv, par); tv.setTextColor(Color.rgb(229, 9, 20)); tv.setTypeface(null, 1); tv.setTextSize(14); return tv; }
-                        @Override public View getDropDownView(int pos, View conv, android.view.ViewGroup par) { TextView tv = (TextView) super.getDropDownView(pos, conv, par); boolean sel = seasonSpinner != null && seasonSpinner.getSelectedItemPosition() == pos; tv.setBackgroundColor(sel ? Color.rgb(20, 48, 60) : Color.rgb(16, 22, 30)); tv.setTextColor(sel ? Color.rgb(229, 9, 20) : Color.WHITE); tv.setTypeface(null, sel ? 1 : 0); tv.setPadding(dp(16), dp(13), dp(16), dp(13)); return tv; }
+                        @Override public View getDropDownView(int pos, View conv, android.view.ViewGroup par) {
+                            TextView tv = (TextView) super.getDropDownView(pos, conv, par);
+                            boolean sel = seasonSpinner != null && seasonSpinner.getSelectedItemPosition() == pos;
+                            android.graphics.drawable.GradientDrawable focusedBg = new android.graphics.drawable.GradientDrawable();
+                            focusedBg.setColor(Color.rgb(229, 9, 20));
+                            focusedBg.setCornerRadius(dp(6));
+                            android.graphics.drawable.GradientDrawable normalBg = new android.graphics.drawable.GradientDrawable();
+                            normalBg.setColor(sel ? Color.rgb(38, 16, 18) : Color.rgb(16, 22, 30));
+                            android.graphics.drawable.StateListDrawable sld = new android.graphics.drawable.StateListDrawable();
+                            sld.addState(new int[]{android.R.attr.state_focused}, focusedBg);
+                            sld.addState(new int[]{android.R.attr.state_pressed}, focusedBg);
+                            sld.addState(new int[]{android.R.attr.state_selected}, focusedBg);
+                            sld.addState(new int[]{}, normalBg);
+                            tv.setBackground(sld);
+                            tv.setTextColor(Color.WHITE);
+                            tv.setTypeface(null, sel ? 1 : 0);
+                            tv.setTextSize(15);
+                            tv.setPadding(dp(18), dp(14), dp(18), dp(14));
+                            return tv;
+                        }
                     };
 
                     seasonSpinner.setAdapter(seasonAdapter);
@@ -3643,15 +3722,29 @@ public class VodActivity extends Activity {
                         seasons.add("Temporada " + season);
                     }
 
-                    ArrayAdapter<String> seasonAdapter =
-                        new ArrayAdapter<>(
-                            VodActivity.this,
-                            android.R.layout.simple_spinner_item,
-                            seasons
-                        );
-                    seasonAdapter.setDropDownViewResource(
-                        android.R.layout.simple_spinner_dropdown_item
-                    );
+                    ArrayAdapter<String> seasonAdapter = new ArrayAdapter<String>(VodActivity.this, android.R.layout.simple_spinner_item, seasons) {
+                        @Override public View getView(int pos, View conv, android.view.ViewGroup par) { TextView tv = (TextView) super.getView(pos, conv, par); tv.setTextColor(Color.rgb(229, 9, 20)); tv.setTypeface(null, 1); tv.setTextSize(14); return tv; }
+                        @Override public View getDropDownView(int pos, View conv, android.view.ViewGroup par) {
+                            TextView tv = (TextView) super.getDropDownView(pos, conv, par);
+                            boolean sel = seasonSpinner != null && seasonSpinner.getSelectedItemPosition() == pos;
+                            android.graphics.drawable.GradientDrawable focusedBg = new android.graphics.drawable.GradientDrawable();
+                            focusedBg.setColor(Color.rgb(229, 9, 20));
+                            focusedBg.setCornerRadius(dp(6));
+                            android.graphics.drawable.GradientDrawable normalBg = new android.graphics.drawable.GradientDrawable();
+                            normalBg.setColor(sel ? Color.rgb(38, 16, 18) : Color.rgb(16, 22, 30));
+                            android.graphics.drawable.StateListDrawable sld = new android.graphics.drawable.StateListDrawable();
+                            sld.addState(new int[]{android.R.attr.state_focused}, focusedBg);
+                            sld.addState(new int[]{android.R.attr.state_pressed}, focusedBg);
+                            sld.addState(new int[]{android.R.attr.state_selected}, focusedBg);
+                            sld.addState(new int[]{}, normalBg);
+                            tv.setBackground(sld);
+                            tv.setTextColor(Color.WHITE);
+                            tv.setTypeface(null, sel ? 1 : 0);
+                            tv.setTextSize(15);
+                            tv.setPadding(dp(18), dp(14), dp(18), dp(14));
+                            return tv;
+                        }
+                    };
 
                     seasonSpinner.setAdapter(seasonAdapter);
                     seasonSpinner.setOnItemSelectedListener(
@@ -3917,7 +4010,7 @@ public class VodActivity extends Activity {
                     request.put("season", season);
                     request.put("episode", episode);
                     request.put("maximum_resolution", 1080);
-                    request.put("preferred_provider", "moviebox");
+                    // request.put("preferred_provider", "moviebox");
 
                     URL url = new URL(BASE + "playback/v1/resolve");
                     connection = (HttpURLConnection) url.openConnection();
@@ -4049,6 +4142,9 @@ public class VodActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (bgCineWebView == null && !getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)) {
+            setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        }
         activeInstanceRef = new WeakReference<>(this);
         resolvingPlayback = false;
         if (detailScreen == null && root != null) {
@@ -4063,5 +4159,462 @@ public class VodActivity extends Activity {
         executor.shutdownNow();
         handler.removeCallbacksAndMessages(null);
         super.onDestroy();
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_VOD_PLAYER
+                && resultCode == RESULT_FIRST_USER
+                && data != null
+                && "moviebox_notice".equals(data.getStringExtra("fallback_reason"))) {
+            String rawTitle = data.getStringExtra("fallback_title");
+            final String query = rawTitle == null ? "" : rawTitle.trim();
+            if (query.isEmpty()) {
+                status.setText("Película no disponible.");
+                return;
+            }
+            status.setText("Cargando servidor alternativo...");
+            executor.execute(() -> {
+                try {
+                    JSONArray cineResults = searchCineCalidad(query);
+                    if (cineResults == null || cineResults.length() == 0) {
+                        handler.post(() -> {
+                            if (isFinishing() || isDestroyed()) return;
+                            status.setText("Película no disponible.");
+                            Toast.makeText(this, "No disponible en servidor alternativo.", Toast.LENGTH_LONG).show();
+                        });
+                        return;
+                    }
+                    JSONObject first = cineResults.optJSONObject(0);
+                    String cineUrl = first.optString("_cine_url", first.optString("id", ""));
+                    String html = cineGetText(cineUrl);
+
+                    java.util.regex.Matcher servers =
+                        java.util.regex.Pattern.compile(
+                            "(?is)<li[^>]*data-option\\s*=\\s*[\"']([^\"']+)[\"'][^>]*>(.*?)</li>"
+                        ).matcher(html);
+
+                    String selectedServer = "";
+                    String firstServer = "";
+                    while (servers.find()) {
+                        String serverUrl = servers.group(1).replace("&amp;", "&").trim();
+                        String serverName = sfCleanText(servers.group(2));
+                        String lower = serverName.toLowerCase(java.util.Locale.ROOT);
+                        if (lower.contains("trailer")) continue;
+                        if (!serverUrl.startsWith("http")) {
+                            serverUrl = cineResolveUrl(serverUrl);
+                        }
+                        if (firstServer.isEmpty()) firstServer = serverUrl;
+                        if (lower.contains("videoapp")) {
+                            selectedServer = serverUrl;
+                            break;
+                        }
+                    }
+                    if (selectedServer.isEmpty()) selectedServer = firstServer;
+                    if (selectedServer.isEmpty()) {
+                        throw new Exception("Sin servidores");
+                    }
+                    final String cinePlayUrl = cineResolveUrl(selectedServer);
+                    handler.post(() -> {
+                        if (isFinishing() || isDestroyed()) return;
+                        runAfterIntro(() -> {
+                            Intent cineIntent = new Intent(this, CineCalidadWebActivity.class);
+                            cineIntent.putExtra("url", cinePlayUrl);
+                            startActivity(cineIntent);
+                        });
+                    });
+                } catch (Exception e) {
+                    handler.post(() -> {
+                        if (isFinishing() || isDestroyed()) return;
+                        status.setText("Película no disponible.");
+                        Toast.makeText(this, "No disponible en servidor alternativo.", Toast.LENGTH_LONG).show();
+                    });
+                }
+            });
+        }
+    }
+
+    private void showIntroOverlay() {
+        if (isFinishing() || isDestroyed()) return;
+        dismissIntroOverlay();
+        introFinished = false;
+        pendingAfterIntro = null;
+        if (!getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)) {
+            setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+        }
+
+        int rawRes = R.raw.presentacionparapelistv;
+
+        introDialog = new android.app.Dialog(
+            this, android.R.style.Theme_Black_NoTitleBar_Fullscreen
+        );
+        introDialog.setCancelable(false);
+
+        android.widget.FrameLayout root = new android.widget.FrameLayout(this);
+        root.setBackgroundColor(Color.BLACK);
+
+        android.widget.VideoView vv = new android.widget.VideoView(this);
+        android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
+            android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+            android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+            android.view.Gravity.CENTER
+        );
+        root.addView(vv, lp);
+        introDialog.setContentView(root);
+
+        android.net.Uri uri = android.net.Uri.parse(
+            "android.resource://" + getPackageName() + "/" + rawRes
+        );
+        vv.setVideoURI(uri);
+        vv.setOnCompletionListener(mp -> finishIntro());
+        vv.setOnPreparedListener(mp -> {
+            if (introTimeoutRunnable != null) {
+                handler.removeCallbacks(introTimeoutRunnable);
+            }
+            int dur = mp.getDuration();
+            long safeMs = dur > 0 ? (dur + 500L) : 10000L;
+            introTimeoutRunnable = this::finishIntro;
+            handler.postDelayed(introTimeoutRunnable, safeMs);
+        });
+        vv.setOnErrorListener((mp, what, extra) -> {
+            finishIntro();
+            return true;
+        });
+
+        android.view.Window w = introDialog.getWindow();
+        if (w != null) {
+            w.setFlags(
+                android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN |
+                android.view.WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN |
+                android.view.WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
+            );
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
+                android.view.WindowManager.LayoutParams wlp = w.getAttributes();
+                wlp.layoutInDisplayCutoutMode =
+                    android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                w.setAttributes(wlp);
+            }
+            w.getDecorView().setSystemUiVisibility(
+                android.view.View.SYSTEM_UI_FLAG_FULLSCREEN |
+                android.view.View.SYSTEM_UI_FLAG_HIDE_NAVIGATION |
+                android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY |
+                android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE |
+                android.view.View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN |
+                android.view.View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+            );
+        }
+
+        setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+        introDialog.show();
+        vv.start();
+
+        if (introTimeoutRunnable != null) {
+            handler.removeCallbacks(introTimeoutRunnable);
+        }
+        introTimeoutRunnable = this::finishIntro;
+        handler.postDelayed(introTimeoutRunnable, 10000);
+    }
+
+    private void finishIntro() {
+        if (introFinished) return;
+        introFinished = true;
+        if (introTimeoutRunnable != null) {
+            handler.removeCallbacks(introTimeoutRunnable);
+            introTimeoutRunnable = null;
+        }
+        if (pendingAfterIntro != null) {
+            Runnable action = pendingAfterIntro;
+            pendingAfterIntro = null;
+            action.run();
+            overridePendingTransition(0, 0);
+            handler.postDelayed(this::dismissIntroOverlay, 400);
+        } else {
+            dismissIntroOverlay();
+        }
+    }
+
+    private void runAfterIntro(Runnable action) {
+        if (introDialog == null || !introDialog.isShowing() || introFinished) {
+            action.run();
+            overridePendingTransition(0, 0);
+            handler.postDelayed(this::dismissIntroOverlay, 1200);
+        } else {
+            pendingAfterIntro = action;
+        }
+    }
+
+    private void dismissIntroOverlay() {
+        if (introTimeoutRunnable != null) {
+            handler.removeCallbacks(introTimeoutRunnable);
+            introTimeoutRunnable = null;
+        }
+        if (!getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)) {
+            setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        }
+        if (introDialog != null) {
+            try {
+                if (introDialog.isShowing()) introDialog.dismiss();
+            } catch (Exception ignored) {}
+            introDialog = null;
+        }
+        introFinished = false;
+        pendingAfterIntro = null;
+    }
+
+    private long probeStreamDurationMs(String url, String headersJson) {
+        android.media.MediaMetadataRetriever mmr = new android.media.MediaMetadataRetriever();
+        try {
+            java.util.HashMap<String, String> headers = new java.util.HashMap<>();
+            if (headersJson != null && !headersJson.isEmpty()) {
+                JSONObject obj = new JSONObject(headersJson);
+                java.util.Iterator<String> keys = obj.keys();
+                while (keys.hasNext()) {
+                    String k = keys.next();
+                    headers.put(k, obj.optString(k, ""));
+                }
+            }
+            mmr.setDataSource(url, headers);
+            String d = mmr.extractMetadata(
+                android.media.MediaMetadataRetriever.METADATA_KEY_DURATION
+            );
+            return d == null ? -1L : Long.parseLong(d);
+        } catch (Exception e) {
+            return -1L;
+        } finally {
+            try { mmr.release(); } catch (Exception ignored) {}
+        }
+    }
+
+    private String resolveCineCalidadUrlBg(String query) {
+        try {
+            JSONArray cineResults = searchCineCalidad(query);
+            if (cineResults == null || cineResults.length() == 0) return "";
+            String targetYear = "";
+            java.util.regex.Matcher ym = java.util.regex.Pattern.compile("\\b(19|20)\\d{2}\\b").matcher(query == null ? "" : query);
+            while (ym.find()) targetYear = ym.group();
+            JSONObject first = cineResults.optJSONObject(0);
+            if (!targetYear.isEmpty()) {
+                for (int i = 0; i < cineResults.length(); i++) {
+                    JSONObject cand = cineResults.optJSONObject(i);
+                    if (cand == null) continue;
+                    String cn = cand.optString("name", "");
+                    String cu = cand.optString("_cine_url", cand.optString("id", ""));
+                    if (cn.contains(targetYear) || cu.contains(targetYear)) {
+                        first = cand;
+                        break;
+                    }
+                }
+            }
+            String cineUrl = first.optString("_cine_url", first.optString("id", ""));
+            String html = cineGetText(cineUrl);
+            java.util.regex.Matcher servers =
+                java.util.regex.Pattern.compile(
+                    "(?is)<li[^>]*data-option\\s*=\\s*[\"']([^\"']+)[\"'][^>]*>(.*?)</li>"
+                ).matcher(html);
+            String selectedServer = "";
+            String firstServer = "";
+            while (servers.find()) {
+                String serverUrl = servers.group(1).replace("&amp;", "&").trim();
+                String serverName = sfCleanText(servers.group(2));
+                String lower = serverName.toLowerCase(java.util.Locale.ROOT);
+                if (lower.contains("trailer")) continue;
+                if (!serverUrl.startsWith("http")) {
+                    serverUrl = cineResolveUrl(serverUrl);
+                }
+                if (firstServer.isEmpty()) firstServer = serverUrl;
+                if (lower.contains("videoapp")) {
+                    selectedServer = serverUrl;
+                    break;
+                }
+            }
+            if (selectedServer.isEmpty()) selectedServer = firstServer;
+            return selectedServer.isEmpty() ? "" : cineResolveUrl(selectedServer);
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    private android.webkit.WebView bgCineWebView;
+    private volatile boolean bgCineHandedOff = false;
+    private int bgCineAttempts = 0;
+    private final android.os.Handler bgCineHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private Runnable bgCineAutoTask;
+    private Runnable bgCineFallbackTask;
+
+    private static final String BG_CINE_AUTO_SCRIPT =
+        "(function(){" +
+        "var anyPlaying=false;" +
+        "var videos=document.querySelectorAll('video');" +
+        "for(var i=0;i<videos.length;i++){" +
+        "var v=videos[i];v.muted=false;" +
+        "if(!v.paused && v.currentTime>0){anyPlaying=true;continue;}" +
+        "if(v.paused){var r=v.play();if(r&&r.catch)r.catch(function(){});}" +
+        "}" +
+        "if(!anyPlaying){" +
+        "var plays=document.querySelectorAll('.jw-icon-display,.vjs-big-play-button,.plyr__control--overlaid,button[class*=play i],div[class*=play-btn i],div[class*=play_btn i]');" +
+        "for(var k=0;k<plays.length;k++){var p=plays[k];if(p.getClientRects().length){p.click();break;}}" +
+        "}" +
+        "return anyPlaying ? 'playing' : String(videos.length);" +
+        "})()";
+
+    private void stopBgCineResolver() {
+        if (bgCineAutoTask != null) {
+            bgCineHandler.removeCallbacks(bgCineAutoTask);
+            bgCineAutoTask = null;
+        }
+        if (bgCineFallbackTask != null) {
+            bgCineHandler.removeCallbacks(bgCineFallbackTask);
+            bgCineFallbackTask = null;
+        }
+        if (bgCineWebView != null) {
+            try {
+                android.view.ViewGroup parent = (android.view.ViewGroup) bgCineWebView.getParent();
+                if (parent != null) parent.removeView(bgCineWebView);
+                bgCineWebView.stopLoading();
+                bgCineWebView.loadUrl("about:blank");
+                bgCineWebView.destroy();
+            } catch (Exception ignored) {}
+            bgCineWebView = null;
+        }
+    }
+
+    private void startBgCineResolver(String playUrl, String title, String poster, String contentId) {
+        stopBgCineResolver();
+        bgCineHandedOff = false;
+        bgCineAttempts = 0;
+
+        android.util.Log.i("CineStream", "BG_RESOLVE START: " + playUrl);
+
+        bgCineWebView = new android.webkit.WebView(this);
+        android.webkit.WebSettings s = bgCineWebView.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
+        s.setUserAgentString(
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) " +
+            "AppleWebKit/537.36 (KHTML, like Gecko) " +
+            "Chrome/151.0.0.0 Safari/537.36"
+        );
+
+        bgCineWebView.setVisibility(android.view.View.INVISIBLE);
+        android.view.ViewGroup root = findViewById(android.R.id.content);
+        if (root != null) {
+            root.addView(bgCineWebView, new android.widget.FrameLayout.LayoutParams(320, 180));
+        }
+
+        bgCineWebView.setWebViewClient(new android.webkit.WebViewClient() {
+            @Override
+            public android.webkit.WebResourceResponse shouldInterceptRequest(
+                android.webkit.WebView view, android.webkit.WebResourceRequest request
+            ) {
+                android.net.Uri uri = request.getUrl();
+                String host = uri.getHost();
+                if (host != null) {
+                    String h = host.toLowerCase(java.util.Locale.US);
+                    if (h.equals("agl003.com") || h.endsWith(".agl003.com") ||
+                        h.equals("xbeat.space") || h.endsWith(".xbeat.space") ||
+                        h.endsWith(".ffb7df5a878b59e42e257c042f54bed2.com")) {
+                        return new android.webkit.WebResourceResponse(
+                            "text/plain",
+                            "UTF-8",
+                            new java.io.ByteArrayInputStream(new byte[0])
+                        );
+                    }
+                }
+                String fullUrl = uri.toString();
+                String lowerUrl = fullUrl.toLowerCase(java.util.Locale.US);
+                if (!bgCineHandedOff && (lowerUrl.contains(".m3u8") || lowerUrl.contains(".mp4"))) {
+                    java.util.Map<String, String> reqHeaders = request.getRequestHeaders();
+                    boolean isPreflight = false;
+                    if (reqHeaders != null) {
+                        for (String k : reqHeaders.keySet()) {
+                            if ("access-control-request-method".equalsIgnoreCase(k)) {
+                                isPreflight = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (!isPreflight) {
+                        bgCineHandedOff = true;
+                        final String mime = lowerUrl.contains(".m3u8")
+                            ? "application/x-mpegURL"
+                            : "video/mp4";
+                        org.json.JSONObject headersJson = new org.json.JSONObject();
+                        try {
+                            if (reqHeaders != null) {
+                                for (java.util.Map.Entry<String, String> e : reqHeaders.entrySet()) {
+                                    String k = e.getKey();
+                                    String kl = k.toLowerCase(java.util.Locale.US);
+                                    if (kl.startsWith("sec-") || kl.startsWith("access-control-")) continue;
+                                    headersJson.put(k, e.getValue());
+                                }
+                            }
+                        } catch (Exception ignored) {}
+                        final String fHeaders = headersJson.toString();
+                        android.util.Log.i("CineStream", "BG_HANDOFF -> ExoPlayer: " + fullUrl);
+                        runOnUiThread(() -> {
+                            stopBgCineResolver();
+                            if (isFinishing() || isDestroyed()) return;
+                            runAfterIntro(() -> {
+                                Intent p = new Intent(VodActivity.this, VodPlayerActivity.class);
+                                p.putExtra("url", fullUrl);
+                                p.putExtra("mime_type", mime);
+                                p.putExtra("headers", fHeaders);
+                                p.putExtra("content_provider", "cinecalidad");
+                                if (title != null) p.putExtra("title", title);
+                                if (poster != null) p.putExtra("poster", poster);
+                                if (contentId != null) p.putExtra("content_id", contentId);
+                                startActivity(p);
+                                overridePendingTransition(0, 0);
+                            });
+                        });
+                    }
+                }
+                return super.shouldInterceptRequest(view, request);
+            }
+        });
+
+        bgCineAutoTask = new Runnable() {
+            @Override public void run() {
+                if (bgCineWebView == null || bgCineHandedOff || isFinishing() || isDestroyed()) return;
+                if (bgCineAttempts == 2 || bgCineAttempts == 5) {
+                    float cx = bgCineWebView.getWidth() / 2f;
+                    float cy = bgCineWebView.getHeight() / 2f;
+                    if (cx > 0 && cy > 0) {
+                        long t = android.os.SystemClock.uptimeMillis();
+                        android.view.MotionEvent down = android.view.MotionEvent.obtain(t, t, android.view.MotionEvent.ACTION_DOWN, cx, cy, 0);
+                        android.view.MotionEvent up = android.view.MotionEvent.obtain(t, t + 60, android.view.MotionEvent.ACTION_UP, cx, cy, 0);
+                        bgCineWebView.dispatchTouchEvent(down);
+                        bgCineWebView.dispatchTouchEvent(up);
+                        down.recycle();
+                        up.recycle();
+                    }
+                }
+                bgCineWebView.evaluateJavascript(BG_CINE_AUTO_SCRIPT, null);
+                if (++bgCineAttempts < 30) {
+                    bgCineHandler.postDelayed(this, 600);
+                }
+            }
+        };
+
+        bgCineFallbackTask = () -> {
+            if (bgCineHandedOff || isFinishing() || isDestroyed()) return;
+            android.util.Log.w("CineStream", "BG_TIMEOUT -> fallback CineCalidadWebActivity");
+            stopBgCineResolver();
+            runAfterIntro(() -> {
+                Intent cineIntent = new Intent(VodActivity.this, CineCalidadWebActivity.class);
+                cineIntent.putExtra("url", playUrl);
+                startActivity(cineIntent);
+                overridePendingTransition(0, 0);
+            });
+        };
+
+        bgCineWebView.loadUrl(playUrl);
+        bgCineHandler.postDelayed(bgCineAutoTask, 500);
+        bgCineHandler.postDelayed(bgCineFallbackTask, 12000);
     }
 }

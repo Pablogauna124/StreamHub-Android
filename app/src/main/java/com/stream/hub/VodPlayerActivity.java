@@ -24,6 +24,8 @@ import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
 import androidx.media3.datasource.DefaultHttpDataSource;
 import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.exoplayer.LoadControl;
+import androidx.media3.exoplayer.DefaultLoadControl;
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector;
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
 import androidx.media3.ui.PlayerView;
@@ -40,6 +42,19 @@ import java.util.List;
 import java.util.Map;
 
 public class VodPlayerActivity extends Activity {
+
+    private static final long INTRO_DURATION_MS = 4_000L;
+    private static final int DEFAULT_CONNECT_TIMEOUT_MS = 15_000;
+    private static final int DEFAULT_READ_TIMEOUT_MS = 20_000;
+    private final Handler introHandler = new Handler(Looper.getMainLooper());
+    private boolean introActive = false;
+    private String pendingMovieUrl;
+    private String pendingMovieMimeType;
+    private java.util.Map<String, String> pendingMovieHeaders;
+    private String pendingMovieSubtitleUri;
+    private String pendingMovieSubtitleLanguage;
+    private final Runnable introFinishRunnable = this::startMovieAfterIntro;
+
     private ExoPlayer player;
     private PlayerView playerView;
     private DefaultTrackSelector trackSelector;
@@ -153,6 +168,7 @@ public class VodPlayerActivity extends Activity {
         );
 
         player = new ExoPlayer.Builder(this)
+                .setLoadControl(buildLoadControl())
             .setTrackSelector(trackSelector)
             .setMediaSourceFactory(
                 new DefaultMediaSourceFactory(this)
@@ -350,6 +366,10 @@ public class VodPlayerActivity extends Activity {
             @Override
             public void onPlaybackStateChanged(int playbackState) {
                 if (playbackState == Player.STATE_ENDED) {
+                if (introActive) {
+                    startMovieAfterIntro();
+                    return;
+                }
                     if (!episodeQueue.isEmpty()) {
                         requestNextEpisode(true);
                     }
@@ -383,7 +403,19 @@ public class VodPlayerActivity extends Activity {
             }
 
             player.setMediaItem(mediaItem.build());
-            restorePlaybackProgress();
+            String __introUrl = getIntent() != null ? getIntent().getStringExtra("intro_url") : null;
+        if (__introUrl != null && !__introUrl.isEmpty() && !introActive) {
+            String __mainUrl = getIntent().getStringExtra("url");
+            String __mainMime = getIntent().getStringExtra("mime_type");
+            String __subUri = getIntent().getStringExtra("subtitle_uri");
+            String __subLang = getIntent().getStringExtra("subtitle_language");
+            @SuppressWarnings("unchecked")
+            java.util.Map<String, String> __hdrs = (getIntent().getSerializableExtra("headers") instanceof java.util.Map)
+                    ? (java.util.Map<String, String>) getIntent().getSerializableExtra("headers")
+                    : null;
+            armIntroAutoTransition(__mainUrl, __mainMime, __hdrs, __subUri, __subLang);
+        }
+        restorePlaybackProgress();
             player.prepare();
             player.play();
             progressHandler.postDelayed(progressSaveTask, 10000L);
@@ -835,4 +867,111 @@ public class VodPlayerActivity extends Activity {
         }
         super.onDestroy();
     }
+
+    private DefaultHttpDataSource.Factory buildHttpDataSourceFactory(
+            java.util.Map<String, String> headers) {
+        DefaultHttpDataSource.Factory factory = new DefaultHttpDataSource.Factory()
+                .setConnectTimeoutMs(DEFAULT_CONNECT_TIMEOUT_MS)
+                .setReadTimeoutMs(DEFAULT_READ_TIMEOUT_MS)
+                .setAllowCrossProtocolRedirects(true);
+        if (headers != null && !headers.isEmpty()) {
+            factory.setDefaultRequestProperties(headers);
+        }
+        return factory;
+    }
+
+    private LoadControl buildLoadControl() {
+        return new DefaultLoadControl.Builder()
+                .setBufferDurationsMs(
+                        15_000,
+                        50_000,
+                        2_500,
+                        5_000
+                )
+                .setPrioritizeTimeOverSizeThresholds(true)
+                .build();
+    }
+
+    private void armIntroAutoTransition(
+            String movieUrl,
+            String mimeType,
+            java.util.Map<String, String> headers,
+            String subtitleUri,
+            String subtitleLanguage) {
+        if (movieUrl == null || movieUrl.isEmpty()) {
+            return;
+        }
+        introHandler.removeCallbacks(introFinishRunnable);
+        this.introActive = true;
+        this.pendingMovieUrl = movieUrl;
+        this.pendingMovieMimeType = mimeType;
+        this.pendingMovieHeaders = headers;
+        this.pendingMovieSubtitleUri = subtitleUri;
+        this.pendingMovieSubtitleLanguage = subtitleLanguage;
+        introHandler.postDelayed(introFinishRunnable, INTRO_DURATION_MS);
+    }
+
+    private void cancelIntroTransition() {
+        introHandler.removeCallbacks(introFinishRunnable);
+        this.introActive = false;
+        this.pendingMovieUrl = null;
+        this.pendingMovieMimeType = null;
+        this.pendingMovieHeaders = null;
+        this.pendingMovieSubtitleUri = null;
+        this.pendingMovieSubtitleLanguage = null;
+    }
+
+    private void startMovieAfterIntro() {
+        if (!introActive || pendingMovieUrl == null || pendingMovieUrl.isEmpty()) {
+            cancelIntroTransition();
+            return;
+        }
+        String movieUrl = pendingMovieUrl;
+        String mimeType = pendingMovieMimeType;
+        java.util.Map<String, String> headers = pendingMovieHeaders;
+        String subUri = pendingMovieSubtitleUri;
+        String subLang = pendingMovieSubtitleLanguage;
+        cancelIntroTransition();
+
+        try {
+            java.lang.reflect.Method m = getClass().getDeclaredMethod(
+                    "replaceMedia",
+                    String.class, String.class, java.util.Map.class, String.class, String.class);
+            m.setAccessible(true);
+            m.invoke(this, movieUrl, mimeType, headers, subUri, subLang);
+            return;
+        } catch (NoSuchMethodException ignored) {
+        } catch (Exception e) {
+            android.util.Log.w("VodPlayerActivity", "Fallback en transición post-intro", e);
+        }
+
+        if (player != null) {
+            androidx.media3.common.MediaItem.Builder itemBuilder =
+                    new androidx.media3.common.MediaItem.Builder().setUri(movieUrl);
+            if (mimeType != null && !mimeType.isEmpty()) {
+                itemBuilder.setMimeType(mimeType);
+            }
+            if (subUri != null && !subUri.isEmpty()) {
+                androidx.media3.common.MediaItem.SubtitleConfiguration.Builder subCfg =
+                        new androidx.media3.common.MediaItem.SubtitleConfiguration.Builder(
+                                android.net.Uri.parse(subUri))
+                                .setMimeType(androidx.media3.common.MimeTypes.APPLICATION_SUBRIP)
+                                .setSelectionFlags(androidx.media3.common.C.SELECTION_FLAG_DEFAULT);
+                if (subLang != null && !subLang.isEmpty()) {
+                    subCfg.setLanguage(subLang);
+                }
+                itemBuilder.setSubtitleConfigurations(
+                        java.util.Collections.singletonList(subCfg.build()));
+            }
+            DefaultHttpDataSource.Factory httpFactory = buildHttpDataSourceFactory(headers);
+            androidx.media3.exoplayer.source.DefaultMediaSourceFactory msFactory =
+                    new androidx.media3.exoplayer.source.DefaultMediaSourceFactory(this)
+                            .setDataSourceFactory(httpFactory);
+            player.setMediaSource(msFactory.createMediaSource(itemBuilder.build()));
+            restorePlaybackProgress();
+            player.prepare();
+            player.play();
+        }
+    }
+
 }
