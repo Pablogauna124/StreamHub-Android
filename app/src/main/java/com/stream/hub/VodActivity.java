@@ -50,6 +50,7 @@ public class VodActivity extends Activity {
     private static final String AUDIO_LANGUAGE = "es-419";
 
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private ExecutorService catalogExecutor = Executors.newFixedThreadPool(2);
     private final ExecutorService availabilityExecutor =
         Executors.newFixedThreadPool(2);
     private final ExecutorService subtitleExecutor =
@@ -89,6 +90,11 @@ public class VodActivity extends Activity {
     private View continueWatchingRow;
     private Button moviesTabBtn;
     private Button seriesTabBtn;
+    private String selectedCategory = "Todos";
+    private final java.util.List<JSONObject> masterMovieMetas = new java.util.ArrayList<>();
+    private final java.util.List<JSONObject> masterSeriesMetas = new java.util.ArrayList<>();
+    private final java.util.List<Button> categoryButtons = new java.util.ArrayList<>();
+    private LinearLayout categoryBarContainer;
     private int catalogGridId = View.NO_ID;
     private Runnable searchDebounce;
 
@@ -279,6 +285,12 @@ public class VodActivity extends Activity {
         tabs.addView(movies, moviesTabParams);
         tabs.addView(series, seriesTabParams);
         root.addView(tabs);
+        categoryBarContainer = new LinearLayout(this);
+        categoryBarContainer.setOrientation(LinearLayout.VERTICAL);
+        categoryBarContainer.setVisibility(View.VISIBLE);
+        categoryBarContainer.addView(buildCategoryBar());
+        root.addView(categoryBarContainer, new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         addContinueWatchingSection(root);
 
         final Runnable updateTabStyles = () -> {
@@ -598,7 +610,7 @@ public class VodActivity extends Activity {
                     Picasso.get()
                         .load(posterUrl)
                         .placeholder(android.R.drawable.ic_menu_gallery)
-                        .error(android.R.drawable.ic_menu_report_image)
+                        .error(android.R.drawable.ic_menu_gallery)
                         .fit()
                         .centerInside()
                         .into(holder.poster);
@@ -1170,6 +1182,95 @@ public class VodActivity extends Activity {
         return URLEncoder.encode(value, "UTF-8");
     }
 
+    private static final String[] VOD_CATEGORIES = {
+        "Todos", "Acción", "Comedia", "Drama", "Terror", "Animación", "Sci-Fi", "Suspenso"
+    };
+
+    private String inferCategory(JSONObject item) {
+        if (item == null) return "Otros";
+        String raw = (item.optString("genre", "") + " " + item.optString("category", "") + " " + item.optString("name", "")).toLowerCase(java.util.Locale.ROOT);
+        if (raw.contains("anim") || raw.contains("disney") || raw.contains("pixar") || raw.contains("anime")) return "Animación";
+        if (raw.contains("terror") || raw.contains("horror") || raw.contains("scream") || raw.contains("conjuro")) return "Terror";
+        if (raw.contains("sci-fi") || raw.contains("ciencia fic") || raw.contains("star wars") || raw.contains("alien") || raw.contains("galaxia")) return "Sci-Fi";
+        if (raw.contains("comedia") || raw.contains("comedy") || raw.contains("risa")) return "Comedia";
+        if (raw.contains("suspenso") || raw.contains("thriller") || raw.contains("misterio")) return "Suspenso";
+        if (raw.contains("drama") || raw.contains("romance") || raw.contains("historia")) return "Drama";
+        if (raw.contains("accion") || raw.contains("acción") || raw.contains("action") || raw.contains("guerra") || raw.contains("aventura")) return "Acción";
+        return "Otros";
+    }
+
+    private boolean matchesCategory(JSONObject item) {
+        if ("Todos".equals(selectedCategory)) return true;
+        return selectedCategory.equalsIgnoreCase(inferCategory(item));
+    }
+
+    private void rebuildFilteredGrid() {
+        if (adapter == null || list == null) return;
+        java.util.List<JSONObject> pool = "series".equals(kind) ? masterSeriesMetas : masterMovieMetas;
+        metas = new JSONArray();
+        adapter.clear();
+        for (JSONObject item : pool) {
+            if (item == null || !matchesCategory(item)) continue;
+            metas.put(item);
+            String name = item.optString("name", "Sin título");
+            String year = item.has("year") ? " (" + item.optString("year") + ")" : "";
+            String rating = item.optString("imdbRating", "");
+            String line = name + year;
+            if (!rating.isEmpty() && !"null".equals(rating)) line += "  ·  IMDb " + rating;
+            if ("seriesflix".equals(item.optString("_provider", ""))) line += "  ·  SeriesFlix";
+            if ("cinecalidad".equals(item.optString("_provider", ""))) line += "  ·  Cine Calidad";
+            if ("poseidon".equals(item.optString("_provider", ""))) line += "  ·  PG Stream 1";
+            adapter.add(line);
+        }
+        updateCategoryButtonStyles();
+        if (!"Todos".equals(selectedCategory) && metas.length() < 6 && hasMore && !loading) {
+            loadCatalog(false);
+        }
+    }
+
+    private void updateCategoryButtonStyles() {
+        for (Button btn : categoryButtons) {
+            boolean active = selectedCategory.equals(String.valueOf(btn.getTag()));
+            android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+            bg.setCornerRadius(dp(10));
+            bg.setColor(active ? Color.rgb(229, 9, 20) : Color.rgb(20, 20, 20));
+            bg.setStroke(dp(1), active ? Color.rgb(255, 110, 115) : Color.rgb(55, 55, 55));
+            btn.setBackground(bg);
+            btn.setTextColor(active ? Color.WHITE : Color.LTGRAY);
+        }
+    }
+
+    private View buildCategoryBar() {
+        HorizontalScrollView hsv = new HorizontalScrollView(this);
+        hsv.setHorizontalScrollBarEnabled(false);
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setPadding(dp(8), dp(4), dp(8), dp(6));
+        categoryButtons.clear();
+        for (String cat : VOD_CATEGORIES) {
+            Button b = new Button(this);
+            b.setTag(cat);
+            b.setText(cat);
+            b.setAllCaps(false);
+            b.setTextSize(12);
+            b.setPadding(dp(12), dp(4), dp(12), dp(4));
+            b.setMinHeight(0);
+            b.setMinimumWidth(0);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.rightMargin = dp(6);
+            b.setOnClickListener(v -> {
+                selectedCategory = cat;
+                rebuildFilteredGrid();
+            });
+            categoryButtons.add(b);
+            row.addView(b, lp);
+        }
+        hsv.addView(row);
+        updateCategoryButtonStyles();
+        return hsv;
+    }
+
     private void maybeLoadNextPage(int lastVisiblePosition) {
         if (list == null || adapter == null || loading || !hasMore) return;
 
@@ -1178,12 +1279,17 @@ public class VodActivity extends Activity {
 
         int threshold = Math.max(2, list.getNumColumns() * 2);
         if (lastVisiblePosition >= count - threshold) {
+            android.util.Log.d("VOD_GRID", "maybeLoadNextPage kind=" + kind + " pos=" + lastVisiblePosition + "/" + count + " nextOffset=" + nextOffset + " hasMore=" + hasMore);
             loadCatalog(false);
         }
     }
 
     private void loadCatalog(boolean reset) {
-        if (!reset && loading) return;
+        if (!reset && loading) {
+            android.util.Log.d("VOD_GRID", "loadCatalog SKIP loading=true kind=" + kind + " nextOffset=" + nextOffset);
+            return;
+        }
+        android.util.Log.d("VOD_GRID", "loadCatalog ENTER reset=" + reset + " kind=" + kind + " nextOffset=" + nextOffset + " gen=" + catalogGeneration);
 
         final int gen = reset ? ++catalogGeneration : catalogGeneration;
 
@@ -1192,6 +1298,8 @@ public class VodActivity extends Activity {
             snapshot = "";
             metas = new JSONArray();
             adapter.clear();
+            if ("series".equals(kind)) masterSeriesMetas.clear();
+            else masterMovieMetas.clear();
         }
 
         loading = true;
@@ -1200,7 +1308,12 @@ public class VodActivity extends Activity {
         final String requestedKind = kind;
         final String requestedQuery = query;
 
-        executor.execute(() -> {
+        if (catalogExecutor == null || catalogExecutor.isShutdown() || catalogExecutor.isTerminated()) {
+            catalogExecutor = Executors.newFixedThreadPool(2);
+        }
+        android.util.Log.d("VOD_GRID", "loadCatalog SUBMIT kind=" + requestedKind + " offset=" + offset + " reset=" + reset);
+        catalogExecutor.execute(() -> {
+            android.util.Log.d("VOD_GRID", "loadCatalog RUN kind=" + requestedKind + " page=" + (reset ? 1 : Math.max(1, offset)));
             try {
                 if (policy.isEmpty()) {
                     policy = "local";
@@ -1208,7 +1321,7 @@ public class VodActivity extends Activity {
 
                 // EasyPlay desactivado en catálogo: paginación real para SeriesFlix y CineCalidad
                 int startPage = reset ? 1 : Math.max(1, offset);
-                int maxPages = reset ? 3 : 1;
+                int maxPages = reset ? 3 : ("series".equals(requestedKind) ? 3 : 1);
                 int currentPage = startPage;
                 int addedTotal = 0;
                 boolean reachedEnd = false;
@@ -1229,22 +1342,37 @@ public class VodActivity extends Activity {
                     try {
                         if ("series".equals(requestedKind)) {
                             batch = searchSeriesFlix(requestedQuery, currentPage);
+                            android.util.Log.d("VOD_GRID", "seriesFlix page=" + currentPage + " len=" + (batch == null ? -1 : batch.length()));
                         } else {
                             batch = searchCineCalidad(requestedQuery, currentPage);
                         }
                     } catch (Exception provErr) {
-                        if (step == 0) {
-                            seriesFlixWarning = ("series".equals(requestedKind)
-                                ? " · SeriesFlix no disponible: "
-                                : " · Cine Calidad no disponible: ") + provErr.getMessage();
+                        String msg = provErr.getMessage() == null ? "" : provErr.getMessage();
+                        boolean benign = msg.contains("404") || msg.contains("Failed to connect") || msg.contains("Nuupload");
+                        JSONArray fb = searchPoseidonCatalog(requestedKind, requestedQuery, currentPage);
+                        android.util.Log.d("VOD_GRID", "poseidon catch kind=" + requestedKind + " page=" + currentPage + " len=" + (fb == null ? -1 : fb.length()));
+                        if (fb != null && fb.length() > 0) {
+                            batch = fb;
+                        } else {
+                            if (step == 0 && !benign) {
+                                seriesFlixWarning = ("series".equals(requestedKind)
+                                    ? " · SeriesFlix no disponible: "
+                                    : " · Cine Calidad no disponible: ") + msg;
+                            }
+                            reachedEnd = true;
+                            break;
                         }
-                        reachedEnd = true;
-                        break;
                     }
 
                     if (batch == null || batch.length() == 0) {
-                        reachedEnd = true;
-                        break;
+                        JSONArray fb = searchPoseidonCatalog(requestedKind, requestedQuery, currentPage);
+                        android.util.Log.d("VOD_GRID", "poseidon empty kind=" + requestedKind + " page=" + currentPage + " len=" + (fb == null ? -1 : fb.length()));
+                        if (fb != null && fb.length() > 0) {
+                            batch = fb;
+                        } else {
+                            reachedEnd = true;
+                            break;
+                        }
                     }
 
                     int addedInPage = 0;
@@ -1263,13 +1391,13 @@ public class VodActivity extends Activity {
                         reachedEnd = true;
                         break;
                     }
-                    if (reset && addedTotal >= 20) {
+                    if (reset && addedTotal >= 24) {
                         break;
                     }
                 }
 
                 final int responseNext = currentPage;
-                final boolean responseMore = !reachedEnd && addedTotal > 0;
+                final boolean responseMore = (!reachedEnd && addedTotal > 0) || ("series".equals(requestedKind) && seriesFlixWarning.isEmpty() && addedTotal >= 10);
                 final int responseTotal = (reset ? 0 : metas.length()) + addedTotal;
                 final String responseSnapshot = "";
 
@@ -1289,6 +1417,9 @@ public class VodActivity extends Activity {
                         JSONObject item = page.optJSONObject(i);
                         if (item == null) continue;
 
+                        java.util.List<JSONObject> pool = "series".equals(requestedKind) ? masterSeriesMetas : masterMovieMetas;
+                        pool.add(item);
+                        if (!matchesCategory(item)) continue;
                         metas.put(item);
                         String name = item.optString("name", "Sin título");
                         String year = item.has("year")
@@ -1304,6 +1435,9 @@ public class VodActivity extends Activity {
                         }
                         if ("cinecalidad".equals(item.optString("_provider", ""))) {
                             line += "  ·  Cine Calidad";
+                        }
+                        if ("poseidon".equals(item.optString("_provider", ""))) {
+                            line += "  ·  PG Stream 1";
                         }
                         adapter.add(line);
                     }
@@ -1325,6 +1459,7 @@ public class VodActivity extends Activity {
                 handler.post(() -> {
                     if (gen != catalogGeneration) return;
                     loading = false;
+                    android.util.Log.e("VOD_GRID", "loadCatalog ERR: " + e.getMessage(), e);
                     status.setText("Error al consultar el catálogo: " + e.getMessage());
                 });
             }
@@ -1336,7 +1471,7 @@ public class VodActivity extends Activity {
     }
 
     private JSONArray searchSeriesFlix(String searchQuery, int page) throws Exception {
-        final String base = "https://seriesflixhd.lol/";
+        final String base = "https://seriesflixhd.homes/";
         final String userAgent =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
             + "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -1460,6 +1595,54 @@ public class VodActivity extends Activity {
         return new URL(new URL("https://www.cinecalidad.ec/"), value).toString();
     }
 
+    private JSONArray searchPoseidon(String searchQuery) throws Exception {
+        return searchPoseidon(searchQuery, 1);
+    }
+
+    private JSONArray searchPoseidon(String searchQuery, int page) throws Exception {
+        String q = searchQuery == null ? "" : searchQuery.trim();
+        int p = Math.max(1, page);
+        String address = q.isEmpty()
+            ? ("https://poseidonhd2.co/peliculas/page/" + p + "/")
+            : ("https://poseidonhd2.co/?s=" + java.net.URLEncoder.encode(q, "UTF-8") + "&paged=" + p);
+        JSONArray results = new JSONArray();
+        try {
+            String html = cineGetText(address);
+            if (html == null || html.isEmpty()) return results;
+            java.util.regex.Matcher articles = java.util.regex.Pattern.compile(
+                "<article\\b[^>]*>(.*?)</article>",
+                java.util.regex.Pattern.CASE_INSENSITIVE | java.util.regex.Pattern.DOTALL
+            ).matcher(html);
+            while (articles.find()) {
+                String article = articles.group(1);
+                String href = sfGroup(article, "<a\\b[^>]*href=[\\\"']([^\\\"']+)[\\\"']", 1);
+                if (href == null || href.trim().isEmpty()) continue;
+                String title = sfGroup(article, "<img\\b[^>]*alt=[\\\"']([^\\\"']+)[\\\"']", 1);
+                if (title == null || title.trim().isEmpty()) {
+                    title = sfGroup(article, "<h[1-4]\\b[^>]*>(.*?)</h[1-4]>", 1);
+                }
+                if (title == null || title.trim().isEmpty()) continue;
+                title = sfCleanText(title);
+                String poster = sfGroup(article, "<img\\b[^>]*data-src=[\\\"']([^\\\"']+)[\\\"']", 1);
+                if (poster == null) {
+                    poster = sfGroup(article, "<img\\b[^>]*src=[\\\"']([^\\\"']+)[\\\"']", 1);
+                }
+                String movieUrl = href.startsWith("http")
+                    ? href
+                    : new java.net.URL(new java.net.URL("https://poseidonhd2.co/"), href).toString();
+                JSONObject item = new JSONObject();
+                item.put("id", movieUrl);
+                item.put("name", title);
+                item.put("poster", poster == null ? "" : poster);
+                item.put("_provider", "poseidon");
+                results.put(item);
+            }
+        } catch (Exception e) {
+            android.util.Log.w("CineStream", "searchPoseidon error: " + e.getMessage());
+        }
+        return results;
+    }
+
     private JSONArray searchCineCalidad(String searchQuery) throws Exception {
         return searchCineCalidad(searchQuery, 1);
     }
@@ -1510,6 +1693,81 @@ public class VodActivity extends Activity {
             item.put("_provider", "cinecalidad");
             item.put("_cine_url", movieUrl);
             results.put(item);
+        }
+        return results;
+    }
+
+    private String buildPoseidonPageUrl(String providerKind, String titleId, int season, int episode) {
+        if (titleId == null || titleId.isEmpty()) return "";
+        String clean = titleId.trim();
+        if (clean.startsWith("http")) return clean;
+        if (clean.startsWith("poseidon:")) clean = clean.substring("poseidon:".length());
+        String base = "https://www.poseidonhd2.co";
+        if (season > 0 && episode > 0) {
+            return base + "/serie/" + clean + "/temporada/" + season + "/episodio/" + episode;
+        }
+        if ("series".equals(providerKind)) {
+            return base + "/serie/" + clean;
+        }
+        return base + "/pelicula/" + clean;
+    }
+
+    private JSONArray searchPoseidonCatalog(String kind, String searchQuery, int page) {
+        JSONArray results = new JSONArray();
+        try {
+            int p = Math.max(1, page);
+            String q = searchQuery == null ? "" : searchQuery.trim();
+            String base = "https://www.poseidonhd2.co";
+            String urlStr;
+            if (!q.isEmpty()) {
+                urlStr = base + "/search?q=" + URLEncoder.encode(q, "UTF-8");
+            } else if ("series".equals(kind)) {
+                urlStr = p <= 1 ? (base + "/series") : (base + "/series/page/" + p);
+            } else {
+                urlStr = p <= 1 ? (base + "/peliculas") : (base + "/peliculas/page/" + p);
+            }
+            String html = sfGetText(urlStr, base + "/", "Mozilla/5.0");
+            if (html == null || html.isEmpty()) return results;
+            String needle = "series".equals(kind) ? "/serie/" : "/pelicula/";
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile(
+                "<a\\b[^>]*href=[\"']([^\"']*" + java.util.regex.Pattern.quote(needle) + "[^\"']*)[\"'][^>]*>(.*?)</a>",
+                java.util.regex.Pattern.CASE_INSENSITIVE | java.util.regex.Pattern.DOTALL
+            ).matcher(html);
+            java.util.HashSet<String> seen = new java.util.HashSet<>();
+            while (m.find() && results.length() < 30) {
+                String href = m.group(1);
+                String inner = m.group(2);
+                int pos = href.indexOf(needle);
+                if (pos < 0) continue;
+                String id = href.substring(pos + needle.length()).replaceAll("[/?#].*$", "");
+                if (id.isEmpty() || !seen.add(id)) continue;
+                String title = sfGroup(inner, "alt=[\"']([^\"']+)[\"']", 1);
+                if (title == null || title.trim().isEmpty()) {
+                    title = sfGroup(inner, "<h[1-4]\\b[^>]*>(.*?)</h[1-4]>", 1);
+                }
+                if (title == null || title.trim().isEmpty()) title = id.replace('-', ' ');
+                title = sfCleanText(title);
+                String poster = sfGroup(inner, "(?:data-lazy-src|data-src|src)=[\"']([^\"']+)[\"']", 1);
+                if (poster != null) {
+                    poster = poster.trim().replace("&amp;", "&");
+                    if (poster.startsWith("//")) {
+                        poster = "https:" + poster;
+                    } else if (poster.startsWith("http://")) {
+                        poster = "https://" + poster.substring(7);
+                    } else if (!poster.startsWith("https://")) {
+                        poster = base + (poster.startsWith("/") ? "" : "/") + poster;
+                    }
+                }
+                JSONObject item = new JSONObject();
+                item.put("id", id);
+                item.put("name", title);
+                item.put("poster", poster == null ? "" : poster);
+                item.put("type", "series".equals(kind) ? "series" : "movie");
+                item.put("_provider", "poseidon");
+                item.put("_poseidon_url", base + needle + id);
+                results.put(item);
+            }
+        } catch (Exception ignored) {
         }
         return results;
     }
@@ -1651,7 +1909,7 @@ public class VodActivity extends Activity {
                         + "AppleWebKit/537.36 (KHTML, like Gecko) "
                         + "Chrome/124.0.0.0 Safari/537.36";
                     String html = sfGetText(
-                        seriesUrl, "https://seriesflixhd.lol/", userAgent
+                        seriesUrl, "https://seriesflixhd.homes/", userAgent
                     );
                     String description = sfGroup(
                         html,
@@ -1679,6 +1937,34 @@ public class VodActivity extends Activity {
                     handler.post(() ->
                         status.setText("No se pudo cargar la ficha SeriesFlix: "
                             + e.getMessage())
+                    );
+                }
+            });
+            return;
+        }
+
+        String itemProvider = item != null ? item.optString("_provider", "") : "";
+        if ("poseidon".equals(itemProvider)) {
+            executor.execute(() -> {
+                try {
+                    JSONObject detail = new JSONObject();
+                    String pgTitle = item.optString("name", id);
+                    detail.put("name", pgTitle);
+                    detail.put("title", pgTitle);
+                    detail.put("poster", item.optString("poster", ""));
+                    detail.put("description", "Contenido desde PG Stream 1 (Poseidon).");
+                    detail.put("url", item.optString("_poseidon_url", buildPoseidonPageUrl(requestedKind, id, 0, 0)));
+                    handler.post(() -> {
+                        if (isFinishing()) return;
+                        try {
+                            renderDetail(item, detail, requestedKind, id);
+                        } catch (Exception e) {
+                            status.setText("Error al mostrar ficha: " + e.getMessage());
+                        }
+                    });
+                } catch (Exception e) {
+                    handler.post(() ->
+                        status.setText("No se pudo cargar la ficha PG Stream 1: " + e.getMessage())
                     );
                 }
             });
@@ -1822,7 +2108,7 @@ public class VodActivity extends Activity {
             Picasso.get()
                 .load(posterUrl)
                 .placeholder(android.R.drawable.ic_menu_gallery)
-                .error(android.R.drawable.ic_menu_report_image)
+                .error(android.R.drawable.ic_menu_gallery)
                 .fit()
                 .centerInside()
                 .into(poster);
@@ -1966,6 +2252,105 @@ public class VodActivity extends Activity {
             episodesContainer.setOrientation(LinearLayout.VERTICAL);
             page.addView(episodesContainer);
         }
+
+        try {
+            java.util.List<JSONObject> pool = "series".equals(requestedKind)
+                ? masterSeriesMetas : masterMovieMetas;
+            java.util.List<JSONObject> picks = new java.util.ArrayList<>();
+            if (pool != null) {
+                for (JSONObject cand : pool) {
+                    if (cand == null) continue;
+                    String cid = cand.optString("id", "");
+                    if (!cid.isEmpty() && cid.equals(id)) continue;
+                    picks.add(cand);
+                    if (picks.size() >= 6) break;
+                }
+            }
+            if (picks.isEmpty() && metas != null) {
+                for (int i = 0; i < metas.length() && picks.size() < 6; i++) {
+                    JSONObject cand = metas.optJSONObject(i);
+                    if (cand == null) continue;
+                    String cid = cand.optString("id", "");
+                    if (!cid.isEmpty() && cid.equals(id)) continue;
+                    picks.add(cand);
+                }
+            }
+            if (!picks.isEmpty()) {
+                TextView simTitle = new TextView(this);
+                simTitle.setText("QUIZÁS TE INTERESE");
+                simTitle.setTextColor(Color.rgb(229, 9, 20));
+                simTitle.setTextSize(13);
+                simTitle.setTypeface(null, 1);
+                simTitle.setPadding(0, dp(18), 0, dp(8));
+                page.addView(simTitle);
+
+                HorizontalScrollView simScroll = new HorizontalScrollView(this);
+                simScroll.setHorizontalScrollBarEnabled(false);
+                simScroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
+                LinearLayout simRow = new LinearLayout(this);
+                simRow.setOrientation(LinearLayout.HORIZONTAL);
+                simRow.setPadding(0, 0, dp(8), 0);
+
+                for (JSONObject cand : picks) {
+                    LinearLayout card = new LinearLayout(this);
+                    card.setOrientation(LinearLayout.VERTICAL);
+                    card.setPadding(0, 0, dp(10), 0);
+                    card.setFocusable(true);
+                    card.setFocusableInTouchMode(true);
+
+                    ImageView thumb = new ImageView(this);
+                    thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                    android.graphics.drawable.GradientDrawable bg =
+                        new android.graphics.drawable.GradientDrawable();
+                    bg.setColor(Color.rgb(24, 28, 36));
+                    bg.setCornerRadius(dp(8));
+                    bg.setStroke(dp(1), Color.rgb(55, 62, 76));
+                    thumb.setBackground(bg);
+                    thumb.setClipToOutline(true);
+
+                    LinearLayout.LayoutParams thumbParams =
+                        new LinearLayout.LayoutParams(dp(96), dp(142));
+                    card.addView(thumb, thumbParams);
+
+                    String pUrl = cand.optString("poster", "");
+                    if (pUrl.startsWith("http://")) {
+                        pUrl = "https://" + pUrl.substring(7);
+                    }
+                    if (pUrl.startsWith("https://")) {
+                        try {
+                            Picasso.get()
+                                .load(pUrl)
+                                .placeholder(android.R.drawable.ic_menu_gallery)
+                                .error(android.R.drawable.ic_menu_gallery)
+                                .resize(dp(96), dp(142))
+                                .centerCrop()
+                                .into(thumb);
+                        } catch (Exception ignoredPicasso) {
+                            thumb.setImageResource(android.R.drawable.ic_menu_gallery);
+                        }
+                    } else {
+                        thumb.setImageResource(android.R.drawable.ic_menu_gallery);
+                    }
+
+                    TextView cap = new TextView(this);
+                    cap.setText(cand.optString("name", cand.optString("title", "Título")));
+                    cap.setTextColor(Color.rgb(220, 226, 232));
+                    cap.setTextSize(11);
+                    cap.setMaxLines(2);
+                    cap.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                    LinearLayout.LayoutParams capParams =
+                        new LinearLayout.LayoutParams(dp(96), -2);
+                    capParams.topMargin = dp(4);
+                    card.addView(cap, capParams);
+
+                    final JSONObject targetItem = cand;
+                    card.setOnClickListener(v -> showDetails(targetItem));
+                    simRow.addView(card);
+                }
+                simScroll.addView(simRow);
+                page.addView(simScroll);
+            }
+        } catch (Exception ignored) {}
 
         scroll.addView(page);
         setContentView(scroll);
@@ -2469,7 +2854,7 @@ public class VodActivity extends Activity {
                 final String headersJson = headers == null ? "{}" : headers.toString();
 
                 handler.post(() -> {
-                    if (callback != null) dismissIntroOverlay();
+                    dismissIntroOverlay();
                     resolvingPlayback = false;
                     if (selectedLanguage != null && !selectedLanguage.isEmpty()) {
                         currentSeriesFlixLanguage = selectedLanguage;
@@ -2669,16 +3054,46 @@ public class VodActivity extends Activity {
                 final String fDisplayTitle = displayTitle;
                 final String fPosterUrl = currentPosterUrl;
                 final String fTitleId = titleId;
-                final String fCinePlayUrl = fQuery.isEmpty() ? "" : resolveCineCalidadUrlBg(fQuery);
+                final String fResolvedUrl;
+                if ("poseidon".equals(currentProvider)) {
+                    String cachedUrl = (currentSeriesFlixUrl != null && currentSeriesFlixUrl.startsWith("http"))
+                        ? currentSeriesFlixUrl : "";
+                    if (cachedUrl.isEmpty() && episodesBySeason != null) {
+                        // Mantener fallback canónico si no hay URL cacheada
+                    }
+                    fResolvedUrl = !cachedUrl.isEmpty()
+                        ? cachedUrl
+                        : (currentSeriesFlixUrl != null && currentSeriesFlixUrl.contains("poseidonhd2.co")
+                            ? currentSeriesFlixUrl
+                            : buildPoseidonPageUrl("movie", fTitleId, season, episode));
+                } else {
+                    fResolvedUrl = fQuery.isEmpty() ? "" : resolveCineCalidadUrlBg(fQuery);
+                }
+                String candidateUrl = fResolvedUrl;
+                if ("poseidon".equals(currentProvider)
+                        && candidateUrl != null
+                        && (candidateUrl.contains("player.poseidonhd2.co/player.php")
+                            || candidateUrl.contains("poseidonhd2.co/pelicula/"))
+                        && fQuery != null && !fQuery.isEmpty()) {
+                    String fallbackCine = resolveCineCalidadUrlBg(fQuery);
+                    if (fallbackCine != null && !fallbackCine.isEmpty()) {
+                        candidateUrl = fallbackCine;
+                    }
+                }
+                final String fCinePlayUrl = candidateUrl;
                 handler.post(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     resolvingPlayback = false;
                     if (fCinePlayUrl != null && !fCinePlayUrl.isEmpty()) {
+                        android.util.Log.i("StreamHubProvider", "POSEIDON/BG URL: " + fCinePlayUrl);
                         startBgCineResolver(fCinePlayUrl, fDisplayTitle, fPosterUrl, fTitleId);
                     } else {
                         dismissIntroOverlay();
                         status.setText("Película no disponible.");
-                        Toast.makeText(this, "No disponible en CineCalidad.", Toast.LENGTH_LONG).show();
+                        String errMsg = "poseidon".equals(currentProvider)
+                            ? "No disponible en PG Stream 1."
+                            : "No disponible en CineCalidad.";
+                        Toast.makeText(this, errMsg, Toast.LENGTH_LONG).show();
                     }
                 });
                 return;
@@ -2982,10 +3397,10 @@ public class VodActivity extends Activity {
             + "AppleWebKit/537.36 (KHTML, like Gecko) "
             + "Chrome/124.0.0.0 Safari/537.36";
 
-        String searchUrl = "https://seriesflixhd.lol/?s="
+        String searchUrl = "https://seriesflixhd.homes/?s="
             + URLEncoder.encode(seriesTitle, "UTF-8");
 
-        String searchHtml = sfGetText(searchUrl, "https://seriesflixhd.lol/", userAgent);
+        String searchHtml = sfGetText(searchUrl, "https://seriesflixhd.homes/", userAgent);
 
         java.util.regex.Matcher articles = java.util.regex.Pattern.compile(
             "<article\\b[^>]*class=[\"'][^\"']*\\bTPost\\s+B\\b[^\"']*[\"'][^>]*>(.*?)</article>",
@@ -3058,7 +3473,7 @@ public class VodActivity extends Activity {
             + "Chrome/124.0.0.0 Safari/537.36";
 
         String seriesHtml = sfGetText(
-            seriesUrl, "https://seriesflixhd.lol/", userAgent
+            seriesUrl, "https://seriesflixhd.homes/", userAgent
         );
         java.util.regex.Matcher seasons = java.util.regex.Pattern.compile(
             "<a\\b[^>]*href=[\"']([^\"']*/temporada/[^\"']*)[\"'][^>]*>(.*?)</a>",
@@ -3499,7 +3914,7 @@ public class VodActivity extends Activity {
                     + "Chrome/124.0.0.0 Safari/537.36";
 
                 String seriesHtml = sfGetText(
-                    seriesUrl, "https://seriesflixhd.lol/", userAgent
+                    seriesUrl, "https://seriesflixhd.homes/", userAgent
                 );
 
                 java.util.regex.Matcher seasons =
@@ -4157,6 +4572,7 @@ public class VodActivity extends Activity {
         availabilityExecutor.shutdownNow();
         subtitleExecutor.shutdownNow();
         executor.shutdownNow();
+        if (catalogExecutor != null) catalogExecutor.shutdownNow();
         handler.removeCallbacksAndMessages(null);
         super.onDestroy();
     }
@@ -4387,6 +4803,19 @@ public class VodActivity extends Activity {
         }
     }
 
+    private String resolvePoseidonUrlBg(String query) {
+        try {
+            JSONArray list = searchPoseidon(query, 1);
+            if (list != null && list.length() > 0) {
+                JSONObject first = list.optJSONObject(0);
+                if (first != null) return first.optString("id", "");
+            }
+        } catch (Exception e) {
+            android.util.Log.w("CineStream", "resolvePoseidonUrlBg error: " + e.getMessage());
+        }
+        return "";
+    }
+
     private String resolveCineCalidadUrlBg(String query) {
         try {
             JSONArray cineResults = searchCineCalidad(query);
@@ -4484,6 +4913,7 @@ public class VodActivity extends Activity {
         stopBgCineResolver();
         bgCineHandedOff = false;
         bgCineAttempts = 0;
+        pendingAfterIntro = null;
 
         android.util.Log.i("CineStream", "BG_RESOLVE START: " + playUrl);
 
@@ -4517,7 +4947,8 @@ public class VodActivity extends Activity {
                     String h = host.toLowerCase(java.util.Locale.US);
                     if (h.equals("agl003.com") || h.endsWith(".agl003.com") ||
                         h.equals("xbeat.space") || h.endsWith(".xbeat.space") ||
-                        h.endsWith(".ffb7df5a878b59e42e257c042f54bed2.com")) {
+                        h.endsWith(".ffb7df5a878b59e42e257c042f54bed2.com") ||
+                        h.equals("adangle.online") || h.endsWith(".adangle.online")) {
                         return new android.webkit.WebResourceResponse(
                             "text/plain",
                             "UTF-8",
@@ -4564,7 +4995,9 @@ public class VodActivity extends Activity {
                                 p.putExtra("url", fullUrl);
                                 p.putExtra("mime_type", mime);
                                 p.putExtra("headers", fHeaders);
-                                p.putExtra("content_provider", "cinecalidad");
+                                String handoffProvider = "poseidon".equals(currentProvider)
+                                    ? "poseidon" : "cinecalidad";
+                                p.putExtra("content_provider", handoffProvider);
                                 if (title != null) p.putExtra("title", title);
                                 if (poster != null) p.putExtra("poster", poster);
                                 if (contentId != null) p.putExtra("content_id", contentId);
@@ -4603,8 +5036,21 @@ public class VodActivity extends Activity {
 
         bgCineFallbackTask = () -> {
             if (bgCineHandedOff || isFinishing() || isDestroyed()) return;
-            android.util.Log.w("CineStream", "BG_TIMEOUT -> fallback CineCalidadWebActivity");
             stopBgCineResolver();
+            if ("poseidon".equals(currentProvider)) {
+                android.util.Log.w("CineStream", "BG_TIMEOUT -> poseidon sin stream directo");
+                runAfterIntro(() -> {
+                    resolvingPlayback = false;
+                    status.setText("PG Stream 1 no devolvió stream directo.");
+                    Toast.makeText(
+                        VodActivity.this,
+                        "PG Stream 1 tardó demasiado en responder.",
+                        Toast.LENGTH_LONG
+                    ).show();
+                });
+                return;
+            }
+            android.util.Log.w("CineStream", "BG_TIMEOUT -> fallback CineCalidadWebActivity");
             runAfterIntro(() -> {
                 Intent cineIntent = new Intent(VodActivity.this, CineCalidadWebActivity.class);
                 cineIntent.putExtra("url", playUrl);
